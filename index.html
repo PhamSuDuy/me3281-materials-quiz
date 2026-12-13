@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Ôn thi Trắc nghiệm — Vật liệu học và xử lý (ME3281)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">ME3281</div>
+        <div>
+          <h1>Vật liệu học &amp; Xử lý</h1>
+          <p class="subtitle">Ngân hàng câu hỏi trắc nghiệm ôn thi cuối kỳ</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-home" class="btn btn-ghost hidden" type="button">Trang chủ</button>
+      </div>
+    </header>
+
+    <main id="screen-setup" class="card">
+      <section class="setup-section">
+        <div class="section-header">
+          <h2>1. Chọn chế độ làm bài</h2>
+          <span id="total-bank-badge" class="pill">Đang tải...</span>
+        </div>
+        <div class="mode-grid" role="radiogroup" aria-label="Chế độ làm bài">
+          <label class="mode-card">
+            <input type="radio" name="mode" value="practice" checked />
+            <div class="mode-content">
+              <strong>Luyện tập</strong>
+              <span>Chấm điểm và xem giải thích ngay sau từng câu.</span>
+            </div>
+          </label>
+          <label class="mode-card">
+            <input type="radio" name="mode" value="exam" />
+            <div class="mode-content">
+              <strong>Thi thử (60 câu / 45 phút)</strong>
+              <span>Đếm ngược thời gian, chỉ chấm điểm sau khi nộp bài.</span>
+            </div>
+          </label>
+          <label class="mode-card">
+            <input type="radio" name="mode" value="weak" />
+            <div class="mode-content">
+              <strong>Ôn câu hay sai <span id="weak-count-badge" class="pill pill-warn">0</span></strong>
+              <span>Tập trung vào những câu bạn đã từng trả lời sai.</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <section id="topic-section" class="setup-section">
+        <div class="section-header">
+          <h2>2. Chọn chủ đề ôn tập</h2>
+          <div class="inline-actions">
+            <button id="btn-select-all" class="btn btn-text" type="button">Chọn tất cả</button>
+            <button id="btn-deselect-all" class="btn btn-text" type="button">Bỏ chọn</button>
+          </div>
+        </div>
+        <div id="topic-list" class="topic-grid"></div>
+      </section>
+
+      <section id="options-section" class="setup-section options-row">
+        <div class="option-group" id="count-group">
+          <label for="question-count" class="field-label">3. Số lượng câu hỏi</label>
+          <select id="question-count" class="select-input">
+            <option value="20">20 câu</option>
+            <option value="40">40 câu</option>
+            <option value="60" selected>60 câu</option>
+            <option value="all">Tất cả câu đã chọn</option>
+          </select>
+        </div>
+
+        <div class="option-group checkboxes">
+          <label class="checkbox-label">
+            <input type="checkbox" id="opt-shuffle-questions" checked />
+            <span>Trộn thứ tự câu hỏi</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="opt-shuffle-options" checked />
+            <span>Trộn thứ tự đáp án A–D</span>
+          </label>
+        </div>
+      </section>
+
+      <div class="notice-box">
+        <strong>Lưu ý:</strong> Đề gốc không kèm bảng đáp án chuẩn; đáp án và giải thích trong ứng dụng được tổng hợp theo kiến thức chuyên môn Vật liệu học. Những câu có nhãn <span class="badge-doubt">Cần kiểm tra lại</span> nên đối chiếu thêm với giáo trình hoặc giảng viên.
+      </div>
+
+      <div class="setup-footer">
+        <div class="setup-meta">
+          <span id="selected-count-text">0 câu phù hợp</span>
+          <button id="btn-clear-stats" class="btn btn-text btn-danger-text hidden" type="button">Xóa lịch sử câu sai</button>
+        </div>
+        <button id="btn-start" class="btn btn-primary btn-lg" type="button">Bắt đầu làm bài</button>
+      </div>
+    </main>
+
+    <main id="screen-quiz" class="hidden">
+      <div class="quiz-toolbar card">
+        <div class="toolbar-top">
+          <div class="progress-text">
+            Câu <strong id="q-index">1</strong> / <span id="q-total">60</span>
+            <span id="q-mode-label" class="pill">Luyện tập</span>
+          </div>
+          <div class="toolbar-right">
+            <span id="timer-display" class="timer hidden">45:00</span>
+            <button id="btn-submit-exam" class="btn btn-accent hidden" type="button">Nộp bài</button>
+          </div>
+        </div>
+        <div class="progress-bar-track">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <article class="card question-card">
+          <div class="question-meta">
+            <span id="q-topic" class="pill pill-topic"></span>
+            <span id="q-source-id" class="source-id"></span>
+            <span id="q-doubt-badge" class="badge-doubt hidden">Đáp án cần kiểm tra lại</span>
+          </div>
+
+          <h2 id="q-text" class="question-text"></h2>
+
+          <div id="options-container" class="options-list" role="radiogroup"></div>
+
+          <div id="feedback-box" class="feedback-box hidden">
+            <div id="feedback-status" class="feedback-status"></div>
+            <p id="feedback-explain" class="feedback-explain"></p>
+          </div>
+
+          <div class="question-nav">
+            <button id="btn-prev" class="btn btn-secondary" type="button">← Câu trước</button>
+            <div class="kbd-hint">Phím tắt: 1–4 hoặc A–D chọn đáp án • Enter câu tiếp</div>
+            <button id="btn-next" class="btn btn-primary" type="button">Câu tiếp →</button>
+          </div>
+        </article>
+
+        <aside id="nav-palette-card" class="card palette-card is-collapsed-mobile">
+          <div class="palette-header">
+            <h3>Danh sách câu</h3>
+            <div class="palette-header-right">
+              <span id="answered-counter" class="muted">0/0 đã chọn</span>
+              <button id="btn-toggle-palette" class="btn btn-text palette-toggle-btn" type="button" aria-expanded="false">Mở danh sách ▾</button>
+            </div>
+          </div>
+          <div id="question-palette" class="palette-grid"></div>
+        </aside>
+      </div>
+    </main>
+
+    <main id="screen-summary" class="hidden">
+      <section class="card summary-hero">
+        <div class="score-circle">
+          <div id="score-ten" class="score-ten">0.0</div>
+          <div class="score-sub">thang điểm 10</div>
+        </div>
+        <div class="summary-stats">
+          <h2>Kết quả bài làm</h2>
+          <p id="summary-headline" class="summary-headline"></p>
+          <div class="stat-chips">
+            <div class="stat-chip stat-correct">Đúng: <strong id="stat-correct">0</strong></div>
+            <div class="stat-chip stat-wrong">Sai: <strong id="stat-wrong">0</strong></div>
+            <div class="stat-chip stat-skip">Bỏ trống: <strong id="stat-skip">0</strong></div>
+            <div class="stat-chip stat-time">Thời gian: <strong id="stat-time">00:00</strong></div>
+          </div>
+          <div class="summary-actions">
+            <button id="btn-retry-wrong" class="btn btn-primary hidden" type="button">Làm lại các câu sai</button>
+            <button id="btn-restart-new" class="btn btn-secondary" type="button">Về trang chủ</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Thống kê theo từng chủ đề</h3>
+        <div id="topic-breakdown" class="breakdown-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h3 id="review-title">Danh sách câu sai &amp; giải thích</h3>
+          <div class="inline-actions">
+            <button id="btn-filter-wrong" class="btn btn-text active-filter" type="button">Chỉ câu sai</button>
+            <button id="btn-filter-all" class="btn btn-text" type="button">Tất cả câu</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data/questions-1.js"></script>
+  <script src="data/questions-2.js"></script>
+  <script src="data/questions-3.js"></script>
+  <script src="data/questions-4.js"></script>
+  <script src="data/questions-5.js"></script>
+  <script src="data/questions-6.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

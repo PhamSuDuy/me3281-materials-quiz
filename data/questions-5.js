@@ -556,10 +556,10 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
     doubtful: true
   },
 
-  // Chủ đề 8: Kim loại màu & luyện kim bột (phần 1: 425–430)
+  // Chủ đề 7: Kim loại màu (phần 1: 425–430)
   {
     id: 425,
-    topic: "Kim loại màu & luyện kim bột",
+    topic: "Kim loại màu",
     q: "Khi cần chọn một vật liệu kim loại để chế tạo chi tiết kết cấu với yêu cầu chủ yếu là nhẹ thì loại hợp kim nào cần xem xét đầu tiên?",
     options: ["Nhôm", "Magiê", "Titan", "Kẽm"],
     answer: 0,
@@ -568,7 +568,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   {
     id: 426,
-    topic: "Kim loại màu & luyện kim bột",
+    topic: "Kim loại màu",
     q: "Hãy chọn hợp kim nhôm phù hợp nhất trong các phương án nêu sau đây để đúc pit tông cho động cơ đốt trong:",
     options: ["AlCu4", "AlSi11", "AlSi9Mg", "AlSi12Cu2MgMn"],
     answer: 3,
@@ -576,7 +576,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   {
     id: 427,
-    topic: "Kim loại màu & luyện kim bột",
+    topic: "Kim loại màu",
     q: "Trình tự phân hủy của dung dịch rắn quá bão hòa trong hợp kim Al–Cu như sau:",
     options: [
       "α* → vùng GP → pha θ",
@@ -589,7 +589,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   {
     id: 428,
-    topic: "Kim loại màu & luyện kim bột",
+    topic: "Kim loại màu",
     q: "Nhôm nguyên chất thường được sử dụng cho đối tượng nào?",
     options: [
       "Cần có khả năng chống ăn mòn cao",
@@ -602,7 +602,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   {
     id: 429,
-    topic: "Kim loại màu & luyện kim bột",
+    topic: "Kim loại màu",
     q: "Hợp kim nhôm có ưu điểm gì nổi bật nhất so với các hợp kim khác?",
     options: [
       "Có độ bền cao",
@@ -615,7 +615,7 @@ window.QUESTIONS = (window.QUESTIONS || []).concat([
   },
   {
     id: 430,
-    topic: "Kim loại màu & luyện kim bột",
+    topic: "Kim loại màu",
     q: "Vì sao nhôm và hợp kim nhôm có khả năng chống ăn mòn tốt trong môi trường khô?",
     options: [
       "Vì nhôm khó tương tác với oxy",

@@ -1,10 +1,10 @@
 # Ôn thi Trắc nghiệm — Vật liệu học và xử lý (ME3281)
 
-Ứng dụng web tĩnh hỗ trợ ôn thi trắc nghiệm 430 câu môn **Vật liệu học và xử lý (ME3281)**, tối ưu giao diện cho cả máy tính và điện thoại.
+Ứng dụng web tĩnh hỗ trợ ôn thi trắc nghiệm **370 câu trọng tâm** môn **Vật liệu học và xử lý (ME3281)** (đã lọc theo 7 chuyên đề ôn thi, bỏ các câu ngoài trọng tâm), tối ưu giao diện cho cả máy tính và điện thoại.
 
 ## Cấu trúc dự án
 - `index.html`, `styles.css`, `app.js`: Giao diện và logic làm bài.
-- `data/questions-1.js` … `questions-6.js`: Ngân hàng 430 câu hỏi kèm giải thích theo 8 chủ đề.
+- `data/questions-1.js` … `questions-6.js`: Ngân hàng 370 câu hỏi kèm giải thích theo 7 chủ đề.
 - `scripts/validate.js`: Kiểm tra tính hợp lệ của bộ câu hỏi (`node scripts/validate.js`).
 - `scripts/package.js`: Đóng gói bản 1 file HTML và file `.zip` vào `dist/` (`node scripts/package.js`).
 

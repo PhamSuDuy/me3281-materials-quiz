@@ -3,203 +3,303 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1d4ed8" />
-  <title>Ôn thi Trắc nghiệm — Vật liệu học và xử lý (ME3281)</title>
+  <meta name="theme-color" content="#0f4c81" />
+  <title>Ôn thi Tự luận PLC — Siemens S7-300 / TIA Portal</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">ME3281</div>
+        <div class="brand-badge">PLC</div>
         <div>
-          <h1>Vật liệu học &amp; Xử lý</h1>
-          <p class="subtitle">Ngân hàng câu hỏi trắc nghiệm ôn thi cuối kỳ</p>
+          <h1>Ôn thi Tự luận PLC</h1>
+          <p class="subtitle">Siemens S7-300 / S7-1200 &amp; TIA Portal — Bài giảng TS. Trần Ngọc Huy (C1–C10)</p>
         </div>
       </div>
-      <div class="topbar-actions">
-        <button id="btn-home" class="btn btn-ghost hidden" type="button">Trang chủ</button>
+      <div class="topbar-meta">
+        <span id="mastery-pill" class="pill pill-success">0/0 đã thuộc</span>
       </div>
     </header>
 
-    <main id="screen-setup" class="card">
-      <section class="setup-section">
-        <div class="section-header">
-          <h2>1. Chọn chế độ làm bài</h2>
-          <span id="total-bank-badge" class="pill">Đang tải...</span>
+    <nav class="tabbar" role="tablist" aria-label="Điều hướng chính">
+      <button class="tab-btn active" data-tab="problems" role="tab" aria-selected="true" type="button">
+        <span>Bài tập &amp; Ví dụ</span>
+        <span id="tab-problem-count" class="tab-badge">0</span>
+      </button>
+      <button class="tab-btn" data-tab="exam" role="tab" aria-selected="false" type="button">
+        <span>Thi thử Tự luận</span>
+      </button>
+      <button class="tab-btn" data-tab="tools" role="tab" aria-selected="false" type="button">
+        <span>Công cụ &amp; Mô phỏng</span>
+      </button>
+      <button class="tab-btn" data-tab="cheatsheet" role="tab" aria-selected="false" type="button">
+        <span>Sổ tay Công thức</span>
+      </button>
+    </nav>
+
+    <!-- VIEW 1: PROBLEMS & EXAMPLES -->
+    <main id="view-problems">
+      <section id="problem-list-view">
+        <div class="card progress-card">
+          <div class="progress-header">
+            <div>
+              <strong>Tiến độ ôn tập bài giảng C1–C10</strong>
+              <p id="progress-summary-text" class="muted-text">Đang tải dữ liệu...</p>
+            </div>
+            <button id="btn-reset-progress" class="btn btn-text btn-danger-text" type="button">Xóa tiến độ</button>
+          </div>
+          <div class="progress-bar-track">
+            <div id="mastery-bar-fill" class="progress-bar-fill"></div>
+          </div>
         </div>
-        <div class="mode-grid" role="radiogroup" aria-label="Chế độ làm bài">
-          <label class="mode-card">
-            <input type="radio" name="mode" value="practice" checked />
-            <div class="mode-content">
-              <strong>Luyện tập</strong>
-              <span>Chấm điểm và xem giải thích ngay sau từng câu.</span>
-            </div>
-          </label>
-          <label class="mode-card">
-            <input type="radio" name="mode" value="exam" />
-            <div class="mode-content">
-              <strong>Thi thử (60 câu / 45 phút)</strong>
-              <span>Đếm ngược thời gian, chỉ chấm điểm sau khi nộp bài.</span>
-            </div>
-          </label>
-          <label class="mode-card">
-            <input type="radio" name="mode" value="weak" />
-            <div class="mode-content">
-              <strong>Ôn câu hay sai <span id="weak-count-badge" class="pill pill-warn">0</span></strong>
-              <span>Tập trung vào những câu bạn đã từng trả lời sai.</span>
-            </div>
-          </label>
+
+        <div class="card filter-card">
+          <div class="filter-top">
+            <input id="search-input" class="text-input" type="search" placeholder="Tìm theo từ khóa (VD: Karnaugh, Star-Delta, SCALE, GRAFCET, OB10, TONR...)" />
+            <select id="status-filter" class="select-input" aria-label="Lọc trạng thái">
+              <option value="all">Tất cả trạng thái</option>
+              <option value="high">Trọng tâm hay ra thi</option>
+              <option value="todo">Chưa làm</option>
+              <option value="review">Cần ôn lại</option>
+              <option value="mastered">Đã thành thạo</option>
+            </select>
+          </div>
+          <div id="chapter-pills" class="chapter-pills" role="group" aria-label="Lọc theo chương"></div>
         </div>
+
+        <div id="problem-grid" class="problem-grid"></div>
       </section>
 
-      <section id="topic-section" class="setup-section">
-        <div class="section-header">
-          <h2>2. Chọn chủ đề ôn tập</h2>
-          <div class="inline-actions">
-            <button id="btn-select-all" class="btn btn-text" type="button">Chọn tất cả</button>
-            <button id="btn-deselect-all" class="btn btn-text" type="button">Bỏ chọn</button>
+      <section id="problem-detail-view" class="hidden">
+        <div class="detail-topbar card">
+          <button id="btn-back-list" class="btn btn-secondary" type="button">← Danh sách bài</button>
+          <div class="detail-nav-group">
+            <button id="btn-prev-problem" class="btn btn-ghost" type="button">← Bài trước</button>
+            <span id="detail-counter" class="muted-text">1 / 1</span>
+            <button id="btn-next-problem" class="btn btn-ghost" type="button">Bài sau →</button>
           </div>
         </div>
-        <div id="topic-list" class="topic-grid"></div>
-      </section>
 
-      <section id="options-section" class="setup-section options-row">
-        <div class="option-group" id="count-group">
-          <label for="question-count" class="field-label">3. Số lượng câu hỏi</label>
-          <select id="question-count" class="select-input">
-            <option value="20">20 câu</option>
-            <option value="40">40 câu</option>
-            <option value="60" selected>60 câu</option>
-            <option value="all">Tất cả câu đã chọn</option>
-          </select>
-        </div>
-
-        <div class="option-group checkboxes">
-          <label class="checkbox-label">
-            <input type="checkbox" id="opt-shuffle-questions" checked />
-            <span>Trộn thứ tự câu hỏi</span>
-          </label>
-          <label class="checkbox-label">
-            <input type="checkbox" id="opt-shuffle-options" checked />
-            <span>Trộn thứ tự đáp án A–D</span>
-          </label>
-        </div>
-      </section>
-
-      <div class="notice-box">
-        <strong>Lưu ý:</strong> Đề gốc không kèm bảng đáp án chuẩn; đáp án và giải thích trong ứng dụng được tổng hợp theo kiến thức chuyên môn Vật liệu học. Những câu có nhãn <span class="badge-doubt">Cần kiểm tra lại</span> nên đối chiếu thêm với giáo trình hoặc giảng viên.
-      </div>
-
-      <div class="setup-footer">
-        <div class="setup-meta">
-          <span id="selected-count-text">0 câu phù hợp</span>
-          <button id="btn-clear-stats" class="btn btn-text btn-danger-text hidden" type="button">Xóa lịch sử câu sai</button>
-        </div>
-        <button id="btn-start" class="btn btn-primary btn-lg" type="button">Bắt đầu làm bài</button>
-      </div>
-    </main>
-
-    <main id="screen-quiz" class="hidden">
-      <div class="quiz-toolbar card">
-        <div class="toolbar-top">
-          <div class="progress-text">
-            Câu <strong id="q-index">1</strong> / <span id="q-total">60</span>
-            <span id="q-mode-label" class="pill">Luyện tập</span>
-          </div>
-          <div class="toolbar-right">
-            <span id="timer-display" class="timer hidden">45:00</span>
-            <button id="btn-submit-exam" class="btn btn-accent hidden" type="button">Nộp bài</button>
-          </div>
-        </div>
-        <div class="progress-bar-track">
-          <div id="progress-bar-fill" class="progress-bar-fill"></div>
-        </div>
-      </div>
-
-      <div class="quiz-layout">
-        <article class="card question-card">
-          <div class="question-meta">
-            <span id="q-topic" class="pill pill-topic"></span>
-            <span id="q-source-id" class="source-id"></span>
-            <span id="q-doubt-badge" class="badge-doubt hidden">Đáp án cần kiểm tra lại</span>
+        <article class="card detail-card">
+          <div class="detail-meta">
+            <span id="detail-chapter" class="pill pill-chapter"></span>
+            <span id="detail-source" class="source-tag"></span>
+            <span id="detail-priority" class="pill pill-warn hidden">Trọng tâm ra thi</span>
           </div>
 
-          <h2 id="q-text" class="question-text"></h2>
+          <h2 id="detail-title" class="detail-title"></h2>
+          <div id="detail-prompt" class="rich-content"></div>
+          <div id="detail-prompt-visual" class="visual-box hidden"></div>
 
-          <div id="options-container" class="options-list" role="radiogroup"></div>
-
-          <div id="feedback-box" class="feedback-box hidden">
-            <div id="feedback-status" class="feedback-status"></div>
-            <p id="feedback-explain" class="feedback-explain"></p>
+          <div class="scratchpad-box">
+            <div class="scratchpad-header">
+              <label for="scratchpad-input"><strong>Ghi chú / Tự nháp lời giải trước khi xem đáp án</strong></label>
+              <span id="scratchpad-saved" class="muted-text">Tự động lưu</span>
+            </div>
+            <textarea id="scratchpad-input" class="scratchpad-textarea" rows="5" placeholder="Viết nhanh bảng I/O, biểu thức rút gọn, công thức tính hoặc các network LAD của bạn tại đây..."></textarea>
           </div>
 
-          <div class="question-nav">
-            <button id="btn-prev" class="btn btn-secondary" type="button">← Câu trước</button>
-            <div class="kbd-hint">Phím tắt: 1–4 hoặc A–D chọn đáp án • Enter câu tiếp</div>
-            <button id="btn-next" class="btn btn-primary" type="button">Câu tiếp →</button>
+          <div class="action-bar">
+            <button id="btn-show-hint" class="btn btn-secondary" type="button">Xem gợi ý bước tiếp theo</button>
+            <button id="btn-toggle-solution" class="btn btn-primary" type="button">Hiện lời giải chuẩn</button>
+          </div>
+
+          <div id="hints-container" class="hints-box hidden">
+            <h3>Gợi ý từng bước</h3>
+            <ol id="hints-list" class="hints-list"></ol>
+          </div>
+
+          <div id="solution-container" class="solution-box hidden">
+            <div class="solution-header">
+              <h3>Lời giải chuẩn &amp; Hướng dẫn trình bày tự luận</h3>
+            </div>
+            <div id="detail-solution-visual" class="visual-box hidden"></div>
+            <div id="detail-solution" class="rich-content"></div>
+            <div id="detail-pitfalls" class="pitfall-box hidden"></div>
+          </div>
+
+          <div class="rating-bar">
+            <span class="rating-label">Đánh giá mức độ nắm vững bài này:</span>
+            <div class="rating-buttons" role="group" aria-label="Đánh giá mức độ">
+              <button class="btn rating-btn" data-rating="todo" type="button">Chưa làm</button>
+              <button class="btn rating-btn" data-rating="review" type="button">Cần ôn lại</button>
+              <button class="btn rating-btn" data-rating="mastered" type="button">Đã thành thạo ✓</button>
+            </div>
           </div>
         </article>
+      </section>
+    </main>
 
-        <aside id="nav-palette-card" class="card palette-card is-collapsed-mobile">
-          <div class="palette-header">
-            <h3>Danh sách câu</h3>
-            <div class="palette-header-right">
-              <span id="answered-counter" class="muted">0/0 đã chọn</span>
-              <button id="btn-toggle-palette" class="btn btn-text palette-toggle-btn" type="button" aria-expanded="false">Mở danh sách ▾</button>
-            </div>
+    <!-- VIEW 2: MOCK ESSAY EXAM -->
+    <main id="view-exam" class="hidden">
+      <section id="exam-intro" class="card">
+        <h2>Đề thi thử Tự luận PLC (5 câu — 10 điểm — 90 phút)</h2>
+        <p class="muted-text">
+          Hệ thống tự động bốc ngẫu nhiên <strong>5 bài tập tự luận</strong> phủ đủ 5 mảng trọng tâm hay ra thi trong bài giảng C1–C10 của TS. Trần Ngọc Huy:
+        </p>
+        <ul class="exam-structure-list">
+          <li><strong>Câu 1 (2,0 điểm):</strong> Logic cơ bản, Tiếp điểm NO/NC, Bìa Karnaugh hoặc Word Logic (C1–C3)</li>
+          <li><strong>Câu 2 (2,0 điểm):</strong> Timer SIMATIC/IEC, Giản đồ thời gian, Sao–Tam giác hoặc Counter (C4–C5)</li>
+          <li><strong>Câu 3 (2,0 điểm):</strong> Analog SCALE/UNSCALE hoặc Lệnh chuyển đổi, Dịch bit, Thời gian thực (C6–C7)</li>
+          <li><strong>Câu 4 (2,0 điểm):</strong> Lập trình có cấu trúc FC / FB / DB / UDT hoặc Khối ngắt OB (C8–C9)</li>
+          <li><strong>Câu 5 (2,0 điểm):</strong> Thiết kế điều khiển tuần tự GRAFCET, State Diagram hoặc ISA-S88 (C10)</li>
+        </ul>
+        <div class="exam-intro-actions">
+          <button id="btn-start-exam" class="btn btn-primary btn-lg" type="button">Tạo đề &amp; Bắt đầu tính giờ (90 phút)</button>
+        </div>
+      </section>
+
+      <section id="exam-active" class="hidden">
+        <div class="card exam-toolbar">
+          <div class="exam-toolbar-left">
+            <strong>Đề thi thử Tự luận PLC</strong>
+            <span id="exam-status-pill" class="pill">Đang làm bài</span>
           </div>
-          <div id="question-palette" class="palette-grid"></div>
-        </aside>
+          <div class="exam-toolbar-right">
+            <span id="exam-timer" class="timer">90:00</span>
+            <button id="btn-finish-exam" class="btn btn-accent" type="button">Nộp bài &amp; Mở đáp án</button>
+            <button id="btn-new-exam" class="btn btn-secondary" type="button">Đổi đề mới</button>
+          </div>
+        </div>
+
+        <div id="exam-score-banner" class="card score-banner hidden">
+          <div class="score-circle">
+            <div id="exam-total-score" class="score-value">0.0</div>
+            <div class="score-sub">/ 10 điểm</div>
+          </div>
+          <div>
+            <h3>Bảng tự chấm điểm bài làm</h3>
+            <p class="muted-text">Đối chiếu bài nháp của bạn với đáp án chuẩn bên dưới và chọn điểm từng câu (0 → 2,0đ) để xem tổng điểm ước lượng.</p>
+          </div>
+        </div>
+
+        <div id="exam-questions-container" class="exam-questions"></div>
+      </section>
+    </main>
+
+    <!-- VIEW 3: INTERACTIVE TOOLS & SIMULATORS -->
+    <main id="view-tools" class="hidden">
+      <div class="tools-grid">
+        <!-- Tool 1: Analog SCALE / UNSCALE -->
+        <section class="card tool-card">
+          <div class="tool-header">
+            <h2>1. Máy tính Analog SCALE (FC105) &amp; UNSCALE (FC106)</h2>
+            <span class="pill pill-chapter">Chương 6</span>
+          </div>
+          <div class="tool-mode-row">
+            <label class="radio-pill"><input type="radio" name="analog-mode" value="scale" checked /> <span>SCALE (Input INT → REAL)</span></label>
+            <label class="radio-pill"><input type="radio" name="analog-mode" value="unscale" /> <span>UNSCALE (REAL → Output INT)</span></label>
+          </div>
+          <div class="preset-row">
+            <button class="btn btn-text preset-analog" data-mode="scale" data-in="13824" data-lo="0" data-hi="10" data-bi="0" type="button">VD1: 13824 (Uni)</button>
+            <button class="btn btn-text preset-analog" data-mode="scale" data-in="13824" data-lo="0" data-hi="10" data-bi="1" type="button">VD2: 13824 (Bi)</button>
+            <button class="btn btn-text preset-analog" data-mode="scale" data-in="30000" data-lo="0" data-hi="10" data-bi="1" type="button">VD3: 30000 (Lỗi)</button>
+            <button class="btn btn-text preset-analog" data-mode="unscale" data-in="5" data-lo="0" data-hi="10" data-bi="0" type="button">UN1: 5.0 (Uni)</button>
+            <button class="btn btn-text preset-analog" data-mode="unscale" data-in="5" data-lo="0" data-hi="10" data-bi="1" type="button">UN2: 5.0 (Bi)</button>
+            <button class="btn btn-text preset-analog" data-mode="unscale" data-in="15" data-lo="0" data-hi="10" data-bi="0" type="button">UN3: 15.0 (Lỗi)</button>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span id="analog-in-label">IN (INT, 0..27648)</span>
+              <input id="analog-in" class="text-input" type="number" step="any" value="13824" />
+            </label>
+            <label class="field">
+              <span>LO_LIM (REAL)</span>
+              <input id="analog-lo" class="text-input" type="number" step="any" value="0" />
+            </label>
+            <label class="field">
+              <span>HI_LIM (REAL)</span>
+              <input id="analog-hi" class="text-input" type="number" step="any" value="10" />
+            </label>
+            <label class="field checkbox-field">
+              <input id="analog-bipolar" type="checkbox" />
+              <span>BIPOLAR = TRUE (K1 = -27648)</span>
+            </label>
+          </div>
+          <div id="analog-result" class="tool-output"></div>
+        </section>
+
+        <!-- Tool 2: S5TIME & S7-300 Addressing -->
+        <section class="card tool-card">
+          <div class="tool-header">
+            <h2>2. Quy đổi S5TIME (16-bit BCD) &amp; Địa chỉ S7-300</h2>
+            <span class="pill pill-chapter">Chương 1 &amp; 4</span>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span>Giá trị BCD (0 – 999)</span>
+              <input id="s5-val" class="text-input" type="number" min="0" max="999" value="10" />
+            </label>
+            <label class="field">
+              <span>Time Base (Bit 13..12)</span>
+              <select id="s5-base" class="select-input">
+                <option value="0">00 — 10 ms (0,01s)</option>
+                <option value="1">01 — 100 ms (0,1s)</option>
+                <option value="2" selected>10 — 1 s</option>
+                <option value="3">11 — 10 s</option>
+              </select>
+            </label>
+          </div>
+          <div id="s5-result" class="tool-output"></div>
+
+          <hr class="divider" />
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Rack (S7-300)</span>
+              <select id="addr-rack" class="select-input">
+                <option value="0">Rack 0</option>
+                <option value="1">Rack 1</option>
+                <option value="2">Rack 2</option>
+                <option value="3">Rack 3</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Slot (SM: 4 – 11)</span>
+              <select id="addr-slot" class="select-input">
+                <option value="4">Slot 4</option>
+                <option value="5">Slot 5</option>
+                <option value="6">Slot 6</option>
+                <option value="7">Slot 7</option>
+                <option value="8">Slot 8</option>
+                <option value="9">Slot 9</option>
+                <option value="10">Slot 10</option>
+                <option value="11">Slot 11</option>
+              </select>
+            </label>
+          </div>
+          <div id="addr-result" class="tool-output"></div>
+        </section>
+
+        <!-- Tool 3: Interactive Timer Waveform Explorer -->
+        <section class="card tool-card tool-card-wide">
+          <div class="tool-header">
+            <h2>3. Mô phỏng Giản đồ Thời gian Timer (SIMATIC &amp; IEC)</h2>
+            <span class="pill pill-chapter">Chương 4</span>
+          </div>
+          <p class="muted-text">Chọn loại Timer để quan sát dạng sóng chuẩn <code>Q</code> ứng với tín hiệu vào <code>S / IN</code> và Reset <code>R</code> (vạch lưới = <code>TV = 5s</code>, khớp Exercise trang 10 Chương 4).</p>
+          <div id="timer-sim-tabs" class="chapter-pills"></div>
+          <div id="timer-sim-svg" class="visual-box"></div>
+          <div id="timer-sim-desc" class="tool-output"></div>
+        </section>
       </div>
     </main>
 
-    <main id="screen-summary" class="hidden">
-      <section class="card summary-hero">
-        <div class="score-circle">
-          <div id="score-ten" class="score-ten">0.0</div>
-          <div class="score-sub">thang điểm 10</div>
-        </div>
-        <div class="summary-stats">
-          <h2>Kết quả bài làm</h2>
-          <p id="summary-headline" class="summary-headline"></p>
-          <div class="stat-chips">
-            <div class="stat-chip stat-correct">Đúng: <strong id="stat-correct">0</strong></div>
-            <div class="stat-chip stat-wrong">Sai: <strong id="stat-wrong">0</strong></div>
-            <div class="stat-chip stat-skip">Bỏ trống: <strong id="stat-skip">0</strong></div>
-            <div class="stat-chip stat-time">Thời gian: <strong id="stat-time">00:00</strong></div>
-          </div>
-          <div class="summary-actions">
-            <button id="btn-retry-wrong" class="btn btn-primary hidden" type="button">Làm lại các câu sai</button>
-            <button id="btn-restart-new" class="btn btn-secondary" type="button">Về trang chủ</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h3>Thống kê theo từng chủ đề</h3>
-        <div id="topic-breakdown" class="breakdown-list"></div>
-      </section>
-
-      <section class="card">
-        <div class="section-header">
-          <h3 id="review-title">Danh sách câu sai &amp; giải thích</h3>
-          <div class="inline-actions">
-            <button id="btn-filter-wrong" class="btn btn-text active-filter" type="button">Chỉ câu sai</button>
-            <button id="btn-filter-all" class="btn btn-text" type="button">Tất cả câu</button>
-          </div>
-        </div>
-        <div id="review-list" class="review-list"></div>
-      </section>
+    <!-- VIEW 4: CHEAT SHEET -->
+    <main id="view-cheatsheet" class="hidden">
+      <div class="card filter-card">
+        <input id="cheat-search" class="text-input" type="search" placeholder="Tìm nhanh trong sổ tay (VD: Clock Memory, OB35, S_ODTS, BI vs BCD, SR vs RS, ISA-S88...)" />
+      </div>
+      <div id="cheatsheet-list" class="cheatsheet-grid"></div>
     </main>
   </div>
 
-  <script src="data/questions-1.js"></script>
-  <script src="data/questions-2.js"></script>
-  <script src="data/questions-3.js"></script>
-  <script src="data/questions-4.js"></script>
-  <script src="data/questions-5.js"></script>
-  <script src="data/questions-6.js"></script>
+  <script src="data/diagrams.js"></script>
+  <script src="data/problems-1.js"></script>
+  <script src="data/problems-2.js"></script>
+  <script src="data/problems-3.js"></script>
+  <script src="data/cheatsheet.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

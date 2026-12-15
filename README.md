@@ -1,21 +1,22 @@
-# Ôn thi Trắc nghiệm — Vật liệu học và xử lý (ME3281)
+# Ôn thi Tự luận PLC — Siemens S7-300 / S7-1200 & TIA Portal
 
-Ứng dụng web tĩnh hỗ trợ ôn thi trắc nghiệm **370 câu trọng tâm** môn **Vật liệu học và xử lý (ME3281)** (đã lọc theo 7 chuyên đề ôn thi, bỏ các câu ngoài trọng tâm), tối ưu giao diện cho cả máy tính và điện thoại.
+Ứng dụng web tĩnh hỗ trợ ôn thi **tự luận môn PLC** tổng hợp đầy đủ lý thuyết trọng tâm, **29 bài tập & ví dụ điển hình** từ toàn bộ 11 bài giảng Chương 1–10 (TS. Trần Ngọc Huy — ĐH Bách Khoa TP.HCM), tối ưu cho cả máy tính và điện thoại.
 
-## Cấu trúc dự án
-- `index.html`, `styles.css`, `app.js`: Giao diện và logic làm bài.
-- `data/questions-1.js` … `questions-6.js`: Ngân hàng 370 câu hỏi kèm giải thích theo 7 chủ đề.
-- `scripts/validate.js`: Kiểm tra tính hợp lệ của bộ câu hỏi (`node scripts/validate.js`).
-- `scripts/package.js`: Đóng gói bản 1 file HTML và file `.zip` vào `dist/` (`node scripts/package.js`).
+## Tính năng chính
+1. **Bài tập & Ví dụ Tự luận (29 bài, C1–C10):**
+   - Bao phủ đủ: Địa chỉ Rack/Slot & Big-Endian, Mạch tự giữ Start NO / Stop NC / OL NC, Bìa Karnaugh 2–3–4 biến, Tiếp điểm NO/NC, Flip-Flop `SR/RS`, Double Coil, 1 nút nhấn 2 tác động `-|P|-`, Word Logic & Clock Memory, Lệnh so sánh, `S5TIME` (`BI` vs `BCD`), Giản đồ sóng 5 SIMATIC Timer & 3 IEC Timer, Khởi động Sao–Tam giác có trễ `40ms`, Counter SIMATIC/IEC, Analog `SCALE (FC105)` / `UNSCALE (FC106)`, `BLKMOV/FILL/CONV/SHR/Date_And_Time`, Lập trình cấu trúc `FC/FB/DB/UDT` (`Math 1`, 2 Motor 1 Timer 16s, `Mode_Selection`, 3 Motor `TONR`), Khối ngắt `OB100`/`OB10–17`, `GRAFCET` (3 cấu trúc L.O.2.1, Chiết rót chai, Kẹp–Khoan 4 xi lanh), `State Diagram` (Đèn giao thông nút đi bộ, Prioritization, 3 Piston) và `ISA-S88` (Bồn gia nhiệt).
+   - Có **ô tự nháp** (tự lưu `localStorage`), **gợi ý mở từng bước**, **lời giải chuẩn kèm sơ đồ LAD/SVG**, **bẫy hay mất điểm** và **đánh dấu tiến độ**.
+2. **Thi thử Tự luận (5 câu — 10 điểm — 90 phút):**
+   - Sinh ngẫu nhiên đề 5 câu phủ đủ 5 nhóm kiến thức, đếm ngược `90:00`, nộp bài mở đáp án chuẩn và tự chấm điểm từng câu.
+3. **Công cụ & Mô phỏng nhanh:**
+   - Máy tính `SCALE (FC105)` / `UNSCALE (FC106)` (có sẵn 6 bộ test slide).
+   - Quy đổi `S5TIME` 16-bit (`W#16#...`, `BI`, 16 bit) & Tra cứu địa chỉ mặc định S7-300 theo Rack/Slot.
+   - Bộ xem giản đồ sóng 5 SIMATIC Timers + 3 IEC Timers.
+4. **Sổ tay Công thức C1–C10:** Tra cứu nhanh theo từ khóa.
 
-## Import lên Google AI Studio
-1. Mở [Google AI Studio](https://aistudio.google.com/) và vào mục **Build**.
-2. Nhấn nút **`+`** ở khung nhập liệu → chọn **Import from GitHub**.
-3. Kết nối tài khoản GitHub (`PhamSuDuy`) và chọn repository này để import và xem trước / chỉnh sửa / triển khai ứng dụng.
+## Import lên Google AI Studio / Chạy cục bộ
+- **Google AI Studio:** Vào **Build** → `+` → **Import from GitHub** → chọn repository này (hoặc nhấn **Pull** nếu đã kết nối trước đó).
+- **Chạy cục bộ:** Mở trực tiếp `index.html` trên trình duyệt (không cần cài đặt hay build).
+- **Kiểm tra & đóng gói:** Chạy `node scripts/package.js`.
 
-## Chạy cục bộ
-- Mở trực tiếp `index.html` trên trình duyệt, hoặc chạy:
-  ```bash
-  python -m http.server 8765
-  ```
-  rồi truy cập `http://localhost:8765/index.html`.
+*(Phiên bản môn Vật liệu học ME3281 trước đó vẫn được lưu nguyên vẹn tại git tag `archive-materials-quiz`).*

@@ -18,6 +18,8 @@ const appJs = fs.readFileSync(path.join(rootDir, "app.js"), "utf8");
 
 const dataOrder = [
   "diagrams.js",
+  "lesson-diagrams.js",
+  "lessons.js",
   "problems-1.js",
   "problems-2.js",
   "problems-3.js",

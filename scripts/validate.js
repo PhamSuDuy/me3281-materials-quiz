@@ -10,6 +10,8 @@ vm.createContext(sandbox);
 
 const loadOrder = [
   "diagrams.js",
+  "lesson-diagrams.js",
+  "lessons.js",
   "problems-1.js",
   "problems-2.js",
   "problems-3.js",
@@ -24,6 +26,8 @@ for (const file of loadOrder) {
 
 const problems = sandbox.window.PLC_PROBLEMS;
 const diagrams = sandbox.window.PLC_DIAGRAMS;
+const lessonDiagrams = sandbox.window.PLC_LESSON_DIAGRAMS;
+const lessons = sandbox.window.PLC_LESSONS;
 const cheatsheet = sandbox.window.PLC_CHEATSHEET;
 
 if (!Array.isArray(problems) || problems.length === 0) {
@@ -32,6 +36,14 @@ if (!Array.isArray(problems) || problems.length === 0) {
 }
 if (!diagrams || typeof diagrams !== "object") {
   console.error("PLC_DIAGRAMS missing.");
+  process.exit(1);
+}
+if (!lessonDiagrams || typeof lessonDiagrams !== "object") {
+  console.error("PLC_LESSON_DIAGRAMS missing.");
+  process.exit(1);
+}
+if (!Array.isArray(lessons) || lessons.length !== 10) {
+  console.error(`PLC_LESSONS expected 10 chapters, got ${Array.isArray(lessons) ? lessons.length : 0}.`);
   process.exit(1);
 }
 if (!Array.isArray(cheatsheet) || cheatsheet.length === 0) {
@@ -92,11 +104,53 @@ for (let g = 1; g <= 5; g++) {
   }
 }
 
+const seenLessonChapters = new Set();
+let lessonDiagramCount = 0;
+for (let i = 0; i < lessons.length; i++) {
+  const l = lessons[i];
+  const label = `lesson[${i}] (${l && l.chapter})`;
+  if (!l.chapter || seenLessonChapters.has(l.chapter)) {
+    console.error(`Invalid or duplicate lesson chapter at ${label}`);
+    errors++;
+  } else {
+    seenLessonChapters.add(l.chapter);
+  }
+  for (const field of ["title", "subtitle", "summary"]) {
+    if (typeof l[field] !== "string" || !l[field].trim()) {
+      console.error(`Missing ${field} at ${label}`);
+      errors++;
+    }
+  }
+  if (!Array.isArray(l.blocks) || l.blocks.length === 0) {
+    console.error(`Missing blocks at ${label}`);
+    errors++;
+  } else {
+    for (const b of l.blocks) {
+      if (!b.heading || !b.bodyHtml) {
+        console.error(`Incomplete lesson block at ${label}`);
+        errors++;
+      }
+      if (b.diagramKey) {
+        lessonDiagramCount++;
+        const exists =
+          specialDiagrams.has(b.diagramKey) ||
+          Boolean(lessonDiagrams[b.diagramKey]) ||
+          Boolean(diagrams[b.diagramKey]);
+        if (!exists) {
+          console.error(`Unknown lesson diagramKey "${b.diagramKey}" at ${label}`);
+          errors++;
+        }
+      }
+    }
+  }
+}
+
 if (errors > 0) {
   console.error(`Validation failed with ${errors} error(s).`);
   process.exit(1);
 }
 
+console.log(`Total PLC lessons: ${lessons.length} (${lessonDiagramCount} illustrated diagram figures)`);
 console.log(`Total PLC problems: ${problems.length}`);
 console.log(`Cheat sheet cards: ${cheatsheet.length}`);
 console.log("By chapter:");

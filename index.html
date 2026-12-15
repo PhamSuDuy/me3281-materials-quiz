@@ -23,7 +23,11 @@
     </header>
 
     <nav class="tabbar" role="tablist" aria-label="Điều hướng chính">
-      <button class="tab-btn active" data-tab="problems" role="tab" aria-selected="true" type="button">
+      <button class="tab-btn active" data-tab="lessons" role="tab" aria-selected="true" type="button">
+        <span>Bài học trực quan</span>
+        <span id="tab-lesson-count" class="tab-badge">10</span>
+      </button>
+      <button class="tab-btn" data-tab="problems" role="tab" aria-selected="false" type="button">
         <span>Bài tập &amp; Ví dụ</span>
         <span id="tab-problem-count" class="tab-badge">0</span>
       </button>
@@ -38,8 +42,24 @@
       </button>
     </nav>
 
+    <!-- VIEW 0: VISUAL LESSONS BY CHAPTER -->
+    <main id="view-lessons">
+      <section class="card lesson-nav-card">
+        <div class="lesson-nav-head">
+          <div>
+            <strong>Lộ trình bài giảng trực quan C1–C10</strong>
+            <p class="muted-text">Chọn chương để học lý thuyết kèm sơ đồ Network LAD &amp; khối hàm minh họa theo slide.</p>
+          </div>
+          <span id="lesson-progress-badge" class="pill pill-chapter">Chương 1 / 10</span>
+        </div>
+        <div id="lesson-chapter-pills" class="chapter-pills" role="group" aria-label="Chọn bài học theo chương"></div>
+      </section>
+
+      <article id="lesson-article" class="card lesson-card"></article>
+    </main>
+
     <!-- VIEW 1: PROBLEMS & EXAMPLES -->
-    <main id="view-problems">
+    <main id="view-problems" class="hidden">
       <section id="problem-list-view">
         <div class="card progress-card">
           <div class="progress-header">
@@ -296,6 +316,8 @@
   </div>
 
   <script src="data/diagrams.js"></script>
+  <script src="data/lesson-diagrams.js"></script>
+  <script src="data/lessons.js"></script>
   <script src="data/problems-1.js"></script>
   <script src="data/problems-2.js"></script>
   <script src="data/problems-3.js"></script>

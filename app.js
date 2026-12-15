@@ -6,9 +6,11 @@
   const EXAM_DURATION_SECONDS = 90 * 60;
 
   const state = {
+    lessons: [],
+    activeLessonChapter: "C1",
     problems: [],
     filtered: [],
-    activeTab: "problems",
+    activeTab: "lessons",
     selectedChapter: "ALL",
     selectedStatus: "all",
     searchQuery: "",
@@ -27,14 +29,20 @@
 
   const dom = {
     masteryPill: document.getElementById("mastery-pill"),
+    tabLessonCount: document.getElementById("tab-lesson-count"),
     tabProblemCount: document.getElementById("tab-problem-count"),
     tabButtons: document.querySelectorAll(".tab-btn"),
     views: {
+      lessons: document.getElementById("view-lessons"),
       problems: document.getElementById("view-problems"),
       exam: document.getElementById("view-exam"),
       tools: document.getElementById("view-tools"),
       cheatsheet: document.getElementById("view-cheatsheet")
     },
+
+    lessonProgressBadge: document.getElementById("lesson-progress-badge"),
+    lessonChapterPills: document.getElementById("lesson-chapter-pills"),
+    lessonArticle: document.getElementById("lesson-article"),
 
     problemListView: document.getElementById("problem-list-view"),
     problemDetailView: document.getElementById("problem-detail-view"),
@@ -158,8 +166,12 @@
   }
 
   function renderDiagramHtml(key) {
+    if (!key) return "";
+    const ld = window.PLC_LESSON_DIAGRAMS;
+    if (ld && ld[key]) return ld[key];
+
     const d = window.PLC_DIAGRAMS;
-    if (!d || !key) return "";
+    if (!d) return "";
     if (key === "all_simatic_timers") {
       return ["S_PULSE", "S_PEXT", "S_ODT", "S_ODTS", "S_OFFDT"]
         .map((k) => `<div style="margin-bottom:10px">${d.timerWaveforms[k].svg}</div>`)
@@ -173,6 +185,133 @@
       );
     }
     return d[key] || "";
+  }
+
+  /* ===================== VISUAL LESSONS ===================== */
+  function renderLessonPills() {
+    if (!dom.lessonChapterPills) return;
+    dom.lessonChapterPills.innerHTML = "";
+    state.lessons.forEach((lesson) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className =
+        "chapter-pill-btn" + (state.activeLessonChapter === lesson.chapter ? " active" : "");
+      btn.textContent = lesson.shortName || lesson.chapter;
+      btn.addEventListener("click", () => {
+        state.activeLessonChapter = lesson.chapter;
+        renderLessonPills();
+        renderActiveLesson();
+      });
+      dom.lessonChapterPills.appendChild(btn);
+    });
+  }
+
+  function renderActiveLesson() {
+    if (!dom.lessonArticle || state.lessons.length === 0) return;
+    let idx = state.lessons.findIndex((l) => l.chapter === state.activeLessonChapter);
+    if (idx < 0) {
+      idx = 0;
+      state.activeLessonChapter = state.lessons[0].chapter;
+    }
+    const lesson = state.lessons[idx];
+    const chapterProblemsCount = state.problems.filter((p) => p.chapter === lesson.chapter).length;
+
+    if (dom.lessonProgressBadge) {
+      dom.lessonProgressBadge.textContent = `Bài ${idx + 1} / ${state.lessons.length}`;
+    }
+
+    const blocksHtml = (lesson.blocks || [])
+      .map((block) => {
+        const svgHtml = block.diagramKey ? renderDiagramHtml(block.diagramKey) : "";
+        return `
+          <section class="lesson-section">
+            <h3 class="lesson-section-title">${escapeHtml(block.heading)}</h3>
+            <div class="rich-content">${block.bodyHtml || ""}</div>
+            ${
+              svgHtml
+                ? `<figure class="lesson-figure">
+                     ${svgHtml}
+                     ${block.caption ? `<figcaption class="lesson-caption">${escapeHtml(block.caption)}</figcaption>` : ""}
+                   </figure>`
+                : ""
+            }
+          </section>
+        `;
+      })
+      .join("");
+
+    const keyPointsHtml =
+      Array.isArray(lesson.keyPoints) && lesson.keyPoints.length > 0
+        ? `<div class="lesson-keypoints">
+             <h3>★ Ghi nhớ trọng tâm khi làm bài thi tự luận</h3>
+             <ul>${lesson.keyPoints.map((kp) => `<li>${escapeHtml(kp)}</li>`).join("")}</ul>
+           </div>`
+        : "";
+
+    const prevLesson = idx > 0 ? state.lessons[idx - 1] : null;
+    const nextLesson = idx < state.lessons.length - 1 ? state.lessons[idx + 1] : null;
+
+    dom.lessonArticle.innerHTML = `
+      <header class="lesson-header">
+        <div class="detail-meta">
+          <span class="pill pill-chapter">${escapeHtml(lesson.chapter)}</span>
+          <span class="source-tag">${escapeHtml(lesson.subtitle || "")}</span>
+        </div>
+        <h2 class="detail-title">${escapeHtml(lesson.title)}</h2>
+        <p class="lesson-summary">${escapeHtml(lesson.summary || "")}</p>
+      </header>
+      ${blocksHtml}
+      ${keyPointsHtml}
+      <footer class="lesson-nav-footer">
+        <div class="lesson-nav-arrows">
+          <button id="btn-prev-lesson" class="btn btn-secondary" type="button" ${prevLesson ? "" : "disabled"}>
+            ← ${prevLesson ? escapeHtml(prevLesson.chapter) : "Đầu"}
+          </button>
+          <button id="btn-next-lesson" class="btn btn-secondary" type="button" ${nextLesson ? "" : "disabled"}>
+            ${nextLesson ? escapeHtml(nextLesson.chapter) : "Cuối"} →
+          </button>
+        </div>
+        <button id="btn-practice-chapter" class="btn btn-primary" type="button">
+          Luyện ${chapterProblemsCount} bài tập ${escapeHtml(lesson.chapter)} →
+        </button>
+      </footer>
+    `;
+
+    const btnPrev = document.getElementById("btn-prev-lesson");
+    const btnNext = document.getElementById("btn-next-lesson");
+    const btnPractice = document.getElementById("btn-practice-chapter");
+
+    if (btnPrev && prevLesson) {
+      btnPrev.addEventListener("click", () => {
+        state.activeLessonChapter = prevLesson.chapter;
+        renderLessonPills();
+        renderActiveLesson();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    if (btnNext && nextLesson) {
+      btnNext.addEventListener("click", () => {
+        state.activeLessonChapter = nextLesson.chapter;
+        renderLessonPills();
+        renderActiveLesson();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    if (btnPractice) {
+      btnPractice.addEventListener("click", () => {
+        state.selectedChapter = lesson.chapter;
+        state.selectedStatus = "all";
+        state.searchQuery = "";
+        dom.searchInput.value = "";
+        dom.statusFilter.value = "all";
+        dom.problemDetailView.classList.add("hidden");
+        dom.problemListView.classList.remove("hidden");
+        renderChapterPills();
+        renderProblemGrid();
+        switchTab("problems");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
   }
 
   /* ===================== TAB NAVIGATION ===================== */
@@ -782,11 +921,18 @@
   }
 
   function init() {
+    state.lessons = Array.isArray(window.PLC_LESSONS) ? window.PLC_LESSONS : [];
     state.problems = Array.isArray(window.PLC_PROBLEMS) ? window.PLC_PROBLEMS : [];
     state.ratings = safeReadStorage(STORAGE_RATINGS_KEY);
     state.notes = safeReadStorage(STORAGE_NOTES_KEY);
 
+    if (dom.tabLessonCount) {
+      dom.tabLessonCount.textContent = String(state.lessons.length);
+    }
+
     updateMasteryUI();
+    renderLessonPills();
+    renderActiveLesson();
     renderChapterPills();
     renderProblemGrid();
     updateAnalogCalc();

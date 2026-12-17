@@ -6,30 +6,28 @@ const rootDir = path.resolve(__dirname, "..");
 const distDir = path.join(rootDir, "dist");
 const dataDir = path.join(rootDir, "data");
 
+// 1. Validate question bank and handbook data first
 execFileSync(process.execPath, [path.join(__dirname, "validate.js")], {
   stdio: "inherit"
 });
 
 fs.mkdirSync(distDir, { recursive: true });
 
+// 2. Build self-contained single-file HTML
 const html = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(rootDir, "styles.css"), "utf8");
 const appJs = fs.readFileSync(path.join(rootDir, "app.js"), "utf8");
 
-const dataOrder = [
-  "diagrams.js",
-  "lesson-diagrams.js",
-  "lessons.js",
-  "problems-1.js",
-  "problems-2.js",
-  "problems-3.js",
-  "cheatsheet.js"
-];
+const questionFiles = fs
+  .readdirSync(dataDir)
+  .filter((f) => /^questions-c\d+\.js$/.test(f))
+  .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
 
 const escapeClosingScript = (code) => code.replace(/<\/script>/gi, "<\\/script>");
 
 const combinedJs = [
-  ...dataOrder.map((f) => fs.readFileSync(path.join(dataDir, f), "utf8")),
+  ...questionFiles.map((f) => fs.readFileSync(path.join(dataDir, f), "utf8")),
+  fs.readFileSync(path.join(dataDir, "handbook.js"), "utf8"),
   appJs
 ]
   .map(escapeClosingScript)
@@ -45,10 +43,15 @@ singleHtml = singleHtml.replace(
   () => `\n  <script>\n${combinedJs}\n  </script>`
 );
 
-const singleOutPath = path.join(distDir, "plc-review-single.html");
+if (singleHtml.includes('src="app.js"') || singleHtml.includes('href="styles.css"')) {
+  throw new Error("Failed to inline assets into single-file HTML");
+}
+
+const singleOutPath = path.join(distDir, "cnmt-quiz-single.html");
 fs.writeFileSync(singleOutPath, singleHtml, "utf8");
 
-const zipOutPath = path.join(distDir, "plc-review-s7-300.zip");
+// 3. Build ZIP archive containing the static web app
+const zipOutPath = path.join(distDir, "cnmt-quiz.zip");
 if (fs.existsSync(zipOutPath)) {
   fs.unlinkSync(zipOutPath);
 }
@@ -56,13 +59,16 @@ if (fs.existsSync(zipOutPath)) {
 const psCmd = [
   "$ErrorActionPreference = 'Stop'",
   `Set-Location '${rootDir.replace(/'/g, "''")}'`,
-  "Compress-Archive -Path @('index.html','styles.css','app.js','README.md','data') -DestinationPath 'dist\\plc-review-s7-300.zip' -CompressionLevel Optimal -Force"
+  "Compress-Archive -Path @('index.html','styles.css','app.js','README.md','data') -DestinationPath 'dist\\cnmt-quiz.zip' -CompressionLevel Optimal -Force"
 ].join("; ");
 
 execFileSync("powershell.exe", ["-NoProfile", "-Command", psCmd], {
   stdio: "inherit"
 });
 
-console.log(`Built: ${singleOutPath} (${(fs.statSync(singleOutPath).size / 1024).toFixed(1)} KB)`);
-console.log(`Built: ${zipOutPath} (${(fs.statSync(zipOutPath).size / 1024).toFixed(1)} KB)`);
+const singleSizeKb = (fs.statSync(singleOutPath).size / 1024).toFixed(1);
+const zipSizeKb = (fs.statSync(zipOutPath).size / 1024).toFixed(1);
+
+console.log(`Built: ${singleOutPath} (${singleSizeKb} KB)`);
+console.log(`Built: ${zipOutPath} (${zipSizeKb} KB)`);
 console.log("PACKAGE_OK");

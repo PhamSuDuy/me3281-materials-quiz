@@ -5,157 +5,104 @@ const vm = require("vm");
 const rootDir = path.resolve(__dirname, "..");
 const dataDir = path.join(rootDir, "data");
 
+const questionFiles = fs
+  .readdirSync(dataDir)
+  .filter((f) => /^questions-c\d+\.js$/.test(f))
+  .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
+
+if (questionFiles.length !== 4) {
+  throw new Error(`Expected 4 chapter question files, found ${questionFiles.length}`);
+}
+
 const sandbox = { window: {} };
-vm.createContext(sandbox);
+for (const file of questionFiles) {
+  const code = fs.readFileSync(path.join(dataDir, file), "utf8");
+  vm.runInNewContext(code, sandbox, { filename: file });
+}
+const handbookCode = fs.readFileSync(path.join(dataDir, "handbook.js"), "utf8");
+vm.runInNewContext(handbookCode, sandbox, { filename: "handbook.js" });
 
-const loadOrder = [
-  "diagrams.js",
-  "lesson-diagrams.js",
-  "lessons.js",
-  "problems-1.js",
-  "problems-2.js",
-  "problems-3.js",
-  "cheatsheet.js"
-];
+const questions = sandbox.window.QUESTIONS;
+const handbook = sandbox.window.HANDBOOK_SECTIONS;
 
-for (const file of loadOrder) {
-  const fullPath = path.join(dataDir, file);
-  const code = fs.readFileSync(fullPath, "utf8");
-  vm.runInContext(code, sandbox, { filename: fullPath });
+if (!Array.isArray(questions) || questions.length < 150) {
+  throw new Error(`Invalid question bank size: ${questions ? questions.length : 0}`);
 }
 
-const problems = sandbox.window.PLC_PROBLEMS;
-const diagrams = sandbox.window.PLC_DIAGRAMS;
-const lessonDiagrams = sandbox.window.PLC_LESSON_DIAGRAMS;
-const lessons = sandbox.window.PLC_LESSONS;
-const cheatsheet = sandbox.window.PLC_CHEATSHEET;
-
-if (!Array.isArray(problems) || problems.length === 0) {
-  console.error("PLC_PROBLEMS is empty or missing.");
-  process.exit(1);
-}
-if (!diagrams || typeof diagrams !== "object") {
-  console.error("PLC_DIAGRAMS missing.");
-  process.exit(1);
-}
-if (!lessonDiagrams || typeof lessonDiagrams !== "object") {
-  console.error("PLC_LESSON_DIAGRAMS missing.");
-  process.exit(1);
-}
-if (!Array.isArray(lessons) || lessons.length !== 10) {
-  console.error(`PLC_LESSONS expected 10 chapters, got ${Array.isArray(lessons) ? lessons.length : 0}.`);
-  process.exit(1);
-}
-if (!Array.isArray(cheatsheet) || cheatsheet.length === 0) {
-  console.error("PLC_CHEATSHEET missing.");
-  process.exit(1);
+if (!Array.isArray(handbook) || handbook.length !== 4) {
+  throw new Error(`Expected 4 handbook chapters, found ${handbook ? handbook.length : 0}`);
 }
 
-const specialDiagrams = new Set(["all_simatic_timers", "iec_tp_compare"]);
 const seenIds = new Set();
-const byChapter = new Map();
-const byGroup = new Map();
-let errors = 0;
+const seenPrompts = new Set();
+const chapterCounts = new Map();
+const answerDist = [0, 0, 0, 0];
 
-for (let i = 0; i < problems.length; i++) {
-  const p = problems[i];
-  const label = `index ${i} (id=${p && p.id})`;
-
-  if (!p.id || seenIds.has(p.id)) {
-    console.error(`Invalid or duplicate id at ${label}`);
-    errors++;
-  } else {
-    seenIds.add(p.id);
+for (const q of questions) {
+  if (!q || typeof q.id !== "string" || !q.id.trim()) {
+    throw new Error("Question missing valid id");
   }
+  if (seenIds.has(q.id)) {
+    throw new Error(`Duplicate question id: ${q.id}`);
+  }
+  seenIds.add(q.id);
 
-  for (const field of ["chapter", "chapterTitle", "source", "title", "summary", "promptHtml", "solutionHtml"]) {
-    if (typeof p[field] !== "string" || !p[field].trim()) {
-      console.error(`Missing ${field} at ${label}`);
-      errors++;
+  if (typeof q.chapter !== "string" || !q.chapter.trim()) {
+    throw new Error(`Question ${q.id} missing chapter`);
+  }
+  if (typeof q.topic !== "string" || !q.topic.trim()) {
+    throw new Error(`Question ${q.id} missing topic`);
+  }
+  if (typeof q.q !== "string" || q.q.trim().length < 15) {
+    throw new Error(`Question ${q.id} prompt too short`);
+  }
+  const normQ = q.q.trim().toLowerCase();
+  if (seenPrompts.has(normQ)) {
+    throw new Error(`Duplicate question prompt at ${q.id}`);
+  }
+  seenPrompts.add(normQ);
+
+  if (!Array.isArray(q.options) || q.options.length !== 4) {
+    throw new Error(`Question ${q.id} must have exactly 4 options`);
+  }
+  const optSet = new Set();
+  for (const opt of q.options) {
+    if (typeof opt !== "string" || !opt.trim()) {
+      throw new Error(`Question ${q.id} has empty option`);
     }
-  }
-
-  if (!Number.isInteger(p.examGroup) || p.examGroup < 1 || p.examGroup > 5) {
-    console.error(`Invalid examGroup (${p.examGroup}) at ${label}`);
-    errors++;
-  } else {
-    byGroup.set(p.examGroup, (byGroup.get(p.examGroup) || 0) + 1);
-  }
-
-  if (!Array.isArray(p.hints) || p.hints.length === 0) {
-    console.error(`Missing hints at ${label}`);
-    errors++;
-  }
-
-  for (const dKey of [p.promptDiagram, p.solutionDiagram]) {
-    if (dKey && !specialDiagrams.has(dKey) && !diagrams[dKey]) {
-      console.error(`Unknown diagram key "${dKey}" at ${label}`);
-      errors++;
+    const key = opt.trim().toLowerCase();
+    if (optSet.has(key)) {
+      throw new Error(`Question ${q.id} has duplicate option text`);
     }
+    optSet.add(key);
   }
 
-  byChapter.set(p.chapter, (byChapter.get(p.chapter) || 0) + 1);
+  if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) {
+    throw new Error(`Question ${q.id} has invalid answer index: ${q.answer}`);
+  }
+  if (typeof q.explain !== "string" || q.explain.trim().length < 15) {
+    throw new Error(`Question ${q.id} missing detailed explanation`);
+  }
+
+  chapterCounts.set(q.chapter, (chapterCounts.get(q.chapter) || 0) + 1);
+  answerDist[q.answer] += 1;
 }
 
-for (let g = 1; g <= 5; g++) {
-  if (!byGroup.get(g)) {
-    console.error(`Exam group ${g} has 0 problems.`);
-    errors++;
-  }
+if (chapterCounts.size !== 4) {
+  throw new Error(`Expected 4 chapters in question bank, got ${chapterCounts.size}`);
 }
 
-const seenLessonChapters = new Set();
-let lessonDiagramCount = 0;
-for (let i = 0; i < lessons.length; i++) {
-  const l = lessons[i];
-  const label = `lesson[${i}] (${l && l.chapter})`;
-  if (!l.chapter || seenLessonChapters.has(l.chapter)) {
-    console.error(`Invalid or duplicate lesson chapter at ${label}`);
-    errors++;
-  } else {
-    seenLessonChapters.add(l.chapter);
-  }
-  for (const field of ["title", "subtitle", "summary"]) {
-    if (typeof l[field] !== "string" || !l[field].trim()) {
-      console.error(`Missing ${field} at ${label}`);
-      errors++;
-    }
-  }
-  if (!Array.isArray(l.blocks) || l.blocks.length === 0) {
-    console.error(`Missing blocks at ${label}`);
-    errors++;
-  } else {
-    for (const b of l.blocks) {
-      if (!b.heading || !b.bodyHtml) {
-        console.error(`Incomplete lesson block at ${label}`);
-        errors++;
-      }
-      if (b.diagramKey) {
-        lessonDiagramCount++;
-        const exists =
-          specialDiagrams.has(b.diagramKey) ||
-          Boolean(lessonDiagrams[b.diagramKey]) ||
-          Boolean(diagrams[b.diagramKey]);
-        if (!exists) {
-          console.error(`Unknown lesson diagramKey "${b.diagramKey}" at ${label}`);
-          errors++;
-        }
-      }
-    }
+for (let i = 0; i < 4; i++) {
+  const ratio = answerDist[i] / questions.length;
+  if (ratio < 0.18 || ratio > 0.32) {
+    throw new Error(`Unbalanced answer distribution: ${answerDist.join("/")}`);
   }
 }
 
-if (errors > 0) {
-  console.error(`Validation failed with ${errors} error(s).`);
-  process.exit(1);
+console.log(`Validated ${questions.length} questions across ${chapterCounts.size} chapters:`);
+for (const [ch, count] of chapterCounts.entries()) {
+  console.log(`  - ${ch}: ${count} câu`);
 }
-
-console.log(`Total PLC lessons: ${lessons.length} (${lessonDiagramCount} illustrated diagram figures)`);
-console.log(`Total PLC problems: ${problems.length}`);
-console.log(`Cheat sheet cards: ${cheatsheet.length}`);
-console.log("By chapter:");
-for (const [ch, count] of byChapter.entries()) {
-  console.log(`  - ${ch}: ${count}`);
-}
-console.log("By exam group (1..5):", Array.from(byGroup.entries()).sort((a, b) => a[0] - b[0]));
+console.log(`Answer distribution (A/B/C/D): ${answerDist.join(" / ")}`);
+console.log(`Handbook sections: ${handbook.length}`);
 console.log("OK");

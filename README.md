@@ -1,22 +1,22 @@
-# Ôn thi Trắc nghiệm — Con người và Môi trường (CNMT)
+# Ôn thi Trắc nghiệm — Pháp luật Việt Nam đại cương (SP1039)
 
-Ứng dụng web tĩnh (không cần build, chạy trực tiếp offline) dùng để ôn thi trắc nghiệm toàn bộ 4 chương môn **Con người và Môi trường**.
+Ứng dụng web tĩnh (không cần build, chạy offline & responsive mobile) hỗ trợ ôn thi trắc nghiệm môn **Pháp luật Việt Nam đại cương (SP1039)**.
 
-## Tính năng chính
+## Ngân hàng 160 câu hỏi trắc nghiệm
 
-- **Ngân hàng 160 câu hỏi trắc nghiệm** bám sát slide bài giảng 4 chương:
-  - **Chương 1 (35 câu):** Khí hậu, môi trường địa hóa, 3 học thuyết dân số (Malthus, Quá độ dân số, Mác–Lênin), động học dân số, bài tập tính dân số 2 dạng công thức, đô thị hóa và Dấu chân sinh thái (`Gha`).
-  - **Chương 2 (45 câu):** Khái niệm – 5 chức năng – 3 thành phần môi trường, 4 quyển Trái Đất, Phát triển bền vững (WCED 1987), Sinh thái học & quy tắc 10%, 5 chu trình sinh–địa–hóa, Tài nguyên thiên nhiên & 3 Luật tiêu biểu.
-  - **Chương 3 (50 câu):** Tương tác CN–MT & vượt ngưỡng sinh thái, phá rừng & sinh vật ngoại lai (Mai dương, Ốc bươu vàng), cạn kiệt khoáng sản – nước – đất, ô nhiễm không khí & thang AQI, 5 hiện tượng khí quyển đặc biệt (so sánh London smog vs Los Angeles smog), ô nhiễm đất/biển/nước lục địa & phú dưỡng hóa, bệnh lý kim loại nặng (Itai-Itai, Minamata, Arsen, Chì) và vi sinh vật đường nước.
-  - **Chương 4 (30 câu):** Trình tự triển khai & chu trình chính sách 4 bước, 3 nguyên tắc (Phòng ngừa, PPP, Hợp tác), 4 nhóm công cụ quản lý MT&TN (CAC, Kinh tế, Truyền thông, KH&CN) và Hệ thống QLNN về TN&MT Việt Nam (VEPA, C49, PC49, Sở TN&MT, TP.HCM).
-- **4 chế độ làm bài:** Luyện tập theo chương/chuyên đề, Thi thử 50 câu / 45 phút (phân bổ đều 4 chương), Ôn câu hay sai và Ôn câu đánh dấu ⭐ (lưu tự động trong `localStorage`).
-- **Sổ tay 4 chương:** Tóm tắt trọng tâm, bảng so sánh London smog vs Los Angeles smog và tìm kiếm tức thì không phân biệt dấu.
-- **Máy tính Dân số:** Hỗ trợ kiểm tra nhanh cả 2 công thức dự báo dân số của Chương 1 kèm nút nạp bài tập mẫu từ slide.
+- **Đề thi mẫu gốc (40 câu — L.O1 & L.O2):** Giữ nguyên nội dung và thứ tự phương án A–D của 40 câu đề mẫu ĐH Bách Khoa TP.HCM kèm lời giải chi tiết từng bước tính và điều luật trích dẫn.
+- **Chuyên đề 1 — Nhà nước, Bộ máy NN & VBQPPL (25 câu):** Hiến pháp 2013, thẩm quyền & thứ bậc VBQPPL, cơ cấu QPPL (Giả định – Quy định – Chế tài), quan hệ PL, vi phạm PL và trách nhiệm pháp lý.
+- **Chuyên đề 2 — Luật Hình sự BLHS 2015 sđ 2017 (30 câu):** Phân loại 4 loại tội phạm (Điều 9), 4 loại lỗi, tuổi chịu TNHS (Điều 12), loại trừ TNHS, đồng phạm, hệ thống hình phạt & bài tập tổng hợp hình phạt (Điều 55, 56, 65 án treo).
+- **Chuyên đề 3 — Luật Dân sự & Thừa kế BLDS 2015 (35 câu):** NLHVDS, pháp nhân, bất động sản/động sản, đòi lại tài sản (Điều 166–168), giao dịch vô hiệu, 3 hàng thừa kế, thừa kế thế vị (Điều 652), Điều 621, Điều 644 (2/3 suất) và bài tập chia di sản.
+- **Chuyên đề 4 — Luật Lao động BLLĐ 2019 & Xử lý VPHC (30 câu):** HĐLĐ, thử việc, báo trước đơn phương chấm dứt & Điều 41, lương tăng ca, kỷ luật lao động và Luật XLVPHC.
 
-## Cách sử dụng
+## Tiện ích đi kèm
 
-- Mở trực tiếp `index.html` trên trình duyệt, hoặc mở bản đóng gói 1 tệp `dist/cnmt-quiz-single.html`.
-- Kiểm thử dữ liệu và đóng gói lại bản phân phối:
-  ```powershell
-  node scripts/package.js
-  ```
+- **Sổ tay Điều luật:** Tra cứu nhanh 4 chuyên đề kèm bảng thứ bậc VBQPPL, bảng phân loại tội phạm và bảng quy định BLLĐ 2019.
+- **Máy tính Pháp lý:** Tự động tính **Tổng hợp hình phạt (Điều 55, 56, 65 BLHS)** và **Thừa kế & Điều 644 (2/3 suất PL)** kèm nút nạp nhanh Câu 7, 23, 25, 33, 40 từ đề mẫu.
+
+## Đóng gói & Kiểm thử
+
+```powershell
+node scripts/package.js
+```

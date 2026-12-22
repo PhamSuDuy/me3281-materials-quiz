@@ -1,151 +1,149 @@
 window.HANDBOOK_SECTIONS = [
   {
-    id: "hb-c1",
-    chapter: "Chương 1",
-    title: "Con người, Khí hậu, Học thuyết Dân số & Dấu chân Sinh thái",
-    tags: ["khí hậu", "địa hóa", "Malthus", "quá độ dân số", "Mác-Lênin", "Gha", "công thức dân số"],
+    id: "hb-nn",
+    chapter: "Chuyên đề 1",
+    title: "Nhà nước, Bộ máy NN, Thứ bậc VBQPPL & Cơ cấu QPPL",
+    tags: ["Quốc hội", "Chính phủ", "TAND", "VKSND", "VBQPPL", "Pháp lệnh", "Thông tư", "Giả định", "Quy định", "Chế tài"],
     cards: [
       {
-        heading: "Khí hậu & Môi trường địa hóa",
+        heading: "Bộ máy Nhà nước CHXHCN Việt Nam (Hiến pháp 2013)",
         bullets: [
-          "Khí hậu = tổ hợp nhiệt độ, độ ẩm, gió, mây mưa, nắng tuyết; gồm 4 cấp: toàn cầu → địa phương → tiểu khí hậu → vi khí hậu.",
-          "Thân nhiệt ổn định ~37°C; nhiệt độ môi trường tối ưu: 22–27°C (khuyến cáo máy lạnh mùa hè: 25–26°C).",
-          "Rào chắn tự nhiên (sông, hồ, biển, núi, cây rừng) vs rào chắn nhân tạo (nhà cửa, quần áo, tiện nghi).",
-          "Khoáng chất địa hóa: thiếu Iode → bướu cổ; thiếu Fluor → sâu răng; thiếu Canxi → còi xương."
+          "Quyền lực nhà nước là thống nhất (thuộc về Nhân dân và tập trung ở Quốc hội), có sự phân công, phối hợp, kiểm soát giữa Lập pháp – Hành pháp – Tư pháp.",
+          "Quốc hội (Điều 69): Cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất; duy nhất có quyền lập hiến, lập pháp. Cơ quan thường trực là UBTVQH.",
+          "Chính phủ (Điều 94): Cơ quan hành chính nhà nước cao nhất, thực hiện quyền hành pháp, là cơ quan chấp hành của Quốc hội. Thủ tướng do Quốc hội bầu trong số ĐBQH.",
+          "TAND (Điều 102): Cơ quan xét xử, thực hiện quyền tư pháp. VKSND (Điều 107): Thực hành quyền công tố và kiểm sát hoạt động tư pháp.",
+          "Địa phương: HĐND là cơ quan quyền lực nhà nước ở địa phương (đại diện Nhân dân); UBND là cơ quan chấp hành của HĐND và là cơ quan hành chính ở địa phương."
         ]
       },
       {
-        heading: "3 Học thuyết Dân số học",
-        bullets: [
-          "Thuyết Malthus (1766–1834): Dân số tăng theo cấp số nhân (2,4,8...), lương thực tăng theo cấp số cộng (1,2,3,4...). Ưu: công đầu báo động nguy cơ tăng DS. Hạn chế: coi là quy luật tự nhiên vĩnh viễn, giải pháp \"hạn chế mạnh\" sai lệch.",
-          "Thuyết quá độ dân số: GĐ 1 (sinh cao, tử cao → tăng chậm) → GĐ 2 quá độ (sinh cao, tử giảm mạnh nhờ YTCC & NN → bùng nổ) → GĐ 3 sau quá độ / Tân Malthus (sinh thấp, tử thấp → ổn định nhờ KHHGĐ, ngừa thai, độc thân, vô sinh).",
-          "Học thuyết Mác – Lênin: Mỗi phương thức sản xuất / hình thái KT-XH có quy luật dân số tương ứng; mỗi quốc gia phải xác định quy mô dân số tối ưu."
-        ]
-      },
-      {
-        heading: "Số liệu, Công thức Dân số & Dấu chân sinh thái",
-        bullets: [
-          "Đỉnh tỉ lệ tăng DS thế giới: 2,2%/năm (1963–64); đỉnh DS tăng thêm: 87,4 triệu/năm (1989–90).",
-          "Di dân thuần = Di dân vào − Di dân ra; Tốc độ thay đổi dân = (Sinh suất − Tử suất) + Di dân thuần.",
-          "Mô hình mũ: Pₙ = P₀(1 + r)ⁿ; Thời gian tăng gấp đôi: T₂ = ln(2)/ln(1 + r) ≈ 70 / r(%).",
-          "Mô hình bão hòa S: Pₙ = P₀ + (S − P₀)[1 − e^(−k(tₙ − t₀))].",
-          "Dấu chân sinh thái (1990 — William E. Rees & Mathis Wackernagel, ĐH British Columbia): đơn vị Gha (≈ 1 ha đất chuẩn)."
-        ]
-      }
-    ]
-  },
-  {
-    id: "hb-c2",
-    chapter: "Chương 2",
-    title: "Môi trường, 4 Quyển Trái Đất, Sinh thái học & Tài nguyên",
-    tags: ["khí quyển", "thủy quyển", "thạch quyển", "sinh quyển", "PTBV", "chu trình nitơ", "tháp sinh thái", "tài nguyên"],
-    cards: [
-      {
-        heading: "Môi trường, 4 Quyển & Phát triển bền vững",
-        bullets: [
-          "3 thành phần MT: Tự nhiên, Xã hội, Nhân tạo. 5 chức năng: không gian sống, cung cấp TN, chứa phế thải, giảm nhẹ/che chắn thiên tai, lưu trữ & cung cấp thông tin.",
-          "Khí quyển (5 tầng): Đối lưu (0–10 km) → Bình lưu (10–50 km, tầng O₃ ở ~25 km) → Trung quyển (50–90 km) → Tầng nhiệt (90–500 km, −92°C → +1.200°C) → Tầng ngoài (>500 km). Thành phần: N₂ 78,08%, O₂ 20,91%, Ar 0,93%, CO₂ 0,035%.",
-          "Thủy quyển: 71% bề mặt TĐ; 97% mặn, 2% băng cực, 1% nước ngọt (dùng được < 1/100.000). Nhu cầu/người/ngày: 250 L SH, 1.500 L CN, 2.000 L NN.",
-          "Thạch quyển: Nhân (~7.000 km), Manti (~2.900 km), Vỏ lục địa (60–70 km, 3 lớp: trầm tích–granit–bazan), Vỏ đại dương (2–8 km, 2 lớp: trầm tích–bazan).",
-          "Tai biến MT: Nguy cơ/hiểm họa → Phát triển → Sự cố MT. Phát triển bền vững (1987 — WCED/Brundtland): 3 trụ cột Kinh tế – Môi trường – Xã hội."
-        ]
-      },
-      {
-        heading: "Sinh thái học & 5 Chu trình Sinh – Địa – Hóa",
-        bullets: [
-          "Hệ sinh thái = Quần xã SV + Môi trường xung quanh + Năng lượng mặt trời. Quy tắc 10%: mỗi bậc dinh dưỡng chỉ giữ ~10% năng lượng bậc trước (1000 → 100 → 10 → 1 kcal).",
-          "3 loại tháp: Tháp số lượng, Tháp sinh khối (g/m²), Tháp năng lượng. Năng suất sơ cấp cao nhất: cửa sông/đầm lầy & rừng mưa nhiệt đới.",
-          "Chu trình hoàn hảo (C, N — kho khí quyển) vs Không hoàn hảo (P, S — lắng tụ trầm tích).",
-          "Chu trình Nitơ (4 bước): Cố định đạm (cây họ đậu) → Ammon hóa (→ NH₄⁺) → Nitrat hóa (Nitrosomonas: NH₄⁺→NO₂⁻; Nitrobacter: NO₂⁻→NO₃⁻) → Khử nitrat hóa (VK kỵ khí: NO₃⁻→N₂).",
-          "Kho chứa lớn nhất: Cacbon ở đá trầm tích/trầm tích biển; Lưu huỳnh ở nước biển; Photpho từ quặng apatit."
-        ]
-      },
-      {
-        heading: "Tài nguyên thiên nhiên & 3 Luật tiêu biểu",
-        bullets: [
-          "Khác biệt TNTN vs MT: khả năng mang lại lợi ích và sản sinh giá trị kinh tế.",
-          "3 nhóm TNTN: Vĩnh viễn (mặt trời, gió, thủy triều), Không tái tạo (hóa thạch, khoáng sản), Có thể tái tạo (không khí sạch, nước ngọt, đất phì nhiêu, sinh vật).",
-          "Rừng (3 loại chức năng): Rừng đặc dụng, Rừng phòng hộ, Rừng sản xuất. ĐDSH gồm 3 cấp: di truyền, loài, hệ sinh thái.",
-          "3 Luật: Luật Tài nguyên nước 17/2012/QH13; Luật BV&PT rừng 29/2004/QH11; Luật SDNL tiết kiệm & hiệu quả 50/2010/QH12."
-        ]
-      }
-    ]
-  },
-  {
-    id: "hb-c3",
-    chapter: "Chương 3",
-    title: "Tương tác Con người – Môi trường, Ô nhiễm & Sức khỏe",
-    tags: ["vượt ngưỡng", "mai dương", "ốc bươu vàng", "AQI", "nhà kính", "mưa axit", "London smog", "Los Angeles smog", "phú dưỡng", "Minamata", "Itai-Itai", "BOD", "COD", "dioxin"],
-    cards: [
-      {
-        heading: "Vượt ngưỡng sinh thái, Rừng & Sinh vật ngoại lai",
-        bullets: [
-          "Tác động tăng dần: Săn bắt hái lượm < Nông nghiệp truyền thống < Nông nghiệp công nghiệp hóa.",
-          "Vượt ngưỡng sinh thái (Ecological overshoot): bắt đầu thập niên 1980; năm 2009 dùng 140% (vượt 40%); ngày vượt ngưỡng dịch sớm từ 1/11 (2000) → 25/9 (2009).",
-          "Rừng che ~29–30% lục địa, nhà của >70% loài SV. Du canh/nông nghiệp chiếm ~60% phá rừng nhiệt đới; châu Á mất ~70% rừng nguyên sinh. VN tăng độ che phủ chủ yếu bằng rừng trồng thuần loại → ĐDSH thấp.",
-          "Sinh vật ngoại lai điển hình: Mai dương (Mimosa pigra — theo sông Mekong, lấn VQG Tràm Chim) và Ốc bươu vàng (nhập thập niên 1980s, phá lúa ĐBSCL)."
-        ]
-      },
-      {
-        heading: "Ô nhiễm không khí, AQI & So sánh Smog",
-        bullets: [
-          "Sơ cấp (SO₂, NO, CO, H₂S, NH₃, HF) vs Thứ cấp (SO₃, H₂SO₄, NO₂, HNO₃, O₃, PAN). Bụi PM₁₀ < 10 µm.",
-          "AQI (EPA tính cho 5 chất: hạt lơ lửng, SO₂, CO, O₃, NO₂): 0–50 Xanh lá (Tốt), 51–100 Vàng (Ôn hòa), 101–150 Cam (Nhạy cảm), 151–200 Đỏ (Không tốt), 201–300 Tím (Xấu), 301–500 Nâu (Độc hại).",
-          "Toàn cầu: Hiệu ứng nhà kính (hơi nước 36–70%, CO₂ 9–26%; N₂/O₂/Ar KHÔNG phải KNK), Thủng tầng ozon (10/1985 Nam Cực, CFC), BĐKH (nước biển tăng 1,8 → 3,1 mm/năm). Cục bộ: Mưa axit (pH < 5,6), Khói quang hóa."
-        ],
+        heading: "Thẩm quyền & Thứ bậc VBQPPL (Điều 4 Luật BHVBQPPL)",
         table: {
-          headers: ["Tiêu chí", "London smog (1952)", "Los Angeles smog (Quang hóa)"],
+          headers: ["Thứ bậc", "Chủ thể ban hành", "Loại VBQPPL"],
           rows: [
-            ["Nhiên liệu", "Than đá", "Xăng, dầu (giao thông)"],
-            ["Thời điểm & T°", "Mùa đông (−1 đến 4°C), ẩm 85%", "Mùa hè ban ngày (24–32°C), ẩm < 70%"],
-            ["Thành phần chính", "Hợp chất S (SO₂), CO, bụi", "O₃, NOₓ, CO, Hydrocarbon, PAN"],
-            ["Hiệu ứng hóa học", "Tính KHỬ", "Tính OXY HÓA"],
-            ["Tác động chính", "Kích ứng đường hô hấp", "Kích ứng da, mắt (màu nâu đục)"]
+            ["1", "Quốc hội", "Hiến pháp; Bộ luật, Luật, Nghị quyết"],
+            ["2", "Ủy ban thường vụ Quốc hội", "Pháp lệnh, Nghị quyết"],
+            ["3", "Chủ tịch nước", "Lệnh, Quyết định"],
+            ["4", "Chính phủ", "Nghị định"],
+            ["5", "Thủ tướng Chính phủ", "Quyết định"],
+            ["6", "HĐ Thẩm phán TAND tối cao", "Nghị quyết"],
+            ["7", "Bộ trưởng, Chánh án TANDTC, Viện trưởng VKSNDTC", "Thông tư"],
+            ["8", "Tổng Kiểm toán nhà nước", "Quyết định"],
+            ["9", "HĐND / UBND các cấp", "HĐND: Nghị quyết; UBND: Quyết định"]
           ]
-        }
+        },
+        bullets: [
+          "Lưu ý bẫy thi: Nghị quyết của Đảng, Bản án của Tòa án, Quyết định xử phạt hành chính cá biệt KHÔNG phải là VBQPPL."
+        ]
       },
       {
-        heading: "Đất, Biển, Nước lục địa & Sức khỏe con người",
+        heading: "Cơ cấu Quy phạm pháp luật & Mẹo nhận diện",
         bullets: [
-          "3 điểm nóng Dioxin VN (>1.000 ppt TEQ): Biên Hòa, Đà Nẵng, Phù Cát. Ô nhiễm biển: ~80% từ đất liền; 50% ô nhiễm dầu từ vận tải biển.",
-          "Thiếu nước: < 1.700 m³/người/năm; ngưỡng khai thác dòng chảy khuyến cáo ≤ 30%. VN >60% nước mặt phát sinh ngoài lãnh thổ (Cửu Long ~95%, Hồng ~40%).",
-          "Phú dưỡng hóa: dư thừa N & P ở thủy vực kín → tảo nở hoa → tảo chết phân hủy hiếu khí tiêu thụ DO (tăng BOD) → thiếu oxy, yếm khí, cá chết.",
-          "Đường vào chất độc: Hô hấp nguy hiểm nhất (vào thẳng máu). Bụi 0,1–5 µm ở lại phổi 80–90% (nguy hiểm nhất). CO gây ngạt hóa học (HbCO).",
-          "Bệnh KLN & vi sinh kinh điển: Cadmium (Cd) → Itai-Itai (mất khoáng xương, sông Jinzu); Thủy ngân (Hg) → Minamata (thần kinh, Chisso); Arsen (As) → sừng hóa lòng bàn tay/chân, ung thư da; Vibrio cholera → Dịch tả; Salmonella typhi → Thương hàn; Shigella → Kiết lỵ."
+          "Giả định: Chủ thể nào? Trong hoàn cảnh/điều kiện nào? (VD: \"nếu làm mất tài sản...\", \"người từ đủ 16 tuổi...\").",
+          "Quy định: Được làm gì? Phải làm gì? Không được làm gì? (VD: \"không có quyền đòi lại tài sản...\" → Ẩn chế tài).",
+          "Chế tài: Hậu quả pháp lý bất lợi/biện pháp cưỡng chế (VD: \"Bồi thường thiệt hại\", \"bị xử phạt VPHC\", \"bị phạt tù...\").",
+          "Mẹo 4 hình thức thực hiện PL: Tuân thủ (không làm điều cấm) • Thi hành (làm nghĩa vụ bắt buộc) • Sử dụng (làm quyền được phép) • Áp dụng (CHỈ cơ quan nhà nước/người có thẩm quyền)."
         ]
       }
     ]
   },
   {
-    id: "hb-c4",
-    chapter: "Chương 4",
-    title: "Chính sách, Công cụ & Hệ thống Quản lý MT&TN",
-    tags: ["chính sách", "chu trình chính sách", "PPP", "CAC", "công cụ kinh tế", "trợ cấp", "quota", "nhãn sinh thái", "GIS", "VEPA", "C49", "PC49"],
+    id: "hb-hs",
+    chapter: "Chuyên đề 2",
+    title: "Luật Hình sự (BLHS 2015 sđ 2017) & Quy tắc Tổng hợp Hình phạt",
+    tags: ["tội phạm", "Điều 9", "lỗi", "tâm thần", "án treo", "Điều 55", "Điều 56", "Điều 65", "CTKGG", "biện pháp tư pháp"],
     cards: [
       {
-        heading: "Chính sách & 3 Nguyên tắc nền tảng",
+        heading: "Phân loại 4 loại tội phạm (Điều 9) & Bẫy thi",
+        table: {
+          headers: ["Loại tội phạm", "Mức CAO NHẤT của khung hình phạt chính"],
+          rows: [
+            ["Ít nghiêm trọng", "Phạt tiền, CTKGG hoặc tù đến 03 năm"],
+            ["Nghiêm trọng", "Trên 03 năm đến 07 năm tù"],
+            ["Rất nghiêm trọng", "Trên 07 năm đến 15 năm tù"],
+            ["Đặc biệt nghiêm trọng", "Trên 15 năm đến 20 năm tù, Chung thân hoặc Tử hình"]
+          ]
+        },
         bullets: [
-          "Trình tự triển khai: Chính sách → Chiến lược → Quy hoạch → Kế hoạch → Chương trình → Dự án.",
-          "Chu trình chính sách (4 bước lặp): Xác định vấn đề → Hình thành chính sách → Thực thi chính sách → Đánh giá chính sách (điều chỉnh & vấn đề mới).",
-          "Bản chất: Nhiệm vụ liên ngành (cross-sectional task).",
-          "3 nguyên tắc: (1) Phòng ngừa (Precautionary), (2) Người gây ô nhiễm / sử dụng TN phải trả tiền (PPP — Polluter-Pay Principle), (3) Hợp tác (Cooperation)."
+          "BẪY 1 (Câu 1 đề mẫu): Luôn dựa vào mức CAO NHẤT của khung hình phạt điều luật quy định, KHÔNG dựa vào mức án cụ thể Tòa tuyên.",
+          "BẪY 2 (Câu 15 đề mẫu): Khoản chỉ quy định HÌNH PHẠT BỔ SUNG (\"có thể bị phạt tiền..., cấm đảm nhiệm chức vụ...\") → KHÔNG dùng để phân loại tội phạm!"
         ]
       },
       {
-        heading: "4 Nhóm Công cụ Quản lý MT&TN",
+        heading: "Lỗi (Điều 10–11), Tuổi TNHS (Điều 12) & Loại trừ TNHS",
         bullets: [
-          "1. Mệnh lệnh & Kiểm tra (CAC): Giấy phép, nghị định, quy chuẩn chất lượng & thải. Ưu: đảm bảo chuẩn tối thiểu, bình đẳng. Nhược: cứng nhắc, tốn chi phí hành chính, không kích thích đổi mới công nghệ.",
-          "2. Công cụ kinh tế: Quyền sở hữu; Thuế/phí (Phí phát thải vs Phí sản phẩm); Trợ cấp (vay mềm, ưu đãi thuế — NHƯỢC: vi phạm PPP, dễ lạm dụng, khó bỏ); Đặt cọc – hoàn trả (chai lọ, ắc quy, khai khoáng); Quota/mua bán quyền xả thải (NHƯỢC: thường chỉ kiểm soát 1 chất, tốn chi phí thiết lập); Giao trách nhiệm (hợp đồng, cam kết, khởi tố).",
-          "3. Truyền thông / Thuyết phục: Một chiều (tuyên truyền đọc/nghe/xem, nhãn sinh thái) vs Hai chiều (quản trị MT, thỏa ước, thảo luận, thương lượng).",
-          "4. Khoa học & Công nghệ: GIS, viễn thám (remote sensing), quan trắc tự động/bán tự động, mô hình hóa."
+          "4 loại lỗi: Cố ý trực tiếp (thấy trước + mong muốn) • Cố ý gián tiếp (thấy trước + để mặc, VD: giăng điện bẫy trộm) • Vô ý quá tự tin (thấy trước + tin không xảy ra) • Vô ý cẩu thả (không thấy trước dù phải/có thể thấy).",
+          "Độ tuổi TNHS: Đủ 16 tuổi chịu mọi tội; Đủ 14 đến dưới 16 chỉ chịu tội rất/đặc biệt nghiêm trọng thuộc danh mục khoản 2 Điều 12.",
+          "Tâm thần (Điều 21): KHÔNG phải chịu TNHS (dùng đúng thuật ngữ, khác \"miễn TNHS\"). Say rượu tự uống (Điều 13): VẪN chịu TNHS.",
+          "Biện pháp tư pháp (Điều 46): Quy định trong BLHS, KHÔNG nhằm mục đích trừng trị và KHÔNG gây ra án tích."
         ]
       },
       {
-        heading: "Hệ thống QLNN về TN&MT tại Việt Nam",
+        heading: "Công thức Tổng hợp Hình phạt (Điều 55, 56, 65)",
         bullets: [
-          "Trung ương: Bộ TN&MT → Tổng cục BVMT (VEPA); Bộ Công an → Cục Cảnh sát MT (C49); các Bộ chuyên ngành.",
-          "Địa phương: UBND tỉnh/TP → Sở TN&MT → Chi cục BVMT; Công an tỉnh/TP → Phòng Cảnh sát MT (PC49).",
-          "Cấp cơ sở & TP.HCM: Phòng TN-MT quận/huyện, cán bộ chuyên trách phường/xã; TP.HCM có thêm BQL KCN–KCX–Khu CNC, Quỹ BVMT TP.HCM, Phòng Quản lý CTR, Phòng Thanh tra."
+          "Quy đổi CTKGG ↔ Tù: 03 ngày CTKGG = 01 ngày tù. Tạm giam: 01 ngày tạm giam = 01 ngày tù (= 03 ngày CTKGG). Trần tù có thời hạn nhiều tội: tối đa 30 năm.",
+          "Khoản 1 Điều 56 (Tội mới xét xử xảy ra TRƯỚC bản án đang chấp hành): Tổng hợp TOÀN BỘ án cũ + án mới (áp trần 30 năm), SAU ĐÓ trừ thời gian đã chấp hành (VD Câu 33: 20 + 12 = 32 → trần 30 − 5 = 25 năm).",
+          "Khoản 2 Điều 56 (Phạm tội MỚI trong khi đang chấp hành án): Lấy phần CHƯA chấp hành của án cũ + án mới (áp trần 30 năm), trừ tạm giam án mới (VD Câu 40: (27−6)/3 + 36 − 6 = 37 tháng).",
+          "Khoản 5 Điều 65 (Phạm tội mới trong thời gian thử thách ÁN TREO): Buộc chấp hành TOÀN BỘ án tù cũ (KHÔNG trừ thời gian thử thách!) + án mới (VD Câu 7: 30 + 24/3 + 36 = 74 tháng = 6 năm 2 tháng)."
+        ]
+      }
+    ]
+  },
+  {
+    id: "hb-ds",
+    chapter: "Chuyên đề 3",
+    title: "Luật Dân sự (BLDS 2015): Chủ thể, Đòi tài sản & Công thức Thừa kế",
+    tags: ["pháp nhân", "NLHVDS", "bất động sản", "Điều 167", "Điều 168", "thừa kế", "Điều 644", "thế vị", "Điều 652", "Điều 621"],
+    cards: [
+      {
+        heading: "Chủ thể, NLHVDS & Đòi lại tài sản (Điều 166–168)",
+        bullets: [
+          "NLHVDS: Chưa thành niên (<18t) = NLHVDS chưa đầy đủ (mốc 6 – 15 – 18). Mất NLHVDS (Điều 22: tâm thần) • Khó khăn (Điều 23: thể chất/tinh thần) • Hạn chế (Điều 24: nghiện ma túy/chất kích thích phá tán TS gia đình).",
+          "Pháp nhân: Bộ/cơ quan ngang Bộ, Công ty TNHH/CP/HD, HTX CÓ tư cách pháp nhân. Hộ kinh doanh, DNTN, Chi nhánh, VP đại diện KHÔNG có tư cách pháp nhân.",
+          "Đòi tài sản (Điều 166): Chiếm hữu KHÔNG ngay tình → luôn đòi được.",
+          "Động sản KHÔNG đăng ký (Điều 167 — laptop, đồng hồ, nữ trang): Đòi được từ người ngay tình nếu (a) HĐ không đền bù (tặng cho), HOẶC (b) HĐ có đền bù nhưng bị trộm/mất/ngoài ý chí. Nếu CSH tự giao rồi bị bán → KHÔNG đòi được.",
+          "Động sản PHẢI đăng ký (Điều 168 — xe máy, ô tô) & BĐS: CSH có quyền đòi lại từ người chiếm hữu ngay tình (trừ ngoại lệ khoản 2 Điều 133)."
+        ]
+      },
+      {
+        heading: "Quy trình 4 bước giải mọi bài tập Thừa kế (L.O2)",
+        bullets: [
+          "Bước 1 — Xác định DI SẢN: Di sản = Tài sản riêng + 1/2 Tài sản chung vợ chồng (nhớ cộng phần thừa kế riêng nếu người đó từng được hưởng trước đó như Câu 12, 23!) − Chi phí mai táng & nợ riêng (Điều 658).",
+          "Bước 2 — Chia theo DI CHÚC: Phần di chúc cho người chết trước/cùng thời điểm (Điều 619, 643) bị vô hiệu → chuyển sang chia theo PL (KHÔNG thế vị theo di chúc!).",
+          "Bước 3 — Chia phần còn lại theo PHÁP LUẬT (Điều 651): Hàng thứ nhất = vợ/chồng (kể cả đang chờ ly hôn chưa có bản án có hiệu lực như Câu 3!), cha mẹ đẻ/nuôi, con đẻ/nuôi. Con chết trước/cùng thời điểm → cháu thế vị (Điều 652). Người tiêu hủy di chúc → bị truất quyền (Điều 621).",
+          "Bước 4 — Kiểm tra ĐIỀU 644 (2/3 suất PL): Chỉ áp dụng cho vợ/chồng, cha/mẹ, con chưa thành niên, con thành niên mất khả năng lao động (KHÔNG tính người thuộc Điều 621 vào mẫu số chia suất!). Nếu họ nhận < 2/3 suất toàn bộ di sản → trích bù theo tỉ lệ từ những người hưởng di chúc."
+        ]
+      }
+    ]
+  },
+  {
+    id: "hb-ld",
+    chapter: "Chuyên đề 4",
+    title: "Luật Lao động (BLLĐ 2019) & Xử lý Vi phạm Hành chính",
+    tags: ["thử việc", "HĐLĐ", "đơn phương", "Điều 41", "báo trước", "tăng ca", "kỷ luật", "sa thải", "VPHC"],
+    cards: [
+      {
+        heading: "HĐLĐ, Thử việc & Đơn phương chấm dứt (BLLĐ 2019)",
+        table: {
+          headers: ["Nội dung", "Quy định chuẩn BLLĐ 2019"],
+          rows: [
+            ["Loại HĐLĐ (Đ.20)", "Chỉ 2 loại: Không XĐTH & XĐTH (tối đa 36 tháng; bỏ mùa vụ)"],
+            ["Không thử việc (Đ.24)", "HĐLĐ có thời hạn dưới 01 tháng"],
+            ["Thời gian thử việc (Đ.25)", "1 lần/công việc • 180 ngày (quản lý) / 60 ngày (CĐ+) / 30 ngày (TC) / 6 ngày làm việc (khác)"],
+            ["Lương & Hủy thử việc", "Lương ≥ 85% • Mỗi bên hủy không cần lý do, không cần báo trước (Đ.27)"],
+            ["Báo trước đơn phương", "45 ngày (không XĐTH) • 30 ngày (12–36 tháng) • 03 ngày làm việc (< 12 tháng)"],
+            ["NSDLĐ đơn phương trái luật (Đ.41)", "Trả lương + BH ngày không làm việc + ít nhất 02 tháng lương (60 ngày lương) + tiền vi phạm báo trước"]
+          ]
+        },
+        bullets: [
+          "Kết thúc thử việc: NSDLĐ phải thông báo kết quả (Đ.27); nếu hết thử việc NLĐ vẫn làm mà chưa ký HĐLĐ → vẫn tồn tại quan hệ lao động. Làm bán thời gian vẫn phải ký HĐLĐ."
+        ]
+      },
+      {
+        heading: "Tăng ca, Kỷ luật lao động & Xử phạt VPHC",
+        bullets: [
+          "Lương làm thêm giờ ban ngày (Đ.98): 150% (ngày thường), 200% (nghỉ hằng tuần), 300% (lễ, tết). Ban đêm (22h–06h) cộng thêm ít nhất 30%. Nghỉ lễ 11 ngày/năm; phép năm 12 ngày (+1 ngày mỗi 5 năm).",
+          "4 hình thức Kỷ luật LĐ (Đ.124): Khiển trách → Kéo dài nâng lương ≤ 6 tháng → Cách chức → Sa thải (tự ý bỏ việc 5 ngày/30 ngày hoặc 20 ngày/365 ngày). CẤM phạt tiền/cắt lương thay kỷ luật!",
+          "Luật XLVPHC: Đủ 14–dưới 16 tuổi chỉ phạt lỗi CỐ Ý và chỉ phạt cảnh cáo (không phạt tiền); đủ 16 tuổi phạt mọi VPHC. Tổ chức phạt gấp 02 lần cá nhân. Thời hiệu thông thường 01 năm (lĩnh vực đặc thù 02 năm)."
         ]
       }
     ]

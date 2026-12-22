@@ -6,7 +6,7 @@ const rootDir = path.resolve(__dirname, "..");
 const distDir = path.join(rootDir, "dist");
 const dataDir = path.join(rootDir, "data");
 
-// 1. Validate question bank and handbook data first
+// 1. Validate question bank and handbook data
 execFileSync(process.execPath, [path.join(__dirname, "validate.js")], {
   stdio: "inherit"
 });
@@ -18,16 +18,19 @@ const html = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(rootDir, "styles.css"), "utf8");
 const appJs = fs.readFileSync(path.join(rootDir, "app.js"), "utf8");
 
-const questionFiles = fs
-  .readdirSync(dataDir)
-  .filter((f) => /^questions-c\d+\.js$/.test(f))
-  .sort((a, b) => parseInt(a.match(/\d+/)[0], 10) - parseInt(b.match(/\d+/)[0], 10));
+const orderedDataFiles = [
+  "questions-de-mau.js",
+  "questions-nn-pl.js",
+  "questions-hinh-su.js",
+  "questions-dan-su.js",
+  "questions-lao-dong.js",
+  "handbook.js"
+];
 
 const escapeClosingScript = (code) => code.replace(/<\/script>/gi, "<\\/script>");
 
 const combinedJs = [
-  ...questionFiles.map((f) => fs.readFileSync(path.join(dataDir, f), "utf8")),
-  fs.readFileSync(path.join(dataDir, "handbook.js"), "utf8"),
+  ...orderedDataFiles.map((f) => fs.readFileSync(path.join(dataDir, f), "utf8")),
   appJs
 ]
   .map(escapeClosingScript)
@@ -47,11 +50,11 @@ if (singleHtml.includes('src="app.js"') || singleHtml.includes('href="styles.css
   throw new Error("Failed to inline assets into single-file HTML");
 }
 
-const singleOutPath = path.join(distDir, "cnmt-quiz-single.html");
+const singleOutPath = path.join(distDir, "pldc-sp1039-single.html");
 fs.writeFileSync(singleOutPath, singleHtml, "utf8");
 
 // 3. Build ZIP archive containing the static web app
-const zipOutPath = path.join(distDir, "cnmt-quiz.zip");
+const zipOutPath = path.join(distDir, "pldc-sp1039-quiz.zip");
 if (fs.existsSync(zipOutPath)) {
   fs.unlinkSync(zipOutPath);
 }
@@ -59,7 +62,7 @@ if (fs.existsSync(zipOutPath)) {
 const psCmd = [
   "$ErrorActionPreference = 'Stop'",
   `Set-Location '${rootDir.replace(/'/g, "''")}'`,
-  "Compress-Archive -Path @('index.html','styles.css','app.js','README.md','data') -DestinationPath 'dist\\cnmt-quiz.zip' -CompressionLevel Optimal -Force"
+  "Compress-Archive -Path @('index.html','styles.css','app.js','README.md','data') -DestinationPath 'dist\\pldc-sp1039-quiz.zip' -CompressionLevel Optimal -Force"
 ].join("; ");
 
 execFileSync("powershell.exe", ["-NoProfile", "-Command", psCmd], {

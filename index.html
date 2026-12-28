@@ -2,346 +2,561 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1e3a8a" />
-  <title>Ôn thi Trắc nghiệm — Pháp luật Việt Nam đại cương (SP1039)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Cuối Kỳ Xác Suất &amp; Thống Kê — MT2013 (ĐH Bách Khoa TP.HCM)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge">SP1039</div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
+        <span class="brand-badge">MT2013</span>
         <div class="brand-text">
-          <h1>Pháp luật Việt Nam đại cương</h1>
-          <p class="subtitle">Trắc nghiệm ôn thi 40 câu đề mẫu &amp; 4 chuyên đề luật trọng tâm</p>
+          <h1>Ôn Thi Cuối Kỳ XSTK</h1>
+          <p>ĐH Bách Khoa TP.HCM • 5 Đề thật + Bổ trợ &amp; Máy tính XSTK</p>
         </div>
       </div>
-      <nav class="topbar-nav" aria-label="Điều hướng chính">
-        <button id="nav-quiz" class="nav-tab is-active" type="button" data-tab="setup">Trắc nghiệm</button>
-        <button id="nav-handbook" class="nav-tab" type="button" data-tab="handbook">Sổ tay Điều luật</button>
-        <button id="nav-calc" class="nav-tab" type="button" data-tab="calc">Máy tính Pháp lý</button>
-        <button id="btn-home" class="btn btn-ghost hidden" type="button">← Về thiết lập</button>
+
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-view="home" type="button">Đề thi &amp; Chuyên đề</button>
+        <button class="nav-btn" data-view="patterns" type="button">Ôn theo Dạng &amp; Bấm máy</button>
+        <button class="nav-btn" data-view="quiz" type="button" id="navQuizBtn">Phòng làm bài</button>
+        <button class="nav-btn" data-view="handbook" type="button">Sổ tay 5 tờ A4</button>
+        <button class="nav-btn" data-view="calculator" type="button">Máy tính XSTK</button>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <!-- ==================== SCREEN: SETUP ==================== -->
-    <main id="screen-setup" class="card">
-      <section class="setup-section">
-        <div class="section-header">
-          <h2>1. Chọn chế độ ôn tập</h2>
-          <span id="total-bank-badge" class="pill">Đang tải...</span>
-        </div>
-        <div class="mode-grid" role="radiogroup" aria-label="Chế độ làm bài">
-          <label class="mode-card">
-            <input type="radio" name="mode" value="sample" checked />
-            <div class="mode-content">
-              <strong>Đề mẫu gốc (40 câu) <span class="pill pill-gold">PDF</span></strong>
-              <span>Làm trọn bộ 40 câu đề thi mẫu (L.O1 &amp; L.O2) kèm lời giải chi tiết từng điều luật.</span>
-            </div>
-          </label>
-          <label class="mode-card">
-            <input type="radio" name="mode" value="practice" />
-            <div class="mode-content">
-              <strong>Luyện tập theo chuyên đề</strong>
-              <span>Chấm điểm và giải thích ngay từng câu theo các chuyên đề bạn chọn.</span>
-            </div>
-          </label>
-          <label class="mode-card">
-            <input type="radio" name="mode" value="exam" />
-            <div class="mode-content">
-              <strong>Thi thử tổng hợp (40 câu / 45 phút)</strong>
-              <span>Phân bổ đều các chuyên đề, bấm giờ 45 phút, chấm thang 10 sau khi nộp.</span>
-            </div>
-          </label>
-          <label class="mode-card">
-            <input type="radio" name="mode" value="weak" />
-            <div class="mode-content">
-              <strong>Ôn câu hay sai <span id="weak-count-badge" class="pill pill-warn">0</span></strong>
-              <span>Tự động gom các câu từng trả lời sai để luyện chắc trước giờ thi.</span>
-            </div>
-          </label>
-          <label class="mode-card">
-            <input type="radio" name="mode" value="bookmark" />
-            <div class="mode-content">
-              <strong>Câu đánh dấu ⭐ <span id="bookmark-count-badge" class="pill pill-star">0</span></strong>
-              <span>Ôn lại các câu bài tập khó hoặc bẫy luật bạn đã đánh dấu sao.</span>
-            </div>
-          </label>
-        </div>
-      </section>
-
-      <section id="topic-section" class="setup-section">
-        <div class="section-header">
-          <h2>2. Chọn nhóm chuyên đề ôn tập</h2>
-          <div class="inline-actions">
-            <button id="btn-select-all" class="btn btn-text" type="button">Chọn tất cả</button>
-            <button id="btn-deselect-all" class="btn btn-text" type="button">Bỏ chọn</button>
+  <main class="container main-content">
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-main">
+          <div class="hero-pill">Chuẩn đề thi cuối kỳ HCMUT • 22 câu A–E • Trừ 20% điểm câu sai</div>
+          <h2>Hệ thống luyện thi Xác suất &amp; Thống kê (MT2013)</h2>
+          <p class="hero-sub">
+            Tổng hợp <strong>120 câu hỏi</strong> đã kiểm chứng toán học chính xác đến 4 chữ số thập phân từ
+            <strong>5 đề thi thật gần nhất</strong> (HK251, HK243, HK242, HK241, HK233) và nhóm chuyên đề bổ trợ
+            (HK231 2 tỷ lệ, Phân phối Mũ, χ² &amp; F-test), đi kèm Sổ tay 5 tờ A4 và Máy tính XSTK 4 tab.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="btnStartRandomExam" type="button">Thi thử đề tổng hợp (22 câu • 70')</button>
+            <button class="btn btn-secondary" id="btnOpenPatternsQuick" type="button">Học 17 Dạng bài &amp; Bấm máy Casio</button>
+            <button class="btn btn-secondary" id="btnOpenCalcQuick" type="button">Mở Máy tính XSTK</button>
           </div>
         </div>
-        <div id="chapter-quick-bar" class="chapter-quick-bar"></div>
-        <div id="topic-list" class="topic-grid"></div>
-      </section>
-
-      <section id="options-section" class="setup-section options-row">
-        <div class="option-group" id="count-group">
-          <label for="question-count" class="field-label">3. Số lượng câu hỏi</label>
-          <select id="question-count" class="select-input">
-            <option value="20">20 câu</option>
-            <option value="40" selected>40 câu</option>
-            <option value="60">60 câu</option>
-            <option value="all">Tất cả câu đã chọn</option>
-          </select>
-        </div>
-
-        <div class="option-group checkboxes">
-          <label class="checkbox-label">
-            <input type="checkbox" id="opt-shuffle-questions" />
-            <span>Trộn thứ tự câu hỏi</span>
-          </label>
-          <label class="checkbox-label">
-            <input type="checkbox" id="opt-shuffle-options" />
-            <span>Trộn thứ tự đáp án A–D</span>
-          </label>
-        </div>
-      </section>
-
-      <div class="notice-box">
-        <strong>Căn cứ pháp lý:</strong> Đáp án và giải thích được đối chiếu chặt chẽ theo <em>Hiến pháp 2013</em>, <em>Luật BHVBQPPL 2015 (sđ 2020)</em>, <em>BLHS 2015 (sđ, bs 2017)</em>, <em>BLDS 2015</em>, <em>BLLĐ 2019</em> và <em>Luật XLVPHC 2012 (sđ 2020)</em>. Ở chế độ <strong>Đề mẫu gốc</strong>, tắt trộn thứ tự để đối chiếu đúng câu 1–40 theo file PDF.
-      </div>
-
-      <div class="setup-footer">
-        <div class="setup-meta">
-          <span id="selected-count-text">0 câu phù hợp</span>
-          <button id="btn-clear-stats" class="btn btn-text btn-danger-text hidden" type="button">Xóa lịch sử câu sai</button>
-        </div>
-        <button id="btn-start" class="btn btn-primary btn-lg" type="button">Bắt đầu làm bài</button>
-      </div>
-    </main>
-
-    <!-- ==================== SCREEN: QUIZ ==================== -->
-    <main id="screen-quiz" class="hidden">
-      <div class="quiz-toolbar card">
-        <div class="toolbar-top">
-          <div class="progress-text">
-            Câu <strong id="q-index">1</strong> / <span id="q-total">40</span>
-            <span id="q-mode-label" class="pill">Đề mẫu gốc</span>
+        <div class="stats-grid" id="homeStatsGrid">
+          <div class="stat-box">
+            <span class="stat-val" id="statTotalQ">120</span>
+            <span class="stat-lbl">Câu hỏi chuẩn xác</span>
           </div>
-          <div class="toolbar-right">
-            <span id="timer-display" class="timer hidden">45:00</span>
-            <button id="btn-submit-exam" class="btn btn-accent hidden" type="button">Nộp bài</button>
+          <div class="stat-box">
+            <span class="stat-val" id="statDoneQ">0</span>
+            <span class="stat-lbl">Câu đã luyện</span>
           </div>
-        </div>
-        <div class="progress-bar-track">
-          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+          <div class="stat-box">
+            <span class="stat-val" id="statAccRate">0%</span>
+            <span class="stat-lbl">Tỷ lệ làm đúng</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val" id="statBookmarkCount">0</span>
+            <span class="stat-lbl">Câu đánh dấu ⭐</span>
+          </div>
         </div>
       </div>
 
-      <div class="quiz-layout">
-        <article class="card question-card">
-          <div class="question-meta">
-            <div class="question-meta-left">
-              <span id="q-chapter" class="pill pill-chapter"></span>
-              <span id="q-topic" class="pill pill-topic"></span>
-              <span id="q-source-id" class="source-id"></span>
+      <!-- Exam settings bar -->
+      <div class="settings-bar">
+        <label class="toggle-item">
+          <input type="checkbox" id="optPenalty" checked />
+          <span>Áp dụng trừ <strong>20% điểm câu sai</strong> (chuẩn đề MT2013; bỏ trống = 0đ)</span>
+        </label>
+        <label class="toggle-item">
+          <input type="checkbox" id="optShuffleOptions" />
+          <span>Xáo trộn phương án khi luyện tập (giữ cố định "Đáp án khác" ở E)</span>
+        </label>
+        <button class="btn btn-ghost btn-sm" id="btnResetProgress" type="button">Đặt lại tiến độ</button>
+      </div>
+
+      <!-- Real Exams Grid -->
+      <div class="section-head">
+        <h3>Kho 5 Đề Thi Cuối Kỳ Thật (2024 – 2025)</h3>
+        <span class="section-note">Mỗi đề gồm 22 câu trắc nghiệm 5 lựa chọn A–E, giữ nguyên cấu trúc đề gốc</span>
+      </div>
+      <div class="exam-grid" id="examGrid"></div>
+
+      <!-- Topic Practice Grid -->
+      <div class="section-head">
+        <h3>Luyện Tập Theo 5 Chuyên Đề Trọng Tâm &amp; Bộ Lọc Cá Nhân</h3>
+        <span class="section-note">Mỗi câu đều kèm đầy đủ bảng số liệu đề bài và lời giải từng bước</span>
+      </div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 1B: PATTERNS BY CHAPTER ==================== -->
+    <section id="view-patterns" class="view">
+      <div class="section-head">
+        <div>
+          <h3>Ôn Tập Theo 5 Chương: 29 Cụm Bài Thi Thật &amp; 17 Dạng Bấm Máy Casio</h3>
+          <p class="section-note">Tách nguyên từng cụm bài 3–6 câu liền mạch như đề thi thật theo đúng từng chương, đi kèm quy trình giải từng bước và phím bấm Casio fx-580VN X / 570VN PLUS.</p>
+        </div>
+        <input type="search" id="patternSearch" class="search-input" placeholder="Tìm cụm bài, dạng bài hoặc phím bấm (VD: bê tông, LSD, Casio, STO, cỡ mẫu)..." />
+      </div>
+
+      <div class="patterns-toolbar">
+        <div class="chapter-pills" id="chapterPills" role="tablist"></div>
+        <div class="pattern-mode-switch" id="patternModeSwitch" role="group" aria-label="Chế độ hiển thị">
+          <button class="mode-chip active" data-pat-display="both" type="button">Tất cả (Cụm đề + Hướng dẫn)</button>
+          <button class="mode-chip" data-pat-display="cases" type="button">29 Cụm bài thi thật (3–6 câu/bài)</button>
+          <button class="mode-chip" data-pat-display="guides" type="button">17 Dạng giải &amp; Bấm máy Casio</button>
+        </div>
+      </div>
+      <div id="patternsContainer" class="patterns-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ ==================== -->
+    <section id="view-quiz" class="view">
+      <div id="quizEmptyState" class="empty-state hidden">
+        <h3>Chưa có phiên làm bài nào đang mở</h3>
+        <p>Chọn một đề thi thật hoặc chuyên đề ở trang chủ để bắt đầu ôn luyện.</p>
+        <button class="btn btn-primary" id="btnEmptyBackHome" type="button">Quay lại chọn đề</button>
+      </div>
+
+      <div id="quizActiveWrap" class="quiz-layout hidden">
+        <!-- Main question column -->
+        <div class="quiz-main">
+          <div class="quiz-header-card">
+            <div class="quiz-meta-left">
+              <span class="badge-mode" id="quizModeBadge">Thi tính giờ</span>
+              <span class="badge-penalty" id="quizPenaltyBadge">Trừ 20% câu sai</span>
+              <h3 id="quizSessionTitle">Đề thi HK251</h3>
             </div>
-            <button id="btn-bookmark" class="btn-star" type="button" aria-pressed="false" title="Đánh dấu câu này (phím S)">☆ Đánh dấu</button>
-          </div>
-
-          <h2 id="q-text" class="question-text"></h2>
-
-          <div id="options-container" class="options-list" role="radiogroup"></div>
-
-          <div id="feedback-box" class="feedback-box hidden">
-            <div id="feedback-status" class="feedback-status"></div>
-            <p id="feedback-explain" class="feedback-explain"></p>
-          </div>
-
-          <div class="question-nav">
-            <button id="btn-prev" class="btn btn-secondary" type="button">← Câu trước</button>
-            <div class="kbd-hint">Phím tắt: 1–4 hoặc A–D chọn • Enter câu tiếp • S đánh dấu</div>
-            <button id="btn-next" class="btn btn-primary" type="button">Câu tiếp →</button>
-          </div>
-        </article>
-
-        <aside id="nav-palette-card" class="card palette-card is-collapsed-mobile">
-          <div class="palette-header">
-            <h3>Danh sách câu</h3>
-            <div class="palette-header-right">
-              <span id="answered-counter" class="muted">0/0 đã chọn</span>
-              <button id="btn-toggle-palette" class="btn btn-text palette-toggle-btn" type="button" aria-expanded="false">Mở danh sách ▾</button>
+            <div class="quiz-meta-right">
+              <div class="timer-pill" id="quizTimer">70:00</div>
+              <button class="btn btn-danger btn-sm" id="btnSubmitExam" type="button">Nộp bài</button>
+              <button class="btn btn-ghost btn-sm" id="btnExitQuiz" type="button">Thoát</button>
             </div>
           </div>
-          <div id="question-palette" class="palette-grid"></div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="quizProgressFill" style="width: 0%"></div>
+          </div>
+
+          <!-- Question Card -->
+          <article class="question-card">
+            <div class="q-top-bar">
+              <div class="q-tags">
+                <span class="q-index" id="qIndexLabel">Câu 1 / 22</span>
+                <span class="q-source" id="qSourceBadge">HK251 • Mã đề 5121</span>
+                <span class="q-topic" id="qTopicBadge">Phân phối xác suất</span>
+              </div>
+              <button class="btn-bookmark" id="btnBookmark" type="button" title="Đánh dấu câu hỏi (Phím S)">
+                ☆ Đánh dấu
+              </button>
+            </div>
+
+            <!-- Context stem + optional table -->
+            <div class="context-box hidden" id="qContextBox">
+              <div class="context-title" id="qContextTitle"></div>
+              <div class="context-text" id="qContextText"></div>
+              <div class="table-scroll hidden" id="qTableWrap"></div>
+            </div>
+
+            <div class="q-prompt" id="qPromptText"></div>
+
+            <div class="options-list" id="qOptionsList"></div>
+
+            <div class="q-sub-actions">
+              <div class="q-sub-left">
+                <button class="btn btn-secondary btn-sm" id="btnToggleMethodHint" type="button">
+                  🧮 Cách giải &amp; bấm máy Casio
+                </button>
+                <button class="btn btn-ghost btn-sm hidden" id="btnClearChoice" type="button">
+                  Bỏ chọn đáp án (0đ — không bị trừ 20%)
+                </button>
+              </div>
+              <span class="shortcut-hint">Phím tắt: A–E (hoặc 1–5) chọn • ←/→ chuyển câu • S đánh dấu</span>
+            </div>
+
+            <!-- Collapsible Method & Casio Hint (does not spoil final answer) -->
+            <div class="method-hint-box hidden" id="qMethodHintBox"></div>
+
+            <!-- Explanation box -->
+            <div class="explanation-box hidden" id="qExplanationBox">
+              <div class="exp-header" id="qExpHeader"></div>
+              <div class="exp-body" id="qExpBody"></div>
+            </div>
+
+            <div class="q-nav-footer">
+              <button class="btn btn-secondary" id="btnPrevQ" type="button">← Câu trước</button>
+              <button class="btn btn-primary" id="btnNextQ" type="button">Câu tiếp theo →</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Side question palette -->
+        <aside class="quiz-sidebar">
+          <div class="palette-card">
+            <div class="palette-head">
+              <h4>Phiếu trả lời</h4>
+              <span id="paletteSummary">0/22 đã chọn</span>
+            </div>
+            <div class="palette-grid" id="paletteGrid"></div>
+            <div class="palette-legend">
+              <span><i class="dot dot-current"></i> Đang xem</span>
+              <span><i class="dot dot-answered"></i> Đã chọn</span>
+              <span><i class="dot dot-correct"></i> Đúng</span>
+              <span><i class="dot dot-wrong"></i> Sai</span>
+              <span><i class="dot dot-star"></i> Đánh dấu</span>
+            </div>
+          </div>
         </aside>
       </div>
-    </main>
 
-    <!-- ==================== SCREEN: SUMMARY ==================== -->
-    <main id="screen-summary" class="hidden">
-      <section class="card summary-hero">
-        <div class="score-circle">
-          <div id="score-ten" class="score-ten">0.0</div>
-          <div class="score-sub">thang điểm 10</div>
-        </div>
-        <div class="summary-stats">
-          <h2>Kết quả bài làm</h2>
-          <p id="summary-headline" class="summary-headline"></p>
-          <div class="stat-chips">
-            <div class="stat-chip stat-correct">Đúng: <strong id="stat-correct">0</strong></div>
-            <div class="stat-chip stat-wrong">Sai: <strong id="stat-wrong">0</strong></div>
-            <div class="stat-chip stat-skip">Bỏ trống: <strong id="stat-skip">0</strong></div>
-            <div class="stat-chip stat-time">Thời gian: <strong id="stat-time">00:00</strong></div>
+      <!-- Result Summary View -->
+      <div id="quizResultWrap" class="result-wrap hidden">
+        <div class="result-hero">
+          <div class="result-score-ring">
+            <div class="score-big" id="resScoreMain">0.00</div>
+            <div class="score-sub">Thang điểm 10</div>
           </div>
-          <div class="summary-actions">
-            <button id="btn-retry-wrong" class="btn btn-primary hidden" type="button">Làm lại các câu sai</button>
-            <button id="btn-restart-new" class="btn btn-secondary" type="button">Về trang thiết lập</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h3>Thống kê độ chính xác theo chuyên đề</h3>
-        <div id="topic-breakdown" class="breakdown-list"></div>
-      </section>
-
-      <section class="card">
-        <div class="section-header">
-          <h3 id="review-title">Danh sách câu sai &amp; giải thích</h3>
-          <div class="inline-actions">
-            <button id="btn-filter-wrong" class="btn btn-text active-filter" type="button">Chỉ câu sai</button>
-            <button id="btn-filter-all" class="btn btn-text" type="button">Tất cả câu</button>
-          </div>
-        </div>
-        <div id="review-list" class="review-list"></div>
-      </section>
-    </main>
-
-    <!-- ==================== SCREEN: HANDBOOK ==================== -->
-    <main id="screen-handbook" class="hidden">
-      <section class="card handbook-controls">
-        <div class="section-header">
-          <h2>Sổ tay Tra cứu Điều luật Trọng tâm</h2>
-          <span class="pill">4 chuyên đề cốt lõi</span>
-        </div>
-        <div class="handbook-toolbar">
-          <input
-            id="handbook-search"
-            class="text-input"
-            type="search"
-            placeholder="Tìm nhanh: Điều 644, Điều 56, án treo, thử việc, VBQPPL, Điều 167, sa thải..."
-            aria-label="Tìm kiếm trong sổ tay điều luật"
-          />
-          <div id="handbook-filters" class="filter-pills">
-            <button class="filter-pill is-active" type="button" data-chapter="all">Tất cả</button>
-            <button class="filter-pill" type="button" data-chapter="Chuyên đề 1">Nhà nước &amp; VBQPPL</button>
-            <button class="filter-pill" type="button" data-chapter="Chuyên đề 2">Luật Hình sự</button>
-            <button class="filter-pill" type="button" data-chapter="Chuyên đề 3">Luật Dân sự &amp; Thừa kế</button>
-            <button class="filter-pill" type="button" data-chapter="Chuyên đề 4">Luật Lao động &amp; VPHC</button>
-          </div>
-        </div>
-      </section>
-      <div id="handbook-content" class="handbook-grid"></div>
-    </main>
-
-    <!-- ==================== SCREEN: LEGAL CALCULATOR ==================== -->
-    <main id="screen-calc" class="hidden">
-      <div class="calc-grid">
-        <!-- Calculator 1: Penalty Aggregation -->
-        <section class="card calc-card">
-          <div class="section-header">
-            <h2>1. Tổng hợp Hình phạt (BLHS 2015)</h2>
-            <div class="inline-actions">
-              <button id="btn-pen-q7" class="btn btn-text" type="button">Câu 7</button>
-              <button id="btn-pen-q33" class="btn btn-text" type="button">Câu 33</button>
-              <button id="btn-pen-q40" class="btn btn-text" type="button">Câu 40</button>
+          <div class="result-info">
+            <span class="badge-mode" id="resExamBadge">Kết quả bài thi</span>
+            <h3 id="resTitle">Hoàn thành bài làm</h3>
+            <p id="resSubline"></p>
+            <div class="result-kpis">
+              <div class="rkpi rkpi-ok"><strong id="resCorrect">0</strong><span>Đúng</span></div>
+              <div class="rkpi rkpi-bad"><strong id="resWrong">0</strong><span>Sai</span></div>
+              <div class="rkpi rkpi-skip"><strong id="resSkipped">0</strong><span>Bỏ trống</span></div>
+              <div class="rkpi rkpi-raw"><strong id="resNoPenalty">0.00</strong><span>Điểm không trừ</span></div>
+            </div>
+            <div class="result-actions">
+              <button class="btn btn-primary" id="btnRetryWrong" type="button">Luyện lại các câu sai</button>
+              <button class="btn btn-secondary" id="btnRetryAll" type="button">Làm lại bộ này</button>
+              <button class="btn btn-ghost" id="btnResultHome" type="button">Về trang chủ</button>
             </div>
           </div>
-          <p class="formula-banner">3 ngày CTKGG = 1 ngày tù &nbsp;|&nbsp; 1 ngày tạm giam = 1 ngày tù &nbsp;|&nbsp; Trần tù = 30 năm (360 tháng)</p>
-          <div class="form-grid">
-            <label class="form-field form-field-full">
-              <span>Tình huống pháp lý</span>
-              <select id="pen-case" class="select-input">
-                <option value="d56k1">Khoản 1 Điều 56: Phạm tội TRƯỚC khi có bản án đang chấp hành</option>
-                <option value="d56k2" selected>Khoản 2 Điều 56: Phạm tội MỚI trong khi đang chấp hành án</option>
-                <option value="d65">Khoản 5 Điều 65: Phạm tội mới trong thời gian thử thách ÁN TREO</option>
-              </select>
-            </label>
-            <label class="form-field">
-              <span>Bản án cũ — Loại hình phạt</span>
-              <select id="pen-old-type" class="select-input">
-                <option value="prison">Tù có thời hạn (tháng)</option>
-                <option value="ctkgg" selected>Cải tạo không giam giữ (tháng)</option>
-              </select>
-            </label>
-            <label class="form-field">
-              <span>Bản án cũ — Mức tuyên (tháng)</span>
-              <input id="pen-old-val" class="text-input" type="number" min="0" step="any" value="27" />
-            </label>
-            <label class="form-field">
-              <span>Đã chấp hành bản án cũ (tháng)</span>
-              <input id="pen-old-served" class="text-input" type="number" min="0" step="any" value="6" />
-            </label>
-            <label class="form-field">
-              <span>Bản án mới — Tù giam (tháng)</span>
-              <input id="pen-new-prison" class="text-input" type="number" min="0" step="any" value="36" />
-            </label>
-            <label class="form-field">
-              <span>Bản án mới — CTKGG (tháng)</span>
-              <input id="pen-new-ctkgg" class="text-input" type="number" min="0" step="any" value="0" />
-            </label>
-            <label class="form-field">
-              <span>Thời gian tạm giam án mới (tháng)</span>
-              <input id="pen-detention" class="text-input" type="number" min="0" step="any" value="6" />
-            </label>
-          </div>
-          <div id="pen-result" class="calc-result"></div>
-        </section>
+        </div>
 
-        <!-- Calculator 2: Inheritance & Article 644 -->
-        <section class="card calc-card">
-          <div class="section-header">
-            <h2>2. Kiểm tra Thừa kế &amp; Điều 644</h2>
-            <div class="inline-actions">
-              <button id="btn-inh-q23" class="btn btn-text" type="button">Câu 23</button>
-              <button id="btn-inh-q25" class="btn btn-text" type="button">Câu 25</button>
-            </div>
+        <div class="topic-breakdown-card">
+          <h4>Phân tích điểm theo 5 chuyên đề MT2013</h4>
+          <div id="resTopicBreakdown" class="breakdown-list"></div>
+        </div>
+
+        <div class="review-header">
+          <h4>Xem lại toàn bộ bài làm &amp; lời giải chi tiết</h4>
+          <div class="review-filters" id="reviewFilters">
+            <button class="filter-chip active" data-filter="all" type="button">Tất cả</button>
+            <button class="filter-chip" data-filter="wrong" type="button">Câu sai</button>
+            <button class="filter-chip" data-filter="skipped" type="button">Bỏ trống</button>
+            <button class="filter-chip" data-filter="correct" type="button">Câu đúng</button>
           </div>
-          <p class="formula-banner">Mức tối thiểu Đ.644 = (2/3) × (Tổng di sản / Số suất hợp lệ hàng thứ nhất)</p>
-          <div class="form-grid">
-            <label class="form-field">
-              <span>Tổng di sản của người chết (triệu)</span>
-              <input id="inh-total" class="text-input" type="number" min="1" step="any" value="450" />
-            </label>
-            <label class="form-field">
-              <span>Phần di sản định đoạt theo di chúc (triệu)</span>
-              <input id="inh-will" class="text-input" type="number" min="0" step="any" value="450" />
-            </label>
-            <label class="form-field">
-              <span>Số suất hàng thứ nhất hợp lệ (trừ Đ.621)</span>
-              <input id="inh-heirs" class="text-input" type="number" min="1" step="1" value="3" />
-            </label>
-            <label class="form-field">
-              <span>Số người thuộc diện Điều 644 (vợ/chồng/cha/mẹ/con &lt;18t)</span>
-              <input id="inh-d644-count" class="text-input" type="number" min="0" step="1" value="1" />
-            </label>
-            <label class="form-field">
-              <span>Mỗi người Đ.644 được cho trong di chúc (triệu)</span>
-              <input id="inh-d644-will" class="text-input" type="number" min="0" step="any" value="0" />
-            </label>
-          </div>
-          <div id="inh-result" class="calc-result"></div>
-        </section>
+        </div>
+        <div id="reviewList" class="review-list"></div>
       </div>
-    </main>
-  </div>
+    </section>
 
-  <script src="data/questions-de-mau.js"></script>
-  <script src="data/questions-nn-pl.js"></script>
-  <script src="data/questions-hinh-su.js"></script>
-  <script src="data/questions-dan-su.js"></script>
-  <script src="data/questions-lao-dong.js"></script>
+    <!-- ==================== VIEW 3: HANDBOOK ==================== -->
+    <section id="view-handbook" class="view">
+      <div class="section-head">
+        <div>
+          <h3>Sổ Tay 5 Tờ A4 Chuẩn Đề Cương MT2013</h3>
+          <p class="section-note">Hệ thống hóa toàn bộ công thức, quy ước bảng tra và mẹo Casio fx-580VN X từ tài liệu Khoa KHƯD.</p>
+        </div>
+        <input type="search" id="handbookSearch" class="search-input" placeholder="Tìm nhanh công thức (VD: LSD, Logistic, MSE, 1.64, Casio)..." />
+      </div>
+      <div id="handbookContainer" class="handbook-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: CALCULATOR ==================== -->
+    <section id="view-calculator" class="view">
+      <div class="section-head">
+        <div>
+          <h3>Máy Tính Thống Kê XSTK (4 Công Cụ Kiểm Chứng Đáp Án)</h3>
+          <p class="section-note">Tính chính xác không làm tròn trung gian, hỗ trợ nạp nhanh số liệu mẫu từ đề thật để kiểm tra cách bấm máy.</p>
+        </div>
+      </div>
+
+      <div class="calc-tabs" role="tablist">
+        <button class="calc-tab active" data-calc="one-sample" type="button">1. Một mẫu &amp; Cỡ mẫu</button>
+        <button class="calc-tab" data-calc="two-sample" type="button">2. So sánh 2 mẫu</button>
+        <button class="calc-tab" data-calc="anova" type="button">3. ANOVA &amp; Fisher LSD</button>
+        <button class="calc-tab" data-calc="regression" type="button">4. Hồi quy tuyến tính đơn</button>
+      </div>
+
+      <!-- TAB 1: ONE SAMPLE -->
+      <div class="calc-panel active" id="calc-one-sample">
+        <div class="calc-card">
+          <div class="calc-card-head">
+            <h4>Thống kê 1 mẫu (x̄, s, T, KTC) &amp; Cỡ mẫu tối thiểu n</h4>
+            <button class="btn btn-ghost btn-sm" id="btnPresetOneSample" type="button">Nạp mẫu HK251 (Câu 7–10)</button>
+          </div>
+          <div class="calc-grid-2">
+            <div>
+              <label class="field-lbl" for="c1Data">Dữ liệu mẫu thô (cách nhau bởi dấu phẩy hoặc khoảng trắng):</label>
+              <textarea id="c1Data" class="calc-input" rows="3">27, 27, 37, 28, 27</textarea>
+              <div class="field-row">
+                <div>
+                  <label class="field-lbl" for="c1Mu0">Giá trị kiểm định μ₀:</label>
+                  <input id="c1Mu0" type="number" step="any" class="calc-input" value="29" />
+                </div>
+                <div>
+                  <label class="field-lbl" for="c1Conf">Độ tin cậy KTC:</label>
+                  <select id="c1Conf" class="calc-input">
+                    <option value="0.90" selected>90% (α = 0.10)</option>
+                    <option value="0.95">95% (α = 0.05)</option>
+                    <option value="0.99">99% (α = 0.01)</option>
+                  </select>
+                </div>
+              </div>
+              <hr class="calc-divider" />
+              <div class="field-row-3">
+                <div>
+                  <label class="field-lbl" for="c1Sigma">σ tổng thể (tính n):</label>
+                  <input id="c1Sigma" type="number" step="any" class="calc-input" value="2.4" />
+                </div>
+                <div>
+                  <label class="field-lbl" for="c1Eps">Sai số tối đa ε:</label>
+                  <input id="c1Eps" type="number" step="any" class="calc-input" value="0.2" />
+                </div>
+                <div>
+                  <label class="field-lbl" for="c1ZMode">Quy ước Z:</label>
+                  <select id="c1ZMode" class="calc-input">
+                    <option value="hcmut" selected>Bảng Z BK (1.64/1.96/2.58)</option>
+                    <option value="exact">Z chính xác</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary" id="btnRunOneSample" type="button">Tính kết quả 1 mẫu</button>
+            </div>
+            <div class="calc-output" id="outOneSample"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: TWO SAMPLE -->
+      <div class="calc-panel" id="calc-two-sample">
+        <div class="calc-card">
+          <div class="calc-card-head">
+            <h4>So sánh 2 mẫu (t-gộp / Welch, Mẫu cặp, 2 Tỷ lệ)</h4>
+            <div class="preset-group">
+              <button class="btn btn-ghost btn-sm" id="btnPresetTwoIndep" type="button">Mẫu HK251 (t-gộp)</button>
+              <button class="btn btn-ghost btn-sm" id="btnPresetTwoPair" type="button">Mẫu HK242 (Cặp đôi)</button>
+              <button class="btn btn-ghost btn-sm" id="btnPresetTwoProp" type="button">Mẫu HK231 (2 Tỷ lệ)</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div>
+              <label class="field-lbl" for="c2Type">Loại bài toán 2 mẫu:</label>
+              <select id="c2Type" class="calc-input">
+                <option value="indep">2 mẫu độc lập — Trung bình (t-gộp &amp; Welch)</option>
+                <option value="paired">Mẫu cặp đôi (nhập X và Y theo cặp)</option>
+                <option value="prop">So sánh 2 tỷ lệ (p₁ − p₂)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-lbl" for="c2Conf">Độ tin cậy KTC:</label>
+              <select id="c2Conf" class="calc-input">
+                <option value="0.90">90% (α = 0.10)</option>
+                <option value="0.95" selected>95% (α = 0.05)</option>
+                <option value="0.99">99% (α = 0.01)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-grid-2">
+            <div>
+              <!-- Independent inputs -->
+              <div id="c2IndepBox">
+                <div class="field-row-3">
+                  <div>
+                    <label class="field-lbl" for="c2n1">n₁:</label>
+                    <input id="c2n1" type="number" step="1" class="calc-input" value="8" />
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="c2x1">x̄₁:</label>
+                    <input id="c2x1" type="number" step="any" class="calc-input" value="33" />
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="c2s1">s₁:</label>
+                    <input id="c2s1" type="number" step="any" class="calc-input" value="4.9" />
+                  </div>
+                </div>
+                <div class="field-row-3">
+                  <div>
+                    <label class="field-lbl" for="c2n2">n₂:</label>
+                    <input id="c2n2" type="number" step="1" class="calc-input" value="11" />
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="c2x2">x̄₂:</label>
+                    <input id="c2x2" type="number" step="any" class="calc-input" value="34" />
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="c2s2">s₂:</label>
+                    <input id="c2s2" type="number" step="any" class="calc-input" value="3.4" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paired inputs -->
+              <div id="c2PairedBox" class="hidden">
+                <label class="field-lbl" for="c2PairX">Dãy X (Trước / Ngôn ngữ 1):</label>
+                <textarea id="c2PairX" class="calc-input" rows="2">162.9, 160.6, 165.4, 167.9, 155.5, 159.3, 167.6, 162.4</textarea>
+                <label class="field-lbl" for="c2PairY">Dãy Y (Sau / Ngôn ngữ 2):</label>
+                <textarea id="c2PairY" class="calc-input" rows="2">127.8, 133.5, 133.6, 124.0, 131.7, 133.8, 131.1, 134.4</textarea>
+                <label class="field-lbl" for="c2SigmaD">Độ lệch chuẩn hiệu σ_D (để trống nếu chưa biết → t-test):</label>
+                <input id="c2SigmaD" type="number" step="any" class="calc-input" placeholder="Bỏ trống = t-test cặp đôi" />
+              </div>
+
+              <!-- 2-Prop inputs -->
+              <div id="c2PropBox" class="hidden">
+                <div class="field-row">
+                  <div>
+                    <label class="field-lbl" for="c2px1">Số đạt/hỏng mẫu 1 (x₁):</label>
+                    <input id="c2px1" type="number" step="1" class="calc-input" value="13" />
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="c2pn1">Cỡ mẫu 1 (n₁):</label>
+                    <input id="c2pn1" type="number" step="1" class="calc-input" value="148" />
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div>
+                    <label class="field-lbl" for="c2px2">Số đạt/hỏng mẫu 2 (x₂):</label>
+                    <input id="c2px2" type="number" step="1" class="calc-input" value="12" />
+                  </div>
+                  <div>
+                    <label class="field-lbl" for="c2pn2">Cỡ mẫu 2 (n₂):</label>
+                    <input id="c2pn2" type="number" step="1" class="calc-input" value="414" />
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn btn-primary" id="btnRunTwoSample" type="button">Tính kết quả 2 mẫu</button>
+            </div>
+            <div class="calc-output" id="outTwoSample"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ANOVA -->
+      <div class="calc-panel" id="calc-anova">
+        <div class="calc-card">
+          <div class="calc-card-head">
+            <h4>ANOVA Một Nhân Tố &amp; So Sánh Bội Fisher LSD</h4>
+            <div class="preset-group">
+              <button class="btn btn-ghost btn-sm" id="btnPresetAnova251" type="button">Mẫu HK251 (3 lô cây)</button>
+              <button class="btn btn-ghost btn-sm" id="btnPresetAnova233" type="button">Mẫu HK233 (3 thuật toán)</button>
+            </div>
+          </div>
+          <div class="calc-grid-2">
+            <div>
+              <label class="field-lbl" for="c3Groups">Nhập mỗi nhóm trên 1 dòng (số cách nhau bởi dấu phẩy hoặc khoảng trắng):</label>
+              <textarea id="c3Groups" class="calc-input" rows="5">15, 13, 12, 12, 11
+2, 9, 2, 4, 1
+8, 9, 7, 8, 13</textarea>
+              <div class="field-row">
+                <div>
+                  <label class="field-lbl" for="c3Alpha">Mức ý nghĩa α (LSD &amp; KTC):</label>
+                  <select id="c3Alpha" class="calc-input">
+                    <option value="0.05" selected>α = 0.05 (KTC 95%)</option>
+                    <option value="0.01">α = 0.01 (KTC 99%)</option>
+                    <option value="0.10">α = 0.10 (KTC 90%)</option>
+                  </select>
+                </div>
+                <div style="display:flex;align-items:flex-end;">
+                  <button class="btn btn-primary" id="btnRunAnova" type="button" style="width:100%;">Lập bảng ANOVA &amp; LSD</button>
+                </div>
+              </div>
+            </div>
+            <div class="calc-output" id="outAnova"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: REGRESSION -->
+      <div class="calc-panel" id="calc-regression">
+        <div class="calc-card">
+          <div class="calc-card-head">
+            <h4>Tương Quan &amp; Hồi Quy Tuyến Tính Đơn</h4>
+            <div class="preset-group">
+              <button class="btn btn-ghost btn-sm" id="btnPresetReg251" type="button">Mẫu HK251 (Cảm biến)</button>
+              <button class="btn btn-ghost btn-sm" id="btnPresetReg243" type="button">Mẫu HK243 (Enzyme)</button>
+            </div>
+          </div>
+          <div class="calc-grid-2">
+            <div>
+              <div class="field-row-3">
+                <div>
+                  <label class="field-lbl" for="c4n">n:</label>
+                  <input id="c4n" type="number" step="1" class="calc-input" value="19" />
+                </div>
+                <div>
+                  <label class="field-lbl" for="c4sx">Σxᵢ:</label>
+                  <input id="c4sx" type="number" step="any" class="calc-input" value="999" />
+                </div>
+                <div>
+                  <label class="field-lbl" for="c4sy">Σyᵢ:</label>
+                  <input id="c4sy" type="number" step="any" class="calc-input" value="913.7" />
+                </div>
+              </div>
+              <div class="field-row-3">
+                <div>
+                  <label class="field-lbl" for="c4sxx">Σxᵢ²:</label>
+                  <input id="c4sxx" type="number" step="any" class="calc-input" value="66579" />
+                </div>
+                <div>
+                  <label class="field-lbl" for="c4syy">Σyᵢ²:</label>
+                  <input id="c4syy" type="number" step="any" class="calc-input" value="54091.75" />
+                </div>
+                <div>
+                  <label class="field-lbl" for="c4sxy">Σxᵢyᵢ:</label>
+                  <input id="c4sxy" type="number" step="any" class="calc-input" value="57209.7" />
+                </div>
+              </div>
+              <div class="field-row-3">
+                <div>
+                  <label class="field-lbl" for="c4Conf">KTC cho β₁:</label>
+                  <select id="c4Conf" class="calc-input">
+                    <option value="0.90" selected>90%</option>
+                    <option value="0.95">95%</option>
+                    <option value="0.99">99%</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-lbl" for="c4x0">Dự báo tại x₀:</label>
+                  <input id="c4x0" type="number" step="any" class="calc-input" value="51" />
+                </div>
+                <div>
+                  <label class="field-lbl" for="c4y0">Quan sát y₀ (tính dư):</label>
+                  <input id="c4y0" type="number" step="any" class="calc-input" value="69.9" />
+                </div>
+              </div>
+              <button class="btn btn-primary" id="btnRunReg" type="button">Tính Hồi quy &amp; KTC β₁</button>
+            </div>
+            <div class="calc-output" id="outReg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>MT2013 • Xác suất và Thống kê — ĐH Bách Khoa TP.HCM</span>
+      <span>120 câu kiểm chứng toán học đến 4 chữ số thập phân • Lưu tiến độ tự động trên trình duyệt</span>
+    </div>
+  </footer>
+
+  <script src="data/exam-hk251.js"></script>
+  <script src="data/exam-hk243.js"></script>
+  <script src="data/exam-hk242.js"></script>
+  <script src="data/exam-hk241.js"></script>
+  <script src="data/exam-hk233.js"></script>
+  <script src="data/questions-bo-tro.js"></script>
   <script src="data/handbook.js"></script>
+  <script src="data/patterns.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

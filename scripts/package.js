@@ -19,12 +19,14 @@ const css = fs.readFileSync(path.join(rootDir, "styles.css"), "utf8");
 const appJs = fs.readFileSync(path.join(rootDir, "app.js"), "utf8");
 
 const orderedDataFiles = [
-  "questions-de-mau.js",
-  "questions-nn-pl.js",
-  "questions-hinh-su.js",
-  "questions-dan-su.js",
-  "questions-lao-dong.js",
-  "handbook.js"
+  "exam-hk251.js",
+  "exam-hk243.js",
+  "exam-hk242.js",
+  "exam-hk241.js",
+  "exam-hk233.js",
+  "questions-bo-tro.js",
+  "handbook.js",
+  "patterns.js"
 ];
 
 const escapeClosingScript = (code) => code.replace(/<\/script>/gi, "<\\/script>");
@@ -50,11 +52,11 @@ if (singleHtml.includes('src="app.js"') || singleHtml.includes('href="styles.css
   throw new Error("Failed to inline assets into single-file HTML");
 }
 
-const singleOutPath = path.join(distDir, "pldc-sp1039-single.html");
+const singleOutPath = path.join(distDir, "xstk-mt2013-single.html");
 fs.writeFileSync(singleOutPath, singleHtml, "utf8");
 
 // 3. Build ZIP archive containing the static web app
-const zipOutPath = path.join(distDir, "pldc-sp1039-quiz.zip");
+const zipOutPath = path.join(distDir, "xstk-mt2013-quiz.zip");
 if (fs.existsSync(zipOutPath)) {
   fs.unlinkSync(zipOutPath);
 }
@@ -62,7 +64,7 @@ if (fs.existsSync(zipOutPath)) {
 const psCmd = [
   "$ErrorActionPreference = 'Stop'",
   `Set-Location '${rootDir.replace(/'/g, "''")}'`,
-  "Compress-Archive -Path @('index.html','styles.css','app.js','README.md','data') -DestinationPath 'dist\\pldc-sp1039-quiz.zip' -CompressionLevel Optimal -Force"
+  "Compress-Archive -Path @('index.html','styles.css','app.js','README.md','data') -DestinationPath 'dist\\xstk-mt2013-quiz.zip' -CompressionLevel Optimal -Force"
 ].join("; ");
 
 execFileSync("powershell.exe", ["-NoProfile", "-Command", psCmd], {

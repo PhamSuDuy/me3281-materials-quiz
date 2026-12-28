@@ -64,7 +64,7 @@ if (fs.existsSync(zipOutPath)) {
 const psCmd = [
   "$ErrorActionPreference = 'Stop'",
   `Set-Location '${rootDir.replace(/'/g, "''")}'`,
-  "Compress-Archive -Path @('index.html','styles.css','app.js','README.md','data') -DestinationPath 'dist\\xstk-mt2013-quiz.zip' -CompressionLevel Optimal -Force"
+  "Compress-Archive -Path @('index.html','styles.css','app.js','to-cong-thuc-5-a4.html','README.md','data') -DestinationPath 'dist\\xstk-mt2013-quiz.zip' -CompressionLevel Optimal -Force"
 ].join("; ");
 
 execFileSync("powershell.exe", ["-NoProfile", "-Command", psCmd], {

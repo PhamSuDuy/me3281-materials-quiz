@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2 Tờ A4 Bài Mẫu Đặc Trưng (Kèm Câu Hỏi + Công Thức + Lời Giải) — XSTK MT2013</title>
+  <title>2 Tờ A4 Bài Mẫu Đặc Trưng (Câu Hỏi + Công Thức Giải + Thay Số) — XSTK MT2013</title>
   <style>
     :root {
       --ink: #0f2230;
@@ -82,8 +82,8 @@
       flex-direction: column;
       gap: 4.5px;
       overflow: hidden;
-      font-size: 7.3pt;
-      line-height: 1.22;
+      font-size: 7.25pt;
+      line-height: 1.24;
     }
 
     .sheet-header {
@@ -113,14 +113,14 @@
       background: var(--teal);
       color: #fff;
       font-weight: 800;
-      font-size: 7.8pt;
+      font-size: 7.75pt;
       padding: 2px 7px;
       border-radius: 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .chap-bar span.sub { font-weight: 600; font-size: 6.9pt; opacity: 0.92; }
+    .chap-bar span.sub { font-weight: 600; font-size: 6.85pt; opacity: 0.92; }
 
     .grid-2 {
       display: grid;
@@ -145,9 +145,9 @@
       border-bottom: 1px solid #e2ecf2;
       padding-bottom: 2px;
     }
-    .ex-title { font-weight: 800; font-size: 7.55pt; color: var(--teal); }
+    .ex-title { font-weight: 800; font-size: 7.5pt; color: var(--teal); }
     .ex-src {
-      font-size: 6.65pt;
+      font-size: 6.6pt;
       font-weight: 700;
       background: var(--teal-bg);
       color: var(--teal);
@@ -160,35 +160,39 @@
       background: #f7fafc;
       border-left: 2.5px solid #648499;
       padding: 2px 5px;
-      font-size: 7.1pt;
+      font-size: 7.05pt;
       color: #163042;
     }
-    .ex-formula {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 6.85pt;
-      background: var(--teal-bg);
-      border: 1px solid var(--teal-bd);
-      border-radius: 3.5px;
-      padding: 1.8px 4.5px;
-      color: #082b3a;
-    }
     .ex-sol {
-      font-size: 7.1pt;
+      font-size: 7.05pt;
       color: #102331;
     }
     .ex-sol ul {
       margin: 1px 0 0;
       padding-left: 12px;
     }
-    .ex-sol li { margin-bottom: 1.5px; }
+    .ex-sol li { margin-bottom: 2px; }
     .q-ask {
       font-weight: 700;
       color: #0b4157;
     }
+    /* Highlighted inline formula pill right inside every single question */
+    .fm {
+      display: inline;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 6.85pt;
+      font-weight: 700;
+      color: #093447;
+      background: #e7f4f9;
+      border: 0.6px solid #b8dce9;
+      border-radius: 3px;
+      padding: 0 3px;
+    }
     .ans {
       font-weight: 800;
       color: #0b5d47;
-      background: #e6f7f0;
+      background: #e2f7ee;
+      border: 0.6px solid #9ad9be;
       padding: 0 3px;
       border-radius: 3px;
     }
@@ -196,8 +200,8 @@
       background: var(--amber-bg);
       border: 1px solid var(--amber-bd);
       border-radius: 3.5px;
-      padding: 1.8px 5px;
-      font-size: 6.85pt;
+      padding: 2px 5px;
+      font-size: 6.8pt;
       color: var(--amber);
     }
 
@@ -249,8 +253,8 @@
 <body>
   <div class="toolbar">
     <div class="tb-left">
-      <span class="tb-title">2 TỜ A4 BÀI MẪU ĐẶC TRƯNG ĐỀ THI THẬT (KÈM CÂU HỎI + CÔNG THỨC + LỜI GIẢI) — MT2013</span>
-      <span class="tb-note">In 2 trang A4 dọc (Margins: None, bật Background graphics) — Đủ câu hỏi từng dạng của cả 5 chương!</span>
+      <span class="tb-title">2 TỜ A4 BÀI MẪU ĐẶC TRƯNG (CÂU HỎI → CÔNG THỨC GIẢI → THAY SỐ → ĐÁP ÁN) — MT2013</span>
+      <span class="tb-note">Mỗi câu đều in rõ khung xanh [Công thức tổng quát] ngay trước bước thay số!</span>
     </div>
     <div class="tb-actions">
       <a class="tb-btn" href="#sheet-1">Tờ 1 (Ch.1 &amp; Ch.2)</a>
@@ -266,7 +270,7 @@
     <section class="a4-sheet" id="sheet-1">
       <header class="sheet-header">
         <div class="sh-left">
-          <span class="sh-tag">MT2013 • BÀI MẪU KÈM CÂU HỎI</span>
+          <span class="sh-tag">MT2013 • BÀI MẪU + CÔNG THỨC</span>
           <span class="sh-title">TỜ A4 SỐ 1/2 — CHƯƠNG 1 (PHÂN PHỐI XS &amp; CLT) &amp; CHƯƠNG 2 (1 MẪU)</span>
         </div>
         <div class="sh-student">
@@ -276,7 +280,7 @@
 
       <div class="chap-bar">
         <span>CHƯƠNG 1: PHÂN PHỐI XÁC SUẤT, BIẾN NGẪU NHIÊN &amp; ĐỊNH LÝ GIỚI HẠN TRUNG TÂM</span>
-        <span class="sub">Kèm nguyên văn từng câu hỏi → công thức → lời giải</span>
+        <span class="sub">Mỗi câu ghi rõ: [Câu hỏi] → [Công thức tổng quát] → Thay số → Đáp án</span>
       </div>
 
       <!-- Bài mẫu 1.1 -->
@@ -287,27 +291,24 @@
         </div>
         <div class="grid-2" style="align-items:center;">
           <div class="ex-de">
-            <b>Ngữ cảnh:</b> Cửa hàng xét X ∈ {0,1} (khách mua SP A) và Y ∈ {0,1,2} (số SP B khách mua trong cùng lượt) với bảng hàm xác suất đồng thời PMF bên cạnh.
+            <b>Đề bài:</b> X ∈ {0,1} (khách mua SP A), Y ∈ {0,1,2} (số SP B mua cùng lượt) có bảng phân phối xác suất đồng thời (PMF) bên cạnh.
           </div>
           <table class="mini-tbl">
-            <thead><tr><th>X \ Y</th><th>0</th><th>1</th><th>2</th><th>Tổng hàng P(X)</th></tr></thead>
+            <thead><tr><th>X \ Y</th><th>0</th><th>1</th><th>2</th><th>Biên P(X)</th></tr></thead>
             <tbody>
               <tr><th>0</th><td>0.39</td><td>0.04</td><td>0.18</td><td>0.61</td></tr>
               <tr><th>1</th><td>0.05</td><td>0.12</td><td><b>c</b></td><td>0.17 + c</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="ex-formula">
-          <b>Công thức:</b> ΣΣp(x,y)=1 | P(A|B)=P(A∩B)/P(B) | E(XY)=ΣΣx·y·p(x,y) | B(n,p): C(n,k)p^k(1−p)^(n−k) | Exp: P(T≤t)=1−e^(−λt) | CLT: Z=(c−μ)/(σ/√n)
-        </div>
         <div class="ex-sol">
           <ul>
-            <li><span class="q-ask">Câu 1. Tìm giá trị c?</span> → 0.39+0.04+0.18+0.05+0.12+c = 1 ⇒ c = <span class="ans">0.22</span>.</li>
-            <li><span class="q-ask">Câu 2. Nếu khách mua SP A, tìm xác suất người đó mua ít nhất 1 SP B?</span> → P(X=1)=0.39; P(Y≥1|X=1)=(0.12+0.22)/0.39 = <span class="ans">0.8718</span>.</li>
-            <li><span class="q-ask">Câu 3. Tính E(XY)?</span> → Chỉ lấy các ô x≠0, y≠0: E(XY) = 1·1·(0.12) + 1·2·(0.22) = 0.12 + 0.44 = <span class="ans">0.56</span>.</li>
-            <li><span class="q-ask">Câu 4. Có 12 khách đến cửa hàng, tìm xác suất có ít nhất 11 khách mua SP A?</span> → K ~ B(12, 0.39): C(12,11)·0.39¹¹·0.61 + 0.39¹² ≈ <span class="ans">0.0002</span>.</li>
-            <li><span class="q-ask">Câu 5. Lượt mua A ~ Poisson(2.5 khách/giờ). Xác suất lượt kế tiếp xảy ra trong 30 phút tới?</span> → 30' = 0.5h ⇒ λt = 1.25 ⇒ 1−e^(−1.25) = <span class="ans">0.7135</span>.</li>
-            <li><span class="q-ask">Câu 6. SP B bán hàng ngày có μ=41.4, σ=4.1. Ước tính xác suất TB 57 ngày &lt; 42?</span> → Z=(42−41.4)/(4.1/√57)=1.1049 ⇒ Φ(Z) = <span class="ans">0.8654</span>.</li>
+            <li><span class="q-ask">Câu 1. Tìm giá trị c?</span> → <span class="fm">ΣΣ p(x,y) = 1</span> ⇒ 0.39+0.04+0.18+0.05+0.12+c = 1 ⇒ c = <span class="ans">0.22</span>.</li>
+            <li><span class="q-ask">Câu 2. Khách đã mua A, xác suất mua ≥ 1 SP B?</span> → <span class="fm">P(Y≥1|X=1) = P(X=1,Y≥1) / P(X=1)</span> = (0.12+0.22) / (0.05+0.12+0.22) = 0.34/0.39 = <span class="ans">0.8718</span>.</li>
+            <li><span class="q-ask">Câu 3. Tính E(XY)?</span> → <span class="fm">E(XY) = ΣΣ x·y·p(x,y)</span> (bỏ ô x=0 hoặc y=0) = 1·1·(0.12) + 1·2·(0.22) = <span class="ans">0.56</span>.</li>
+            <li><span class="q-ask">Câu 4. Có 12 khách, xác suất ≥ 11 khách mua A?</span> → K~B(12, p=0.39); <span class="fm">P(K=k) = C(n,k)·p^k·(1−p)^(n−k)</span> ⇒ C(12,11)·0.39¹¹·0.61 + 0.39¹² = <span class="ans">0.0002</span>.</li>
+            <li><span class="q-ask">Câu 5. Mua A ~ Poisson(λ=2.5/h). Xác suất lượt kế tiếp trong 30 phút?</span> → Đổi t=0.5h; <span class="fm">P(T ≤ t) = 1 − e^(−λt)</span> = 1 − e^(−2.5×0.5) = <span class="ans">0.7135</span>.</li>
+            <li><span class="q-ask">Câu 6. SP B có μ=41.4, σ=4.1. Xác suất TB 57 ngày &lt; 42?</span> → CLT: <span class="fm">P(X̄ &lt; c) = Φ((c − μ)/(σ/√n))</span> = Φ((42−41.4)/(4.1/√57)) = Φ(1.1049) = <span class="ans">0.8654</span>.</li>
           </ul>
         </div>
       </article>
@@ -319,21 +320,18 @@
             <span class="ex-title">Bài mẫu 1.2: Hàm CDF liên tục (Logistic &amp; Từng mảnh)</span>
             <span class="ex-src">HK243 (1–3) &amp; HK242 (1–3)</span>
           </div>
-          <div class="ex-formula">
-            F(m)=0.5 | Logistic(μ,s): m=μ, V=s²π²/3 | f(x)=F'(x) | V(aX+b)=a²V(X)
-          </div>
           <div class="ex-sol">
-            <div class="ex-de" style="margin-bottom:2px;"><b>A (HK243):</b> Tiếng ồn X có CDF Logistic F(x) = 1/(1 + e^(-(x−1)/10)).</div>
+            <div class="ex-de" style="margin-bottom:2px;"><b>A (HK243):</b> Tiếng ồn X có CDF Logistic F(x) = 1 / (1 + e^(-(x−1)/10)).</div>
             <ul>
-              <li><span class="q-ask">Hỏi 1: Tìm trung vị của X?</span> → F(m)=0.5 ⇒ m = <span class="ans">1</span>.</li>
-              <li><span class="q-ask">Hỏi 2: Biết X &gt; 9, tính xác suất X &gt; 11?</span> → [1−F(11)]/[1−F(9)] = [1/(1+e¹)]/[1/(1+e^0.8)] = <span class="ans">0.8675</span>.</li>
-              <li><span class="q-ask">Hỏi 3: Tính phương sai V(X)?</span> → 10²·π²/3 = <span class="ans">328.9868</span>.</li>
+              <li><span class="q-ask">Câu 1. Tìm trung vị m?</span> → <span class="fm">Giải F(m) = 0.5</span> (Logistic: <span class="fm">m = μ</span>) ⇒ m = <span class="ans">1</span>.</li>
+              <li><span class="q-ask">Câu 2. Biết X &gt; 9, tính P(X &gt; 11)?</span> → <span class="fm">P(X&gt;b|X&gt;a) = [1−F(b)] / [1−F(a)]</span> = [1/(1+e¹)] / [1/(1+e^0.8)] = <span class="ans">0.8675</span>.</li>
+              <li><span class="q-ask">Câu 3. Tính phương sai V(X)?</span> → Logistic(μ,s): <span class="fm">V(X) = s²·π² / 3</span> = 10²·π²/3 = <span class="ans">328.9868</span>.</li>
             </ul>
-            <div class="ex-de" style="margin:2px 0;"><b>B (HK242):</b> Thời gian tự học X có F(x) = x²/100 trên [0, 10].</div>
+            <div class="ex-de" style="margin:2.5px 0;"><b>B (HK242):</b> Thời gian tự học X có F(x) = x²/100 trên [0, 10].</div>
             <ul>
-              <li><span class="q-ask">Hỏi 1: Tìm trung vị?</span> → m²/100=0.5 ⇒ m=√50 = <span class="ans">7.0711</span>.</li>
-              <li><span class="q-ask">Hỏi 2: Tính P(X &lt; 3.8 | X &gt; 2.2)?</span> → [F(3.8)−F(2.2)]/[1−F(2.2)] = (0.1444−0.0484)/0.9516 = <span class="ans">0.1009</span>.</li>
-              <li><span class="q-ask">Hỏi 3: Tính V(2X − 1)?</span> → f(x)=x/50 ⇒ E(X)=20/3, E(X²)=50 ⇒ V(X)=50/9 ⇒ 4×(50/9) = <span class="ans">22.2222</span>.</li>
+              <li><span class="q-ask">Câu 1. Tìm trung vị m?</span> → <span class="fm">F(m) = 0.5</span> ⇔ m²/100 = 0.5 ⇒ m = √50 = <span class="ans">7.0711</span>.</li>
+              <li><span class="q-ask">Câu 2. Tính P(X &lt; 3.8 | X &gt; 2.2)?</span> → <span class="fm">[F(b) − F(a)] / [1 − F(a)]</span> = (0.1444−0.0484)/(1−0.0484) = <span class="ans">0.1009</span>.</li>
+              <li><span class="q-ask">Câu 3. Tính V(2X − 1)?</span> → <span class="fm">f(x)=F'(x)</span>=x/50; <span class="fm">E(X)=∫xf(x)dx</span>=20/3; <span class="fm">E(X²)=∫x²f(x)dx</span>=50; <span class="fm">V(X)=E(X²)−[E(X)]²</span>=50/9; <span class="fm">V(aX+b)=a²V(X)</span> ⇒ 4×(50/9) = <span class="ans">22.2222</span>.</li>
             </ul>
           </div>
         </article>
@@ -343,24 +341,22 @@
             <span class="ex-title">Bài mẫu 1.3: Đều U(a,b) • Tổng Chuẩn • Phân phối Mũ</span>
             <span class="ex-src">HK233, HK241 &amp; Đề cương</span>
           </div>
-          <div class="ex-formula">
-            U(a,b): μ=(a+b)/2, σ²=(b−a)²/12 | ΣXᵢ~N(nμ, nσ²) | Exp: t_p=−ln(1−p)/λ
-          </div>
           <div class="ex-sol">
             <div class="ex-de" style="margin-bottom:2px;"><b>A (HK233):</b> 39 nhân viên đi trễ có X ~ U(0, 20) phút.</div>
             <ul>
-              <li><span class="q-ask">Câu 3. Tính kỳ vọng E(X̄)?</span> → E(X̄) = (0+20)/2 = <span class="ans">10</span>.</li>
-              <li><span class="q-ask">Câu 4. Ngưỡng t₀ mà 80% đi trễ ít hơn t₀?</span> → 0.8×20 = <span class="ans">16</span>.</li>
-              <li><span class="q-ask">Câu 5. Tính P(X̄ &gt; 10.2)?</span> → σ²=400/12; Z=(10.2−10)/√(400/12/39)=0.2163 ⇒ 1−Φ(Z) = <span class="ans">0.4144</span>.</li>
+              <li><span class="q-ask">Câu 3. Tính E(X̄)?</span> → <span class="fm">E(X̄) = E(X) = (a+b)/2</span> = (0+20)/2 = <span class="ans">10</span>.</li>
+              <li><span class="q-ask">Câu 4. Ngưỡng t₀ mà 80% đi trễ &lt; t₀?</span> → <span class="fm">t₀ = a + p·(b−a)</span> = 0 + 0.8×20 = <span class="ans">16</span>.</li>
+              <li><span class="q-ask">Câu 5. Tính P(X̄ &gt; 10.2)?</span> → <span class="fm">σ² = (b−a)²/12</span> = 400/12; <span class="fm">P(X̄&gt;c) = 1 − Φ((c−μ)/√(σ²/n))</span> = 1 − Φ(0.2163) = <span class="ans">0.4144</span>.</li>
             </ul>
-            <div class="ex-de" style="margin:2px 0;"><b>B (HK241):</b> Mẫu 17 quả lê từ N(500, 30²).</div>
+            <div class="ex-de" style="margin:2.5px 0;"><b>B (HK241):</b> Mẫu 17 quả lê độc lập từ N(500, 30²).</div>
             <ul>
-              <li><span class="q-ask">Câu 2. Tổng cân nặng 17 quả có phân phối gì?</span> → <span class="ans">N(8500, 15300)</span> (vì 17×30²=15300!).</li>
-              <li><span class="q-ask">Câu 3. Xác suất có ≥ 2 quả &lt; 410g?</span> → p=Φ(−3)=0.00135 ⇒ 1−(1−p)¹⁷−17p(1−p)¹⁶ = <span class="ans">0.0002</span>.</li>
+              <li><span class="q-ask">Câu 2. Phân phối của tổng 17 quả?</span> → <span class="fm">S = ΣXᵢ ~ N(n·μ, n·σ²)</span> = <span class="ans">N(8500, 15300)</span> (vì 17×30² = 15300!).</li>
+              <li><span class="q-ask">Câu 3. P(có ≥ 2 quả &lt; 410g)?</span> → <span class="fm">p = Φ((x−μ)/σ)</span> = Φ(−3)=0.00135; <span class="fm">P(K≥2) = 1−(1−p)^n−n·p(1−p)^(n−1)</span> = <span class="ans">0.0002</span>.</li>
             </ul>
-            <div class="ex-de" style="margin:2px 0;"><b>C (Mũ):</b> Exp(λ=0.05) hỏi trung vị &amp; Exp(λ=1/40) hỏi P(X&gt;60|X&gt;20).</div>
+            <div class="ex-de" style="margin:2.5px 0;"><b>C (Mũ Exp(λ)):</b> Trung vị với λ=0.05 &amp; P(X&gt;60|X&gt;20) với λ=1/40.</div>
             <ul>
-              <li><span class="q-ask">Giải:</span> m = −ln(0.5)/0.05 = <span class="ans">13.8629</span>; Không nhớ: P(X&gt;40) = e⁻¹ = <span class="ans">0.3679</span>.</li>
+              <li><span class="q-ask">Phân vị p:</span> <span class="fm">t_p = −ln(1−p)/λ</span> = −ln(0.5)/0.05 = <span class="ans">13.8629</span>.</li>
+              <li><span class="q-ask">Không nhớ:</span> <span class="fm">P(X&gt;s+t|X&gt;s) = e^(−λt)</span> = e^(−40/40) = <span class="ans">0.3679</span>.</li>
             </ul>
           </div>
         </article>
@@ -368,7 +364,7 @@
 
       <div class="chap-bar">
         <span>CHƯƠNG 2: ƯỚC LƯỢNG &amp; KIỂM ĐỊNH MỘT MẪU (TRUNG BÌNH, TỶ LỆ, CỠ MẪU &amp; PHƯƠNG SAI)</span>
-        <span class="sub">4–5 câu/đề • 100% có câu hỏi Cỡ mẫu tối thiểu n</span>
+        <span class="sub">Quy ước bảng Z Bách Khoa khi tính cỡ mẫu n: 90%→1.64 | 95%→1.96 | 99%→2.58</span>
       </div>
 
       <!-- Bài mẫu 2.1 -->
@@ -378,17 +374,14 @@
           <span class="ex-src">Đề HK251 (Mã 5121 • Câu 7–10)</span>
         </div>
         <div class="ex-de">
-          <b>Ngữ cảnh:</b> Mẫu 5 lò xo đo sức chịu tải (N): <b>27, 27, 37, 28, 27</b> (phân phối chuẩn). Lò xo được cho là chịu tải TB &gt; 29 N. Kiểm định với mức ý nghĩa α = 0.1.
-        </div>
-        <div class="ex-formula">
-          <b>CT:</b> T=(x̄−μ₀)/(s/√n) ~ t(n−1) | KTC: x̄ ± t(α/2; n−1)·(s/√n) | Cỡ mẫu: n = ⌈(z(α/2)·σ / ε)²⌉ (Bảng Z BK: 90%→1.64; 95%→1.96; 99%→2.58)
+          <b>Đề bài:</b> Mẫu 5 lò xo đo sức chịu tải (N): <b>27, 27, 37, 28, 27</b> (phân phối chuẩn). Lò xo được cho là chịu tải TB &gt; 29 N. Kiểm định với mức ý nghĩa α = 0.1.
         </div>
         <div class="ex-sol">
           <ul>
-            <li><span class="q-ask">Câu 7. Xác định giả thuyết không H₀ và giả thuyết đối H₁?</span> → "lớn hơn 29" đặt vào H₁ ⇒ <span class="ans">H₀: μ ≤ 29, H₁: μ &gt; 29</span>. (Thống kê ~ Student df = 4).</li>
-            <li><span class="q-ask">Câu 8. Tính giá trị thống kê kiểm định T?</span> → Casio (MENU 6→1): x̄=29.2, lấy <b>Sx</b>=4.3818 ⇒ SE=4.3818/√5=1.9596 ⇒ T=(29.2−29)/1.9596 = <span class="ans">0.1021</span>.</li>
-            <li><span class="q-ask">Câu 9. Tìm khoảng tin cậy 90% cho trung bình tổng thể?</span> → Tra t(0.05; 4)=2.132 ⇒ 29.2 ± 2.132×1.9596 = <span class="ans">[25.0222, 33.3778]</span>.</li>
-            <li><span class="q-ask">Câu 10. Biết σ = 2.4 N, cần tối thiểu bao nhiêu lò xo để sai số KTC 90% ≤ 0.2 N?</span> → z=1.64 ⇒ (1.64×2.4/0.2)²=387.30 ⇒ n = <span class="ans">388</span>.</li>
+            <li><span class="q-ask">Câu 7. Xác định H₀ và H₁?</span> → Nhận định "&gt; 29" đặt vào H₁ ⇒ <span class="ans">H₀: μ ≤ 29, H₁: μ &gt; 29</span>. Phân phối TK: <span class="fm">Student df = n − 1</span> = 4.</li>
+            <li><span class="q-ask">Câu 8. Tính thống kê kiểm định T?</span> → Casio (MENU 6→1): x̄=29.2, <b>Sx</b>=4.3818 (chia n−1); <span class="fm">T = (x̄ − μ₀) / (s / √n)</span> = (29.2−29)/(4.3818/√5) = <span class="ans">0.1021</span>.</li>
+            <li><span class="q-ask">Câu 9. Tìm KTC 90% cho μ?</span> → <span class="fm">x̄ ± t(α/2; n−1)·(s / √n)</span>; tra t(0.05; 4)=2.132 ⇒ 29.2 ± 2.132×1.9596 = <span class="ans">[25.0222, 33.3778]</span>.</li>
+            <li><span class="q-ask">Câu 10. Biết σ=2.4 N, cỡ mẫu tối thiểu n để sai số KTC 90% ≤ 0.2 N?</span> → <span class="fm">n = ⌈(z(α/2)·σ / ε)²⌉</span> = ⌈(1.64×2.4/0.2)²⌉ = ⌈387.30⌉ = <span class="ans">388</span>.</li>
           </ul>
         </div>
       </article>
@@ -397,21 +390,18 @@
       <div class="grid-2">
         <article class="ex-card">
           <div class="ex-head">
-            <span class="ex-title">Bài mẫu 2.2: Kiểm định Tỷ lệ 1 mẫu &amp; Bẫy phân phối CHÍNH XÁC p̂</span>
+            <span class="ex-title">Bài mẫu 2.2: Kiểm định Tỷ lệ 1 mẫu &amp; Bẫy phân phối p̂</span>
             <span class="ex-src">Đề HK242 (Mã 2425 • Câu 6–9)</span>
           </div>
           <div class="ex-de">
-            <b>Ngữ cảnh:</b> Hệ thống có 25% HS con một. Khảo sát 349 HS trường chuyên thấy 90 em con một. Kiểm định tỷ lệ trường chuyên &gt; 25% (α = 0.01).
-          </div>
-          <div class="ex-formula">
-            Z = (p̂−p₀)/√[p₀(1−p₀)/n] | n = ⌈0.25·(z(α/2)/ε)²⌉
+            <b>Đề bài:</b> Toàn TP có 25% HS con một. Trường chuyên khảo sát 349 em có 90 em con một. Kiểm định tỷ lệ trường chuyên &gt; 25% (α = 0.01).
           </div>
           <div class="ex-sol">
             <ul>
-              <li><span class="q-ask">Câu 6. Chọn cặp H₀, H₁?</span> → <span class="ans">H₀: p = 0.25, H₁: p &gt; 0.25</span> (cấm viết p̂!).</li>
-              <li><span class="q-ask">Câu 7. Phân phối CHÍNH XÁC của p̂?</span> → Không phải Chuẩn (chỉ xấp xỉ) &amp; không phải B(349, 0.25) (của X) ⇒ <span class="ans">Các câu còn lại đều sai</span>.</li>
-              <li><span class="q-ask">Câu 8. Tính thống kê kiểm định Z?</span> → p̂=90/349=0.25788; SE₀=√(0.25×0.75/349)=0.02318 ⇒ Z = <span class="ans">0.3400</span>.</li>
-              <li><span class="q-ask">Câu 9. Cỡ mẫu tối thiểu cho KTC 99%, sai số ε ≤ 0.05?</span> → z=2.58 ⇒ 0.25×(2.58/0.05)²=665.64 ⇒ n = <span class="ans">666</span>.</li>
+              <li><span class="q-ask">Câu 6. Chọn cặp H₀, H₁?</span> → Luôn dùng tham số p: <span class="ans">H₀: p = 0.25, H₁: p &gt; 0.25</span>.</li>
+              <li><span class="q-ask">Câu 7. Phân phối CHÍNH XÁC của p̂?</span> → p̂ chỉ xấp xỉ Chuẩn, B(349,0.25) là của X ⇒ <span class="ans">Các câu còn lại đều sai</span>.</li>
+              <li><span class="q-ask">Câu 8. Tính Z?</span> → <span class="fm">p̂ = x/n</span>=90/349; <span class="fm">Z = (p̂ − p₀)/√[p₀(1−p₀)/n]</span> = (0.25788−0.25)/0.02318 = <span class="ans">0.3400</span>.</li>
+              <li><span class="q-ask">Câu 9. Cỡ mẫu tối thiểu KTC 99%, ε ≤ 0.05?</span> → <span class="fm">n = ⌈0.25·(z(α/2)/ε)²⌉</span> = ⌈0.25×(2.58/0.05)²⌉ = ⌈665.64⌉ = <span class="ans">666</span>.</li>
             </ul>
           </div>
         </article>
@@ -422,15 +412,12 @@
             <span class="ex-src">Chuẩn Đề cương MT2013</span>
           </div>
           <div class="ex-de">
-            <b>Ngữ cảnh:</b> Mẫu chuẩn n = 16 điện trở có độ lệch chuẩn mẫu s = 2.4 Ω. Biết χ²(0.05;15)=24.996; χ²(0.025;15)=27.4884; χ²(0.975;15)=6.2621.
-          </div>
-          <div class="ex-formula">
-            Q=(n−1)s²/σ₀² ~ χ²(n−1) | KTC σ²: [(n−1)s²/χ²(α/2), (n−1)s²/χ²(1−α/2)]
+            <b>Đề bài:</b> Mẫu chuẩn n = 16 điện trở có độ lệch chuẩn mẫu s = 2.4 Ω. Biết χ²(0.05;15)=24.996; χ²(0.025;15)=27.4884; χ²(0.975;15)=6.2621.
           </div>
           <div class="ex-sol">
             <ul>
-              <li><span class="q-ask">Hỏi 1. Kiểm định H₀: σ² = 4, H₁: σ² &gt; 4 ở α = 0.05?</span> → Tử số (n−1)s² = 15×2.4² = 86.4 ⇒ Q = 86.4/4 = <span class="ans">21.6000</span> &lt; 24.996 ⇒ chưa bác bỏ H₀.</li>
-              <li><span class="q-ask">Hỏi 2. Xây dựng KTC 95% cho phương sai σ²?</span> → [86.4/27.4884 , 86.4/6.2621] = <span class="ans">[3.1431, 13.7973]</span>.</li>
+              <li><span class="q-ask">Hỏi 1. Kiểm định H₀: σ²=4, H₁: σ²&gt;4 (α=0.05)?</span> → <span class="fm">Q = (n−1)s² / σ₀² ~ χ²(n−1)</span> = (15×2.4²)/4 = 86.4/4 = <span class="ans">21.6000</span> &lt; 24.996 ⇒ chưa bác bỏ H₀.</li>
+              <li><span class="q-ask">Hỏi 2. KTC 95% cho σ²?</span> → <span class="fm">[(n−1)s²/χ²(α/2; n−1) , (n−1)s²/χ²(1−α/2; n−1)]</span> = [86.4/27.4884 , 86.4/6.2621] = <span class="ans">[3.1431, 13.7973]</span>.</li>
             </ul>
           </div>
           <div class="warn"><b>Nhớ:</b> Chia số LỚN χ²(α/2) ra cận DƯỚI; chia số NHỎ χ²(1−α/2) ra cận TRÊN.</div>
@@ -438,7 +425,7 @@
       </div>
 
       <footer class="sheet-footer">
-        <span>MT2013 • Xác suất &amp; Thống kê (ĐH Bách Khoa TP.HCM) — Đầy đủ câu hỏi + công thức + lời giải mẫu</span>
+        <span>MT2013 • Xác suất &amp; Thống kê (ĐH Bách Khoa TP.HCM) — Đầy đủ Câu hỏi → Công thức giải → Thay số</span>
         <span>Tờ 1/2 — Bài mẫu Chương 1 &amp; Chương 2</span>
       </footer>
     </section>
@@ -447,7 +434,7 @@
     <section class="a4-sheet" id="sheet-2">
       <header class="sheet-header">
         <div class="sh-left">
-          <span class="sh-tag">MT2013 • BÀI MẪU KÈM CÂU HỎI</span>
+          <span class="sh-tag">MT2013 • BÀI MẪU + CÔNG THỨC</span>
           <span class="sh-title">TỜ A4 SỐ 2/2 — CHƯƠNG 3 (2 MẪU) • CHƯƠNG 4 (ANOVA) • CHƯƠNG 5 (HỒI QUY)</span>
         </div>
         <div class="sh-student">
@@ -457,7 +444,7 @@
 
       <div class="chap-bar">
         <span>CHƯƠNG 3: SO SÁNH HAI MẪU (ĐỘC LẬP t-GỘP • CẶP ĐÔI t vs Z • 2 TỶ LỆ • 2 PHƯƠNG SAI)</span>
-        <span class="sub">Kèm câu hỏi nguyên văn từng dạng để đối chiếu ngay trong phòng thi</span>
+        <span class="sub">Gắn công thức trực tiếp ngay tại từng câu hỏi</span>
       </div>
 
       <!-- Bài mẫu 3.1 & 3.3 -->
@@ -468,16 +455,13 @@
             <span class="ex-src">Đề HK251 (Mã 5121 • Câu 11–13)</span>
           </div>
           <div class="ex-de">
-            <b>Ngữ cảnh:</b> Cường độ nén bê tông (chuẩn, độc lập): PP1 (n₁=8, x̄₁=33, s₁=4.9 MPa) vs PP2 (n₂=11, x̄₂=34, s₂=3.4 MPa). Kiểm định PP1 &lt; PP2 ở α = 0.05.
-          </div>
-          <div class="ex-formula">
-            sₚ²=[(n₁−1)s₁²+(n₂−1)s₂²]/(n₁+n₂−2) | SE=√[sₚ²(1/n₁+1/n₂)] | T=(x̄₁−x̄₂)/SE
+            <b>Đề bài:</b> Bê tông chuẩn độc lập: PP1 (n₁=8, x̄₁=33, s₁=4.9) vs PP2 (n₂=11, x̄₂=34, s₂=3.4). Kiểm định μ₁ &lt; μ₂ (α = 0.05).
           </div>
           <div class="ex-sol">
             <ul>
-              <li><span class="q-ask">Câu 11. Tính sai số chuẩn SE của hiệu trung bình?</span> → df=17; sₚ²=(7×4.9²+10×3.4²)/17=16.6865 ⇒ SE = √[16.6865(1/8+1/11)] = <span class="ans">1.8981</span>.</li>
-              <li><span class="q-ask">Câu 12. Tìm giá trị thống kê kiểm định T?</span> → (33−34)/1.8981 = <span class="ans">−0.5268</span>.</li>
-              <li><span class="q-ask">Câu 13. Tìm miền bác bỏ (α=0.05, 1 phía trái)?</span> → Tra t(0.05; 17)=1.74 ⇒ <span class="ans">(−∞, −1.74)</span>.</li>
+              <li><span class="q-ask">Câu 11. Tính SE?</span> → <span class="fm">sₚ² = [(n₁−1)s₁²+(n₂−1)s₂²]/(n₁+n₂−2)</span> = (7×4.9²+10×3.4²)/17 = 16.6865; <span class="fm">SE = √[sₚ²(1/n₁+1/n₂)]</span> = <span class="ans">1.8981</span>.</li>
+              <li><span class="q-ask">Câu 12. Tính T?</span> → <span class="fm">T = (x̄₁ − x̄₂) / SE</span> = (33−34)/1.8981 = <span class="ans">−0.5268</span>.</li>
+              <li><span class="q-ask">Câu 13. Miền bác bỏ (1 phía trái)?</span> → <span class="fm">(−∞, −t(α; n₁+n₂−2))</span>; tra t(0.05; 17)=1.74 ⇒ <span class="ans">(−∞, −1.74)</span>.</li>
             </ul>
           </div>
         </article>
@@ -488,16 +472,13 @@
             <span class="ex-src">HK231 (16–20), HK251 (14) &amp; ĐC</span>
           </div>
           <div class="ex-de">
-            <b>(A) HK231:</b> Máy in 1 hỏng 13/148; Máy 2 hỏng 12/414. Kiểm định chọn máy 2 (p₁&gt;p₂, α=0.01). <b>(B) F-test:</b> n₁=11, s₁=3.2 vs n₂=13, s₂=2.1 (α=0.05, 2 phía).
-          </div>
-          <div class="ex-formula">
-            Z=(p̂₁−p̂₂)/√[p̂(1−p̂)(1/n₁+1/n₂)] | KTC dùng SE KHÔNG gộp! | F=s₁²/s₂²
+            <b>(A) HK231:</b> Máy 1 hỏng 13/148; Máy 2 hỏng 12/414 (p₁&gt;p₂, α=0.01). <b>(B) F-test:</b> n₁=11, s₁=3.2 vs n₂=13, s₂=2.1 (α=0.05, 2 phía).
           </div>
           <div class="ex-sol">
             <ul>
-              <li><span class="q-ask">Câu 16 &amp; 18 (Tính SE₀ &amp; Z):</span> p̂=25/562=0.04448 ⇒ SE₀=<span class="ans">0.0197</span>; Z=(0.08784−0.02899)/0.01975=<span class="ans">2.9806</span> &gt; 2.33 ⇒ bác bỏ H₀, <b>chọn máy 2</b>.</li>
-              <li><span class="q-ask">Câu 20 (KTC 99% hiệu 2 tỷ lệ):</span> SE_CI=0.02469 ⇒ <span class="ans">[−0.0048, 0.1225]</span>. (Chiều dài KTC 95% HK251 Q14 = 2×1.96×SE_CI = <span class="ans">0.3620</span>).</li>
-              <li><span class="q-ask">Hỏi F-test (Tính F &amp; cận trái):</span> F=3.2²/2.1²=<span class="ans">2.3220</span>; f(0.975;10,12)=1/f(0.025;12,10)=1/3.6209=<span class="ans">0.2762</span>.</li>
+              <li><span class="q-ask">Câu 16 &amp; 18 (SE₀ &amp; Z):</span> <span class="fm">p̂=(x₁+x₂)/(n₁+n₂)</span>=25/562; <span class="fm">SE₀=√[p̂(1−p̂)(1/n₁+1/n₂)]</span>=<span class="ans">0.0197</span>; <span class="fm">Z=(p̂₁−p̂₂)/SE₀</span>=<span class="ans">2.9806</span> &gt; 2.33 ⇒ <b>chọn máy 2</b>.</li>
+              <li><span class="q-ask">Câu 20 (KTC 99%):</span> <span class="fm">SE_CI=√[p̂₁(1−p̂₁)/n₁+p̂₂(1−p̂₂)/n₂]</span>=0.02469; <span class="fm">(p̂₁−p̂₂)±z(α/2)SE_CI</span>=<span class="ans">[−0.0048, 0.1225]</span>. (Chiều dài KTC=<span class="fm">2z(α/2)SE_CI</span>).</li>
+              <li><span class="q-ask">F-test:</span> <span class="fm">F=s₁²/s₂²</span>=3.2²/2.1²=<span class="ans">2.3220</span>; <span class="fm">f(1−α/2; u,v)=1/f(α/2; v,u)</span>=1/3.6209=<span class="ans">0.2762</span>.</li>
             </ul>
           </div>
         </article>
@@ -512,23 +493,23 @@
         <div class="grid-2">
           <div>
             <div class="ex-de"><b>A — t-cặp (HK233):</b> 5 LTV viết 2 ngôn ngữ (KHÔNG cho σ_D): dᵢ = Xᵢ−Yᵢ = {−8.6, −6.5, −5.8, −3.7, −6.8}. Kiểm định μ_D &lt; 0 (α=0.05).</div>
-            <div class="ex-formula">df=n−1=4 | SE=s_d/√n | T=d̄/SE | KTC: d̄ ± t(α/2; n−1)·SE</div>
             <div class="ex-sol">
               <ul>
-                <li><span class="q-ask">Câu 14. Phương pháp?</span> → <span class="ans">t-test mẫu cặp</span> (không độc lập, chưa biết σ).</li>
-                <li><span class="q-ask">Câu 15. Thống kê T?</span> → d̄=−6.28, Sx=1.7740 ⇒ SE=0.7933 ⇒ T=<span class="ans">−7.9158</span>.</li>
-                <li><span class="q-ask">Câu 16–17. Miền bác bỏ &amp; KTC 95%?</span> → <span class="ans">(−∞, −2.132)</span>; KTC (t=2.776): <span class="ans">(−8.4823, −4.0777)</span>.</li>
+                <li><span class="q-ask">Câu 14. Phương pháp?</span> → <span class="ans">t-test mẫu cặp</span> (df = n−1 = 4).</li>
+                <li><span class="q-ask">Câu 15. Tính T?</span> → Casio: d̄=−6.28, s_d=1.7740; <span class="fm">T = d̄ / (s_d/√n)</span> = −6.28/0.7933 = <span class="ans">−7.9158</span>.</li>
+                <li><span class="q-ask">Câu 16. Miền bác bỏ?</span> → <span class="fm">(−∞, −t(α; n−1))</span> = <span class="ans">(−∞, −2.132)</span>.</li>
+                <li><span class="q-ask">Câu 17. KTC 95%?</span> → <span class="fm">d̄ ± t(α/2; n−1)·(s_d/√n)</span> = −6.28 ± 2.776×0.7933 = <span class="ans">(−8.4823, −4.0777)</span>.</li>
               </ul>
             </div>
           </div>
           <div>
             <div class="ex-de"><b>B — Z-cặp (HK241):</b> 5 LTV viết 2 ngôn ngữ, đề cho <b>σ_D = 1.4 phút</b>: dᵢ = {0, −2.0, −1.3, −0.8, −3.2}. Kiểm định μ_D &lt; 0 (α=0.05).</div>
-            <div class="ex-formula">SE = σ_D / √n (không dùng s_d!) | Z = d̄ / SE | KTC: d̄ ± z(α/2)·SE</div>
             <div class="ex-sol">
               <ul>
                 <li><span class="q-ask">Câu 18. Phương pháp?</span> → <span class="ans">z-test mẫu cặp</span> (vì đã biết σ_D = 1.4!).</li>
-                <li><span class="q-ask">Câu 19–20. Tính SD(D̄) &amp; Z?</span> → SE=1.4/√5=<span class="ans">0.6261</span>; d̄=−1.46 ⇒ Z=<span class="ans">−2.3319</span>.</li>
-                <li><span class="q-ask">Câu 21–22. Miền bác bỏ &amp; KTC 95%?</span> → <span class="ans">(−∞, −1.64)</span>; KTC (z=1.96): <span class="ans">(−2.6872, −0.2328)</span>.</li>
+                <li><span class="q-ask">Câu 19–20. SD(D̄) &amp; Z?</span> → <span class="fm">SE = σ_D / √n</span> = 1.4/√5 = <span class="ans">0.6261</span>; <span class="fm">Z = d̄ / SE</span> = −1.46/0.6261 = <span class="ans">−2.3319</span>.</li>
+                <li><span class="q-ask">Câu 21. Miền bác bỏ?</span> → <span class="fm">(−∞, −z(α))</span> = <span class="ans">(−∞, −1.64)</span>.</li>
+                <li><span class="q-ask">Câu 22. KTC 95%?</span> → <span class="fm">d̄ ± z(α/2)·(σ_D/√n)</span> = −1.46 ± 1.96×0.6261 = <span class="ans">(−2.6872, −0.2328)</span>.</li>
               </ul>
             </div>
           </div>
@@ -537,7 +518,7 @@
 
       <div class="chap-bar">
         <span>CHƯƠNG 4: ANOVA MỘT NHÂN TỐ &amp; SO SÁNH BỘI FISHER LSD</span>
-        <span class="sub">4–5 câu/đề • Đủ 4 câu hỏi kinh điển + Dạng bảng ANOVA khuyết</span>
+        <span class="sub">Đủ 4 công thức câu hỏi kinh điển + Công thức giải bảng ANOVA khuyết</span>
       </div>
 
       <!-- Bài mẫu 4.1 -->
@@ -548,7 +529,7 @@
         </div>
         <div class="grid-2" style="align-items:start;">
           <div>
-            <div class="ex-de"><b>Ngữ cảnh (HK251):</b> So sánh số cây giống nảy mầm ở 3 lô đất (N = 15, α = 0.05):</div>
+            <div class="ex-de"><b>Đề bài (HK251):</b> Số cây giống nảy mầm ở 3 lô đất (k = 3, N = 15, α = 0.05):</div>
             <table class="mini-tbl">
               <thead><tr><th>Nhóm</th><th>Số liệu (nⱼ = 5)</th><th>Tổng Tⱼ</th><th>TB x̄ⱼ</th></tr></thead>
               <tbody>
@@ -557,27 +538,27 @@
                 <tr><th>Lô 3</th><td>8, 9, 7, 8, 13</td><td>45</td><td>9.0</td></tr>
               </tbody>
             </table>
-            <div class="ex-formula">
-              SST=ΣΣy²−T²/N | SSB=Σ(Tⱼ²/nⱼ)−T²/N | SSE=SST−SSB<br/>
-              F=(SSB/(k−1))/(SSE/(N−k)) | LSD=t(α/2; N−k)√[MSE(1/n₁+1/n₂)]
+            <div class="warn" style="margin-top:2.5px;">
+              <b>Dạng bảng khuyết (HK243):</b> k=3, df_Tổng=11, MSB=43.44, SSE=32.25.<br/>
+              • <span class="fm">dfB=k−1</span>=2 ⇒ <span class="fm">SSB=dfB·MSB</span>=86.88 ⇒ <span class="fm">SST=SSB+SSE</span>=<span class="ans">119.13</span>.<br/>
+              • <span class="fm">dfE=dfT−dfB</span>=9 ⇒ <span class="fm">MSE=SSE/dfE</span>=3.5833 ⇒ <span class="fm">F=MSB/MSE</span>=<span class="ans">12.1228</span>.
             </div>
-            <div class="warn" style="margin-top:2px;"><b>Bảng khuyết (HK243):</b> k=3, dfT=11, MSB=43.44, SSE=32.25 ⇒ Hỏi SST? SSB=2×43.44=86.88 ⇒ SST=<span class="ans">119.13</span>; Hỏi F? MSE=32.25/9=3.5833 ⇒ F=<span class="ans">12.1228</span>.</div>
           </div>
           <div class="ex-sol">
             <ul>
-              <li><i>Bấm Casio cả 15 số:</i> T = 126, ΣΣy² = 1336 ⇒ T²/N = 1058.4.</li>
-              <li><span class="q-ask">Câu 15. Tính tổng bình phương toàn phần SST?</span> → 1336 − 1058.4 = <span class="ans">277.6</span>. <i>(Chú ý: HK233 hỏi <b>SSB</b> giữa các nhóm!).</i></li>
-              <li><span class="q-ask">Câu 16. Tính thống kê kiểm định F?</span> → SSB=(63²+18²+45²)/5−1058.4=205.2 ⇒ MSB=102.6; SSE=72.4 ⇒ MSE=72.4/12=6.0333 ⇒ F = <span class="ans">17.0055</span>. <i>(Miền bác bỏ: [f(0.05; 2, 12) = 3.89, +∞)).</i></li>
-              <li><span class="q-ask">Câu 17. Tính giá trị sai khác nhỏ nhất LSD?</span> → dfE=12, t(0.025;12)=2.179 ⇒ LSD = 2.179×√(6.0333×0.4) = <span class="ans">3.3851</span>.</li>
-              <li><span class="q-ask">Câu 18. Tìm KTC 95% chênh lệch TB Lô 1 và Lô 2?</span> → (12.6−3.6) ± 3.3851 = <span class="ans">[5.6149, 12.3851]</span>.</li>
+              <li><i>Nhập cả 15 số vào Casio:</i> T = 126, ΣΣyᵢⱼ² = 1336 ⇒ T²/N = 1058.4.</li>
+              <li><span class="q-ask">Câu 15. Tính SST?</span> → <span class="fm">SST = ΣΣyᵢⱼ² − T²/N</span> = 1336 − 1058.4 = <span class="ans">277.6</span>. <i>(HK233 hỏi SSB!).</i></li>
+              <li><span class="q-ask">Câu 16. Tính F?</span> → <span class="fm">SSB = Σ(Tⱼ²/nⱼ) − T²/N</span> = (63²+18²+45²)/5 − 1058.4 = 205.2; <span class="fm">MSB = SSB/(k−1)</span> = 102.6; <span class="fm">MSE = (SST−SSB)/(N−k)</span> = 72.4/12 = 6.0333 ⇒ <span class="fm">F = MSB/MSE</span> = <span class="ans">17.0055</span>. <i>(Miền bác bỏ: <span class="fm">[f(α; k−1, N−k), +∞)</span> = [3.89, +∞)).</i></li>
+              <li><span class="q-ask">Câu 17. Tính LSD?</span> → <span class="fm">LSD = t(α/2; N−k)·√[MSE(1/n₁+1/n₂)]</span> = 2.179×√(6.0333×0.4) = <span class="ans">3.3851</span>.</li>
+              <li><span class="q-ask">Câu 18. KTC 95% cho μ₁ − μ₂?</span> → <span class="fm">(x̄₁ − x̄₂) ± LSD</span> = (12.6−3.6) ± 3.3851 = <span class="ans">[5.6149, 12.3851]</span>.</li>
             </ul>
           </div>
         </div>
       </article>
 
       <div class="chap-bar">
-        <span>CHƯƠNG 5: TƯƠNG QUAN &amp; HỒI QUY TUYẾN TÍNH ĐƠN (CHIẾN THUẬT LƯU 6 BIẾN A–F)</span>
-        <span class="sub">4–5 câu/đề • Đủ mọi câu hỏi từ r/R², β̂₁, β̂₀, MSE/sₑ, KTC β₁ đến phần dư</span>
+        <span>CHƯƠNG 5: TƯƠNG QUAN &amp; HỒI QUY TUYẾN TÍNH ĐƠN (CHIẾN THUẬT LƯU 6 BIẾN CASIO A–F)</span>
+        <span class="sub">Gắn từng công thức gốc ngay trước bước thay số</span>
       </div>
 
       <!-- Bài mẫu 5.1 -->
@@ -587,29 +568,29 @@
           <span class="ex-src">Đề HK243 (Mã 1115 • Câu 19–22)</span>
         </div>
         <div class="ex-de">
-          <b>Ngữ cảnh:</b> Nghiên cứu liều thuốc x (mg) và hoạt động enzyme y ở <b>n = 18</b> bệnh nhân: <b>Σx = 1098</b>, <b>Σy = 2045.68</b>, <b>Σx² = 74378</b>, <b>Σy² = 246990.4218</b>, <b>Σxy = 135108.48</b>.
-        </div>
-        <div class="ex-formula">
-          <b>Lưu Casio:</b> A=Sₓₓ=Σx²−(Σx)²/n | B=Sᵧᵧ=Σy²−(Σy)²/n | C=Sₓᵧ=Σxy−(Σx)(Σy)/n | r=C/√(AB), R²=r² | D=β̂₁=C/A | E=β̂₀=ȳ−Dx̄ | F=MSE=(B−DC)/(n−2) | sₑ=√F | KTC β₁: D ± t(α/2; n−2)·√(F/A) | e = y₀ − (E + D·x₀)
+          <b>Đề bài:</b> Liều thuốc x (mg) và hoạt động enzyme y ở <b>n = 18</b> bệnh nhân: <b>Σx = 1098</b>, <b>Σy = 2045.68</b>, <b>Σx² = 74378</b>, <b>Σy² = 246990.4218</b>, <b>Σxy = 135108.48</b>.
         </div>
         <div class="ex-sol">
           <div class="grid-2">
             <ul>
-              <li><i>Bước gốc (lưu A, B, C, D, E):</i> A = 7400; B = 14501.1626; C = 10322; D = β̂₁ = 10322/7400 = <b>1.394865</b>; E = β̂₀ = 113.6489 − 1.394865×61 = <b>28.5621</b>.</li>
-              <li><span class="q-ask">Câu 19. Tính hệ số xác định R²?</span> → C²/(A·B) = 10322²/(7400×14501.1626) = <span class="ans">0.9929</span>. <i>(Hỏi r giữ dấu C; hỏi ý nghĩa β̂₁: x tăng 1 ⇒ y tăng 1.3949; nếu β̂₁ &lt; 0 như HK241 thì y giảm!).</i></li>
-              <li><span class="q-ask">Câu 20. Tính độ lệch chuẩn mẫu của phần dư sₑ?</span> → SSE = B − D·C = 103.3673 ⇒ F = MSE = 103.3673/(18−2) = 6.4605 ⇒ sₑ = √6.4605 = <span class="ans">2.5417</span>! <i>(Hỏi phương sai thì dừng ở MSE).</i></li>
+              <li><span class="q-ask">Bước gốc (lưu A, B, C):</span><br/>
+                <span class="fm">A = Sₓₓ = Σx² − (Σx)²/n</span> = 74378 − 1098²/18 = <b>7400</b>;<br/>
+                <span class="fm">B = Sᵧᵧ = Σy² − (Σy)²/n</span> = <b>14501.1626</b>;<br/>
+                <span class="fm">C = Sₓᵧ = Σxy − (Σx)(Σy)/n</span> = <b>10322</b>.</li>
+              <li><span class="q-ask">Câu 19. Tính hệ số xác định R² (và r)?</span> → <span class="fm">r = Sₓᵧ / √(Sₓₓ·Sᵧᵧ)</span>; <span class="fm">R² = r² = C²/(A·B)</span> = 10322²/(7400×14501.1626) = <span class="ans">0.9929</span>.</li>
+              <li><span class="q-ask">Đường hồi quy ŷ = β̂₀ + β̂₁x:</span> <span class="fm">D = β̂₁ = Sₓᵧ/Sₓₓ</span> = <b>1.394865</b> (x tăng 1 ⇒ y tăng 1.3949; nếu β̂₁&lt;0 thì giảm); <span class="fm">E = β̂₀ = ȳ − β̂₁x̄</span> = <b>28.5621</b>.</li>
             </ul>
             <ul>
-              <li><span class="q-ask">Câu 21. Tìm KTC 95% cho hệ số góc β₁?</span> → df = n−2 = 16; SE(β̂₁) = √(6.4605/7400) = 0.02955; tra t(0.025; 16) = 2.1199 ⇒ 1.39487 ± 2.1199×0.02955 = <span class="ans">[1.3322, 1.4575]</span>.</li>
-              <li><span class="q-ask">Câu 22. Ước tính phần dư cho y = 103.21 tại x = 51?</span> → ŷ(51) = 28.5621 + 1.394865×51 = 99.7002 ⇒ e = y − ŷ = 103.21 − 99.7002 = <span class="ans">3.5098</span>.</li>
-              <li><span class="q-ask">Lý thuyết (HK233 Q2):</span> 5 giả định hồi quy tuyến tính đơn đều đúng (εᵢ ~ N(0, σ²) độc lập, σ² hằng số ⇒ Yᵢ ~ N(axᵢ+b, σ²) độc lập).</li>
+              <li><span class="q-ask">Câu 20. Độ lệch chuẩn mẫu phần dư sₑ?</span> → <span class="fm">SSE = Sᵧᵧ − β̂₁·Sₓᵧ</span> = 103.3673; <span class="fm">F = MSE = SSE/(n−2)</span> = 6.4605; <span class="fm">sₑ = √MSE</span> = <span class="ans">2.5417</span>! <i>(Hỏi phương sai thì dừng ở MSE).</i></li>
+              <li><span class="q-ask">Câu 21. Tìm KTC 95% cho β₁ (df = n−2 = 16)?</span> → <span class="fm">SE(β̂₁) = √(MSE/Sₓₓ)</span> = 0.02955; <span class="fm">β̂₁ ± t(α/2; n−2)·SE(β̂₁)</span> = 1.39487 ± 2.1199×0.02955 = <span class="ans">[1.3322, 1.4575]</span>.</li>
+              <li><span class="q-ask">Câu 22. Phần dư cho y = 103.21 tại x = 51?</span> → <span class="fm">ŷ₀ = β̂₀ + β̂₁x₀</span> = 99.7002; <span class="fm">e = y₀ − ŷ₀</span> = 103.21 − 99.7002 = <span class="ans">3.5098</span>.</li>
             </ul>
           </div>
         </div>
       </article>
 
       <footer class="sheet-footer">
-        <span>MT2013 • Ghép 2 tờ Bài mẫu này + 2 tờ Bảng tra (Tờ 4 &amp; 5) + 1 tờ Công thức = đúng 5 tờ A4 phòng thi!</span>
+        <span>MT2013 • Ghép 2 tờ Bài mẫu này + 2 tờ Bảng tra (Tờ 4 &amp; 5) + 1 tờ Sơ đồ = đúng 5 tờ A4 phòng thi!</span>
         <span>Tờ 2/2 — Bài mẫu Chương 3, Chương 4 &amp; Chương 5</span>
       </footer>
     </section>

@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trọn Bộ 5 Tờ A4: 17 Dạng Quy Trình Giải + Bấm Máy Casio &amp; 4 Bảng Tra — MT2013</title>
+  <style>
+    :root {
+      --ink: #0f2230;
+      --muted: #455c6d;
+      --teal: #0f5c6e;
+      --teal-bg: #eaf5f8;
+      --teal-bd: #b7dce6;
+      --green: #0f6b56;
+      --green-bg: #eefaf5;
+      --green-bd: #b7e2cf;
+      --amber: #92400e;
+      --amber-bg: #fffbeb;
+      --amber-bd: #fde68a;
+      --line: #cbd9e2;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #dce5ec;
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #102331;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+    }
+    .tb-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tb-title { font-weight: 800; font-size: 0.94rem; }
+    .tb-note { font-size: 0.78rem; color: #b7d3e0; }
+    .tb-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .tb-btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .tb-btn:hover { background: rgba(255,255,255,0.2); }
+    .tb-btn.primary {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #1c1917;
+    }
+    .tb-btn.primary:hover { background: #d97706; color: #fff; }
+
+    .sheets-wrap {
+      padding: 16px 10px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      background: #fff;
+      padding: 5mm 6mm 4.5mm;
+      box-shadow: 0 8px 24px rgba(16, 35, 49, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow: hidden;
+      font-size: 6.7pt;
+      line-height: 1.18;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.7px solid var(--teal);
+      padding-bottom: 2.5px;
+      margin-bottom: 1px;
+      gap: 8px;
+    }
+    .sh-left { display: flex; align-items: center; gap: 5px; }
+    .sh-tag {
+      background: var(--teal);
+      color: #fff;
+      font-weight: 800;
+      font-size: 6.8pt;
+      padding: 1.5px 5.5px;
+      border-radius: 4px;
+    }
+    .sh-title { font-weight: 800; font-size: 7.9pt; color: var(--teal); }
+    .sh-student { font-size: 7pt; color: var(--muted); white-space: nowrap; }
+    .blank-lg { display: inline-block; width: 31mm; border-bottom: 1px dotted #556b7a; margin-right: 5px; }
+    .blank-sm { display: inline-block; width: 16mm; border-bottom: 1px dotted #556b7a; }
+
+    /* Pattern 2-column cards (matching user's exact preferred screenshot layout!) */
+    .p-card {
+      background: #f2f9fc;
+      border: 1px solid #bae0f0;
+      border-left: 3px solid #0284c7;
+      border-radius: 6px;
+      padding: 3.5px 5.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .p-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .p-title {
+      font-weight: 800;
+      font-size: 7.25pt;
+      color: #035f8a;
+    }
+    .p-freq {
+      font-size: 6.2pt;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 1px 5px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .p-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      gap: 5px;
+    }
+    .p-col {
+      border-radius: 5px;
+      padding: 3.5px 5px;
+      min-width: 0;
+    }
+    .p-col-steps {
+      background: #ffffff;
+      border: 0.8px solid #cfe2ec;
+    }
+    .p-col-casio {
+      background: #f2fbf7;
+      border: 0.8px solid #b5e3cf;
+    }
+    .p-col-h {
+      font-weight: 800;
+      font-size: 6.6pt;
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+    .p-col-steps .p-col-h { color: var(--teal); }
+    .p-col-casio .p-col-h { color: var(--green); }
+
+    ul.p-steps, ul.p-casio {
+      margin: 0;
+      padding-left: 11px;
+    }
+    ul.p-steps { list-style: none; padding-left: 0; }
+    ul.p-steps li, ul.p-casio li {
+      margin-bottom: 1.3px;
+      overflow-wrap: anywhere;
+    }
+    .p-570 {
+      margin-top: 2px;
+      padding-top: 2px;
+      border-top: 0.7px dashed #a9dac4;
+      font-size: 6.25pt;
+      color: #164e3e;
+    }
+
+    .ck {
+      display: inline-block;
+      font-family: Consolas, monospace;
+      font-size: 6.05pt;
+      font-weight: 800;
+      background: #102331;
+      color: #fff;
+      padding: 0 3.2px;
+      border-radius: 3px;
+      border-bottom: 1px solid #040d13;
+      margin: 0 0.5px;
+    }
+    .ce {
+      display: inline;
+      font-family: Consolas, monospace;
+      font-size: 6.2pt;
+      background: #fff;
+      color: #083344;
+      border: 0.6px solid #c5dce6;
+      border-radius: 3px;
+      padding: 0 2.5px;
+    }
+
+    .p-foot {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 5px;
+      font-size: 6.2pt;
+      line-height: 1.15;
+    }
+    .p-ex {
+      background: #e9f5fa;
+      border: 0.6px solid #c3dfec;
+      border-radius: 4px;
+      padding: 2px 4.5px;
+      color: #113548;
+    }
+    .p-trap {
+      background: #fffbeb;
+      border: 0.6px solid #fde68a;
+      border-radius: 4px;
+      padding: 2px 4.5px;
+      color: #78350f;
+    }
+
+    /* Styles needed for Sheet 4 & Sheet 5 statistical lookup tables */
+    h2.sec-title {
+      margin: 2px 0 3px;
+      font-size: 8.4pt;
+      font-weight: 800;
+      color: #fff;
+      background: var(--teal);
+      padding: 2.5px 7px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h2.sec-title span.sub { font-weight: 600; font-size: 7.2pt; opacity: 0.92; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    table.stat-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 6.55pt;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    table.stat-tbl th, table.stat-tbl td {
+      border: 0.7px solid #c3d3de;
+      padding: 1.55px 2px;
+      text-align: center;
+    }
+    table.stat-tbl thead th { background: #0f5c6e; color: #fff; font-weight: 800; }
+    table.stat-tbl tbody th { background: #e8f4f7; color: #0d3d4c; font-weight: 800; }
+    table.stat-tbl tbody tr:nth-child(even) td { background: #f7fafc; }
+    table.stat-tbl.compact { font-size: 6.15pt; line-height: 1.1; }
+    table.stat-tbl.compact th, table.stat-tbl.compact td { padding: 1.25px 1.6px; }
+    .rule-note {
+      font-size: 7.1pt;
+      color: #1c3a4b;
+      background: #f2f8fb;
+      border: 1px solid #c8e0eb;
+      border-radius: 4px;
+      padding: 3px 6px;
+    }
+
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 2px;
+      border-top: 0.8px solid #d7e3eb;
+      display: flex;
+      justify-content: space-between;
+      font-size: 6.45pt;
+      color: var(--muted);
+    }
+
+    /* Compact tuning for 6-card sheets (Sheet 2 & Sheet 3) so all 6 cards fit 100% cleanly */
+    #sheet-2, #sheet-3 {
+      font-size: 6.2pt;
+      line-height: 1.13;
+      gap: 3px;
+      padding: 4.5mm 5.5mm 4mm;
+    }
+    #sheet-2 .p-card, #sheet-3 .p-card { padding: 2.8px 4.5px; gap: 2px; }
+    #sheet-2 .p-title, #sheet-3 .p-title { font-size: 6.75pt; }
+    #sheet-2 .p-col, #sheet-3 .p-col { padding: 2.5px 4.5px; }
+    #sheet-2 .p-col-h, #sheet-3 .p-col-h { font-size: 6.2pt; margin-bottom: 1.5px; }
+    #sheet-2 ul.p-steps li, #sheet-2 ul.p-casio li,
+    #sheet-3 ul.p-steps li, #sheet-3 ul.p-casio li { margin-bottom: 1px; }
+    #sheet-2 .p-foot, #sheet-3 .p-foot { font-size: 5.85pt; }
+    #sheet-2 .ck, #sheet-3 .ck { font-size: 5.65pt; padding: 0 2.6px; }
+    #sheet-2 .ce, #sheet-3 .ce { font-size: 5.8pt; }
+    #sheet-2 .p-570, #sheet-3 .p-570 { font-size: 5.85pt; margin-top: 1.5px; padding-top: 1.5px; }
+
+    @media (max-width: 820px) {
+      .sheets-wrap { align-items: flex-start; overflow-x: auto; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      html, body { background: #fff; }
+      .toolbar { display: none !important; }
+      .sheets-wrap { padding: 0; gap: 0; display: block; }
+      .a4-sheet {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+        page-break-after: always;
+        break-after: page;
+      }
+      .a4-sheet:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="tb-left">
+      <span class="tb-title">TRỌN BỘ 5 TỜ A4: 17 DẠNG QUY TRÌNH GIẢI + BẤM MÁY CASIO &amp; 4 BẢNG TRA (Z, t, χ², F)</span>
+      <span class="tb-note">Đúng layout 2 cột trực quan (Quy trình giải | Bấm máy Casio) — In 1 phát trọn 5 tờ A4 mang vào phòng thi!</span>
+    </div>
+    <div class="tb-actions">
+      <a class="tb-btn" href="#sheet-1">Tờ 1 (Ch.1)</a>
+      <a class="tb-btn" href="#sheet-2">Tờ 2 (Ch.2 &amp; 3A)</a>
+      <a class="tb-btn" href="#sheet-3">Tờ 3 (Ch.3B, 4 &amp; 5)</a>
+      <a class="tb-btn" href="#sheet-4">Tờ 4 (Z &amp; t)</a>
+      <a class="tb-btn" href="#sheet-5">Tờ 5 (χ² &amp; F)</a>
+      <a class="tb-btn" href="index.html">← Web Ôn Thi</a>
+      <button class="tb-btn primary" type="button" onclick="window.print()">🖨️ In / Lưu PDF (Trọn 5 tờ A4)</button>
+    </div>
+  </div>
+
+  <div class="sheets-wrap">
+    <!-- ==================== SHEET 1/5: CHAPTER 1 (5 PATTERNS) ==================== -->
+    <section class="a4-sheet" id="sheet-1">
+      
+    <header class="sheet-header">
+      <div class="sh-left">
+        <span class="sh-tag">MT2013 • QUY TRÌNH GIẢI &amp; CASIO</span>
+        <span class="sh-title">TỜ A4 SỐ 1/5 — CHƯƠNG 1: PHÂN PHỐI XÁC SUẤT & CLT (5 DẠNG: 1.1 – 1.5)</span>
+      </div>
+      <div class="sh-student">
+        Họ tên SV: <span class="blank-lg"></span> MSSV: <span class="blank-sm"></span>
+      </div>
+    </header>
+  
+      
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 1.1 — Bảng PMF đồng thời (X, Y), Xác suất có điều kiện &amp; E(XY)</div>
+        <span class="p-freq">Ra ở HK251 (Câu 1–3)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Tìm ẩn c): Tổng tất cả các ô trong bảng bằng 1 ⇒ c = 1 − (tổng các ô đã biết).</li><li><b>2.</b> Bước 2 (Xác suất biên &amp; có điều kiện): Tính xác suất biên theo hàng P(X = x) = Σ_y p(x, y). Sau đó dùng P(A | X = x) = P(A ∩ {X = x}) / P(X = x).</li><li><b>3.</b> Bước 3 (Kỳ vọng tích): E(XY) = ΣΣ x·y·p(x, y). Bỏ qua toàn bộ các ô có x = 0 hoặc y = 0.</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Vào <kbd class="ck">MENU</kbd> → <kbd class="ck">1</kbd> (Calculate) để tính cộng trừ thông thường.</li><li>Lưu ngay c vào ô nhớ A: bấm <code class="ce">1 - (0.39 + 0.04 + 0.18 + 0.05 + 0.12)</code> → <kbd class="ck">STO</kbd> <kbd class="ck">A</kbd> (được 0.22).</li><li>Tính P(X = 1) rồi lưu vào B: bấm <code class="ce">0.05 + 0.12 + A</code> → <kbd class="ck">STO</kbd> <kbd class="ck">B</kbd> (được 0.39).</li><li>Tính P(Y ≥ 1 | X = 1): bấm <code class="ce">(0.12 + A) ÷ B</code> <kbd class="ck">=</kbd> → 0.8718.</li><li>Tính E(XY): bấm <code class="ce">1×1×0.12 + 1×2×A</code> <kbd class="ck">=</kbd> → 0.56.</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> lưu biến bằng <kbd class="ck">SHIFT</kbd> <kbd class="ck">RCL</kbd> (STO) rồi bấm phím chữ A, B tương ứng.</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK251 (Câu 1–3): c = 1 − 0.78 = 0.22; P(Y ≥ 1 | X = 1) = (0.12 + 0.22) / 0.39 = 0.8718; E(XY) = 1×1×0.12 + 1×2×0.22 = 0.56.</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> Đừng quên cộng lại c vào tổng hàng P(X = 1) khi tính mẫu số của xác suất có điều kiện.</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 1.2 — Biến liên tục từ hàm CDF F(x): Trung vị, P(A|B) &amp; Phương sai</div>
+        <span class="p-freq">Ra dày ở HK243 (Câu 1–3) &amp; HK242 (Câu 1–3)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Trung vị m): Giải phương trình F(m) = 0.5. (Với Logistic, m = μ ngay lập tức; với x²/100 = 0.5 ⇒ m = √50).</li><li><b>2.</b> Bước 2 (Xác suất có điều kiện): P(X &gt; b | X &gt; a) = [1 − F(b)] / [1 − F(a)] (b &gt; a); P(X &lt; b | X &gt; a) = [F(b) − F(a)] / [1 − F(a)].</li><li><b>3.</b> Bước 3 (Phương sai): Đạo hàm tìm mật độ f(x) = F'(x), sau đó E(X) = ∫ x·f(x)dx, E(X²) = ∫ x²·f(x)dx, V(X) = E(X²) − [E(X)]², và V(aX + b) = a²·V(X). Riêng Logistic(μ, s): nhớ công thức V(X) = s²·π² / 3.</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Tính nhanh F(x) nhiều lần: nhập biểu thức <code class="ce">1 ÷ (1 + e^(-(X - 1) ÷ 10))</code> → bấm <kbd class="ck">CALC</kbd>, nhập <code class="ce">X = 11</code> <kbd class="ck">=</kbd> rồi <kbd class="ck">STO</kbd> <kbd class="ck">A</kbd>; bấm <kbd class="ck">CALC</kbd> tiếp <code class="ce">X = 9</code> <kbd class="ck">=</kbd> rồi <kbd class="ck">STO</kbd> <kbd class="ck">B</kbd>.</li><li>Tính P(X &gt; 11 | X &gt; 9): bấm <code class="ce">(1 - A) ÷ (1 - B)</code> <kbd class="ck">=</kbd> → 0.8675.</li><li>Tính tích phân E(X), E(X²) trên máy (dạng hàm từng mảnh như f(x) = x/50): bấm phím tích phân <kbd class="ck">∫</kbd> → nhập <code class="ce">X × (X ÷ 50)</code> cận <code class="ce">0</code> đến <code class="ce">10</code> <kbd class="ck">=</kbd> → <kbd class="ck">STO</kbd> <kbd class="ck">A</kbd> (E(X) = 20/3).</li><li>Bấm tiếp <kbd class="ck">∫</kbd> <code class="ce">X² × (X ÷ 50)</code> cận <code class="ce">0</code> đến <code class="ce">10</code> <kbd class="ck">=</kbd> → 50. Sau đó bấm <code class="ce">4 × (50 - A²)</code> <kbd class="ck">=</kbd> → 22.2222.</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> fx-570VN PLUS dùng y hệt phím <kbd class="ck">CALC</kbd> và phím tích phân <kbd class="ck">∫</kbd> ở chế độ COMP (<kbd class="ck">MODE</kbd> <kbd class="ck">1</kbd>).</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK242 (Câu 1–3): F(x) = x²/100 ⇒ m = √50 = 7.0711; P(X &lt; 3.8 | X &gt; 2.2) = (0.1444 − 0.0484)/(1 − 0.0484) = 0.1009; V(2X − 1) = 4 × (50/9) = 22.2222.</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> Nhớ quy tắc V(aX + b) = a²·V(X) (hệ số a phải BÌNH PHƯƠNG, hằng số b bị triệt tiêu!). Với Logistic, đừng quên hệ số s² trong s²·π²/3.</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 1.3 — Phân phối Đều U(a, b) &amp; Tổng các biến Chuẩn độc lập</div>
+        <span class="p-freq">Ra ở HK241 (Câu 2) &amp; HK233 (Câu 3–4)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Với X ~ U(a, b): E(X̄) = E(X) = (a + b) / 2; V(X) = (b − a)² / 12.</li><li><b>2.</b> Tìm phân vị mức p của U(a, b): giải (t₀ − a) / (b − a) = p ⇒ t₀ = a + p·(b − a).</li><li><b>3.</b> Tổng n biến độc lập cùng phân phối Chuẩn N(μ, σ²): S = ΣXᵢ ~ N(n·μ, n·σ²) (CHÍNH XÁC, không cần xấp xỉ CLT).</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Phân phối đều U(0, 20), tìm t₀ mức 80%: bấm <code class="ce">0 + 0.8 × (20 - 0)</code> <kbd class="ck">=</kbd> → 16.</li><li>Tổng 17 quả lê N(500, 30²): kỳ vọng <code class="ce">17 × 500 = 8500</code>; phương sai <code class="ce">17 × 30² = 15300</code> (KHÔNG nhân 30, phải bình phương σ trước rồi nhân n!).</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> Tính trực tiếp trên chế độ <kbd class="ck">MODE</kbd> <kbd class="ck">1</kbd> (COMP).</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK241 (Câu 2): Tổng 17 quả lê từ N(500, 30²) có phân phối chuẩn N(8500, 15300). HK233 (Câu 4): U(0, 20), 80% đi trễ ít hơn t₀ = 0.8 × 20 = 16 phút.</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> Bẫy hay nhầm nhất ở câu tổng chuẩn: phương sai của tổng là n·σ² = 17 × 900 = 15300, rất nhiều bạn chọn nhầm 17 × 30 = 510 hoặc giữ nguyên 900!</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 1.4 — Phân phối Nhị thức B(n, p) kết hợp CDF / Chuẩn / Mũ</div>
+        <span class="p-freq">Xuất hiện ở 4/5 đề thật (HK251, HK243, HK242, HK241)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Tìm xác suất thành công p của 1 phép thử): Tính p từ bảng PMF, từ F(x), từ phân phối Chuẩn Φ((c−μ)/σ), hoặc từ phân phối Mũ e^(−λt). Lưu p vào biến A (không làm tròn!).</li><li><b>2.</b> Bước 2 (Đặt biến nhị thức): Số đối tượng thỏa mãn K ~ B(n, p).</li><li><b>3.</b> Bước 3 (Tính xác suất): P(K = k) = C(n, k)·p^k·(1 − p)^(n−k). Với &quot;từ a đến b&quot; cộng tổng Σ_{k=a}^{b}; với &quot;ít nhất 2&quot; dùng biến cố đối 1 − P(K = 0) − P(K = 1).</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>CÁCH 1 (Nhanh nhất — dùng phím tổng Σ trên mọi máy): Lưu p vào <kbd class="ck">A</kbd>. Bấm <kbd class="ck">SHIFT</kbd> <kbd class="ck">x</kbd> (hoặc phím <kbd class="ck">Σ</kbd> — <kbd class="ck">SHIFT</kbd> <kbd class="ck">log</kbd> trên 580VN X).</li><li>Ví dụ HK242 Câu 4 (n = 6, 1 ≤ k ≤ 3): nhập <code class="ce">Σ( 6 <kbd class="ck">nCr</kbd> X × A^X × (1 - A)^(6 - X) , 1 , 3 )</code> <kbd class="ck">=</kbd> → 0.0020.</li><li>CÁCH 2 (Chế độ Distribution trên fx-580VN X): <kbd class="ck">MENU</kbd> → <kbd class="ck">7</kbd> (Distribution) → <kbd class="ck">4</kbd> (Binomial PD cho P(K=k)) hoặc bấm mũi tên xuống → <kbd class="ck">1</kbd> (Binomial CD cho P(K ≤ k)) → <kbd class="ck">2</kbd> (Variable) → nhập x, N, p <kbd class="ck">=</kbd>.</li><li>Mẹo tính p từ Chuẩn (HK241 Câu 3, P(X &lt; 410)): <kbd class="ck">MENU</kbd> → <kbd class="ck">7</kbd> → <kbd class="ck">2</kbd> (Normal CD) → Lower = <code class="ce">-1E99</code>, Upper = <code class="ce">410</code>, σ = <code class="ce">30</code>, μ = <code class="ce">500</code> <kbd class="ck">=</kbd> → 0.0013499.</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> fx-570VN PLUS không có menu Distribution 7, nhưng tính cực nhanh bằng phím tổng <kbd class="ck">SHIFT</kbd> <kbd class="ck">log</kbd> (Σ) và tổ hợp <kbd class="ck">SHIFT</kbd> <kbd class="ck">÷</kbd> (nCr). Để tính Φ(z) trên 570VN PLUS: <kbd class="ck">MODE</kbd> <kbd class="ck">3</kbd> (STAT) → <kbd class="ck">AC</kbd> → <kbd class="ck">SHIFT</kbd> <kbd class="ck">1</kbd> → <kbd class="ck">5</kbd> (Distr) → <kbd class="ck">1</kbd> (P() nhập z <kbd class="ck">=</kbd>.</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK251 (Câu 4): p = 0.39, n = 12, P(K ≥ 11) = Σ_{X=11}^{12} C(12, X)·0.39^X·0.61^(12−X) = 0.0002.</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> Đọc thật kỹ &quot;ít hơn / lớn hơn&quot; (P(K ≥ 2) = 1 − P(K ≤ 1), KHÔNG phải 1 − P(K ≤ 2)!) và tuyệt đối không làm tròn p khi đưa vào lũy thừa cao như p¹¹ hay (1−p)¹⁷.</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 1.5 — Phân phối Poisson – Mũ Exp(λ) &amp; Định lý Giới hạn Trung tâm (CLT)</div>
+        <span class="p-freq">Xuất hiện ở 4/5 đề thật (HK251, HK243, HK242, HK233)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Poisson – Mũ: QUY ĐỔI CÙNG ĐƠN VỊ THỜI GIAN (phút → giờ: chia 60) để tính μ_t = λ·t. P(N = 0) = e^(−λt); P(chờ ≤ t) = 1 − e^(−λt); tính không nhớ P(X &gt; s+t | X &gt; s) = e^(−λt); phân vị mức p của Exp(λ): t = −ln(1 − p)/λ.</li><li><b>2.</b> Định lý Giới hạn Trung tâm (CLT): Xác định kỳ vọng μ và phương sai σ² của 1 cá thể.</li><li><b>3.</b> Chuẩn hóa: Z = (c − μ) / (σ / √n) = (c − μ) / √(σ² / n). Sau đó P(X̄ &lt; c) = Φ(Z) và P(X̄ &gt; c) = 1 − Φ(Z).</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Tính Mũ/Poisson: bấm <code class="ce">1 - e^(-2.5 × 0.5)</code> <kbd class="ck">=</kbd> → 0.7135 (dùng <kbd class="ck">SHIFT</kbd> <kbd class="ck">ln</kbd> cho e^□).</li><li>Tính CLT trực tiếp không cần tra bảng Z trên fx-580VN X: <kbd class="ck">MENU</kbd> → <kbd class="ck">7</kbd> (Distribution) → <kbd class="ck">2</kbd> (Normal CD).</li><li>Ví dụ HK251 Câu 6 (P(X̄ &lt; 42), n = 57, μ = 41.4, σ = 4.1): nhập Lower = <code class="ce">-1E99</code>, Upper = <code class="ce">42</code>, σ = <code class="ce">4.1 ÷ √57</code>, μ = <code class="ce">41.4</code> <kbd class="ck">=</kbd> → 0.8654 ngay lập tức!</li><li>Ví dụ HK243 Câu 5 (P(X̄ &gt; 5), n = 85, μ = 1, σ² = 100π²/3): nhập Lower = <code class="ce">5</code>, Upper = <code class="ce">1E99</code>, σ = <code class="ce">√(100×π²÷3÷85)</code>, μ = <code class="ce">1</code> <kbd class="ck">=</kbd> → 0.0210.</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> tính Z lưu vào <kbd class="ck">A</kbd>, sau đó vào <kbd class="ck">MODE</kbd> <kbd class="ck">3</kbd> → <kbd class="ck">AC</kbd> → <kbd class="ck">SHIFT</kbd> <kbd class="ck">1</kbd> → <kbd class="ck">5</kbd> (Distr) → <kbd class="ck">1</kbd> <code class="ce">P(A)</code> cho P(X̄ &lt; c) hoặc <kbd class="ck">3</kbd> <code class="ce">R(A)</code> cho P(X̄ &gt; c).</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK251 (Câu 5–6): 30 phút = 0.5h ⇒ 1 − e^(−1.25) = 0.7135; CLT n = 57 ⇒ Z = 1.1049 ⇒ Φ(Z) = 0.8654.</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> 2 lỗi cực kỳ phổ biến: (1) Quên đổi phút sang giờ khi nhân λ·t; (2) Quên chia √n trong mẫu số σ/√n của công thức CLT.</span>
+      </div>
+    </article>
+  
+      <footer class="sheet-footer">
+        <span>MT2013 • Xác suất &amp; Thống kê (ĐH Bách Khoa TP.HCM) — Quy trình giải + Phím bấm Casio fx-580VN X / 570VN+</span>
+        <span>Tờ 1/5 — Chương 1 (Dạng 1.1 – 1.5)</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SHEET 2/5: CHAPTER 2 (4) + CHAPTER 3 (2) ==================== -->
+    <section class="a4-sheet" id="sheet-2">
+      
+    <header class="sheet-header">
+      <div class="sh-left">
+        <span class="sh-tag">MT2013 • QUY TRÌNH GIẢI &amp; CASIO</span>
+        <span class="sh-title">TỜ A4 SỐ 2/5 — CHƯƠNG 2: 1 MẪU (2.1 – 2.4) & CHƯƠNG 3: 2 MẪU TRUNG BÌNH (3.1 – 3.2)</span>
+      </div>
+      <div class="sh-student">
+        Họ tên SV: <span class="blank-lg"></span> MSSV: <span class="blank-sm"></span>
+      </div>
+    </header>
+  
+      
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 2.1 — Kiểm định &amp; KTC Trung bình 1 mẫu từ dữ liệu thô (t-test)</div>
+        <span class="p-freq">Ra ở HK251 (Câu 7–9), HK243 (Câu 7–9), HK241 (Câu 4–7)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Giả thuyết): Đọc câu khẳng định/tuyên bố để đặt H₁ (&gt; / &lt; / ≠), dấu = luôn nằm ở H₀. Luôn viết tham số μ (không viết x̄).</li><li><b>2.</b> Bước 2 (Tính x̄ và s bằng máy tính): Nhập n số vào chế độ Thống kê 1 biến, đọc x̄ và Sx (độ lệch chuẩn mẫu hiệu chỉnh chia n − 1).</li><li><b>3.</b> Bước 3 (Thống kê T): T = (x̄ − μ₀) / (Sx / √n), có phân phối Student với bậc tự do df = n − 1.</li><li><b>4.</b> Bước 4 (Khoảng tin cậy): Tra bảng Student giá trị t(α/2; n − 1). KTC = [x̄ − t·(Sx/√n) , x̄ + t·(Sx/√n)].</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Bấm <kbd class="ck">MENU</kbd> → <kbd class="ck">6</kbd> (Statistics) → <kbd class="ck">1</kbd> (1-Variable). Nhập từng số liệu mẫu, mỗi số bấm <kbd class="ck">=</kbd>.</li><li>Bấm <kbd class="ck">OPTN</kbd> → <kbd class="ck">2</kbd> (1-Variable Calc) để xem x̄ và Sx (QUAN TRỌNG: lấy Sx, tuyệt đối KHÔNG lấy σx!).</li><li>Bấm <kbd class="ck">AC</kbd> để ra màn hình tính toán ngay trong chế độ STAT (dữ liệu vẫn còn lưu).</li><li>Tính T không làm tròn trung gian: bấm phím phân số → tử số: <kbd class="ck">OPTN</kbd> → <kbd class="ck">↓</kbd> → <kbd class="ck">2</kbd> (Variable) → <kbd class="ck">2</kbd> (<code class="ce">x̄</code>) trừ <code class="ce">μ₀</code>; mẫu số: <kbd class="ck">OPTN</kbd> → <kbd class="ck">↓</kbd> → <kbd class="ck">2</kbd> → <kbd class="ck">4</kbd> (<code class="ce">Sx</code>) <code class="ce">÷ √n</code> <kbd class="ck">=</kbd>.</li><li>Tính cận dưới/cận trên KTC: bấm <code class="ce">x̄ - t_crit × Sx ÷ √n</code> <kbd class="ck">=</kbd>, rồi đổi dấu <code class="ce">-</code> thành <code class="ce">+</code> <kbd class="ck">=</kbd>.</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> <kbd class="ck">MODE</kbd> <kbd class="ck">3</kbd> (STAT) → <kbd class="ck">1</kbd> (1-VAR) → nhập số liệu → <kbd class="ck">AC</kbd> → <kbd class="ck">SHIFT</kbd> <kbd class="ck">1</kbd> → <kbd class="ck">4</kbd> (Var) → chọn <code class="ce">2</code> (x̄) và <code class="ce">4</code> (sx) để tính trực tiếp.</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK251 (Câu 7–9): Mẫu {27, 27, 37, 28, 27} ⇒ x̄ = 29.2, Sx = 4.3818 ⇒ T = (29.2 − 29)/(4.3818/√5) = 0.1021; KTC 90% (df = 4, t = 2.132): [25.0222, 33.3778].</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> Bấm nhầm σx (chia n) thay vì Sx (chia n − 1) là lỗi phổ biến nhất khiến T và KTC lệch hoàn toàn so với đáp án!</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 2.2 — Kiểm định Tỷ lệ 1 mẫu (Z-test) &amp; Bẫy phân phối CHÍNH XÁC p̂</div>
+        <span class="p-freq">Ra ở HK242 (Câu 6–8) &amp; HK233 (Câu 6–8)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Giả thuyết): Dùng tham số p (KHÔNG dùng p̂!). H₀: p = p₀ và H₁: p &gt; p₀ (hoặc &lt; p₀, ≠ p₀).</li><li><b>2.</b> Bước 2 (Câu bẫy lý thuyết): Tỷ lệ mẫu p̂ = X/n KHÔNG có phân phối chuẩn chính xác (chỉ XẤP XỈ chuẩn) và cũng KHÔNG phải Nhị thức B(n, p₀) (vì B(n, p₀) là của X, không phải X/n) ⇒ Chọn &quot;Các câu còn lại đều sai&quot;.</li><li><b>3.</b> Bước 3 (Thống kê Z): Tính p̂ = x / n. Dưới H₀, mẫu số PHẢI dùng p₀: Z = (p̂ − p₀) / √[p₀(1 − p₀) / n].</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Vào <kbd class="ck">MENU</kbd> → <kbd class="ck">1</kbd> (Calculate).</li><li>Nhập nguyên 1 biểu thức phân số không làm tròn: <code class="ce">(90 ÷ 349 - 0.25) ÷ √(0.25 × 0.75 ÷ 349)</code> <kbd class="ck">=</kbd> → 0.3400.</li><li>Với HK233 Câu 8: <code class="ce">(285 ÷ 495 - 0.762) ÷ √(0.762 × (1 - 0.762) ÷ 495)</code> <kbd class="ck">=</kbd> → −9.7301.</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> Bấm tương tự trên chế độ <kbd class="ck">MODE</kbd> <kbd class="ck">1</kbd> (COMP) bằng phím phân số.</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK242 (Câu 6–8): H₀: p = 0.25, H₁: p &gt; 0.25; Phân phối CHÍNH XÁC của p̂ → Các câu còn lại đều sai; Z = 0.34.</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> 3 bẫy liên tiếp: (1) Viết H₀ dùng p̂ thay vì p; (2) Chọn nhầm B(n, p₀) hoặc Normal cho &quot;phân phối CHÍNH XÁC của p̂&quot;; (3) Thay nhầm p̂ vào mẫu số SE khi tính Z kiểm định (kiểm định bắt buộc dùng p₀!).</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 2.3 — Tìm Cỡ mẫu tối thiểu n (Trung bình &amp; Tỷ lệ — Bảng Z Bách Khoa)</div>
+        <span class="p-freq">XUẤT HIỆN 5/5 ĐỀ THẬT (100% có trong đề thi!)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Trường hợp 1 (Ước lượng trung bình μ, biết σ): n ≥ (z(α/2) · σ / ε)².</li><li><b>2.</b> Trường hợp 2 (Ước lượng tỷ lệ p, chưa có p*): dùng cận an toàn p(1 − p) ≤ 0.25 ⇒ n ≥ 0.25 · (z(α/2) / ε)².</li><li><b>3.</b> Làm tròn: LUÔN LÀM TRÒN LÊN số nguyên gần nhất (VD: 387.30 → 388; 43.23 → 44; 665.64 → 666).</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>QUY ƯỚC VÀNG BẢNG Z BÁCH KHOA (2 chữ số thập phân): 90% → z = 1.64; 95% → z = 1.96; 99% → z = 2.58.</li><li>Bài toán trung bình (HK251 Câu 10, 90%, σ = 2.4, ε = 0.2): bấm <code class="ce">(1.64 × 2.4 ÷ 0.2)²</code> <kbd class="ck">=</kbd> → 387.3024 ⇒ chọn 388.</li><li>Bài toán tỷ lệ (HK242 Câu 9, 99%, ε = 0.05): bấm <code class="ce">0.25 × (2.58 ÷ 0.05)²</code> <kbd class="ck">=</kbd> → 665.64 ⇒ chọn 666.</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> Bấm trực tiếp trên <kbd class="ck">MODE</kbd> <kbd class="ck">1</kbd> (COMP). Nếu kết quả chênh 1–2 đơn vị với đáp án, kiểm tra ngay giữa z = 1.64 vs 1.645 (90%) và z = 2.58 vs 2.576 (99%).</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK233 (Câu 9): 90%, ε = 0.01 ⇒ 0.25 × (1.64 / 0.01)² = 6724 (khớp chính xác đáp án A; nếu dùng 1.645 sẽ ra 6764 sai!).</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> Dùng z chính xác 1.6449 / 2.5758 thay vì bảng Z 2 chữ số (1.64 / 2.58) của Khoa KHƯD sẽ bị lệch đáp án ở đề HK251, HK242 và HK233!</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 2.4 — Kiểm định &amp; KTC Phương sai 1 mẫu (Chi-bình phương χ²)</div>
+        <span class="p-freq">Trọng tâm củng cố trong Hướng dẫn Ôn tập MT2013</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Thống kê Q): Q = (n − 1)·s² / σ₀², tuân theo phân phối χ²(df = n − 1).</li><li><b>2.</b> Bước 2 (Miền bác bỏ không đối xứng): Đuôi phải Q &gt; χ²(α; n − 1); đuôi trái Q &lt; χ²(1 − α; n − 1); hai phía Q &lt; χ²(1 − α/2) hoặc Q &gt; χ²(α/2).</li><li><b>3.</b> Bước 3 (KTC cho σ²): [(n − 1)·s² / χ²(α/2; n − 1) , (n − 1)·s² / χ²(1 − α/2; n − 1)]. Nếu đề hỏi KTC cho độ lệch chuẩn σ thì lấy căn bậc hai 2 cận.</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Tính tử số (n − 1)·s² rồi lưu vào <kbd class="ck">A</kbd>: VD <code class="ce">15 × 2.4²</code> → <kbd class="ck">STO</kbd> <kbd class="ck">A</kbd> (= 86.4).</li><li>Thống kê kiểm định: bấm <code class="ce">A ÷ 4</code> <kbd class="ck">=</kbd> → 21.6.</li><li>KTC 95%: cận dưới <code class="ce">A ÷ 27.4884</code> <kbd class="ck">=</kbd> → 3.1431; cận trên <code class="ce">A ÷ 6.2621</code> <kbd class="ck">=</kbd> → 13.7973.</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> Tính tương tự trên chế độ <kbd class="ck">MODE</kbd> <kbd class="ck">1</kbd>.</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> Bổ trợ (Câu 9): n = 16, s = 2.4, σ₀² = 4 ⇒ Q = 21.6 &lt; 24.9958 (chưa bác bỏ H₀); KTC 95% cho σ²: [3.1431, 13.7973].</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> Cẩn thận thứ tự chia: chia cho giá trị χ² LỚN hơn χ²(α/2) để ra cận DƯỚI, chia cho giá trị χ² NHỎ hơn χ²(1 − α/2) để ra cận TRÊN; và nhớ đọc kỹ đề hỏi σ² hay σ!</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 3.1 — So sánh 2 Trung bình Độc lập (t-gộp &amp; t-Welch)</div>
+        <span class="p-freq">Ra ở HK251 (Câu 11–13) &amp; HK243 (Câu 11–14)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Phương sai gộp — khi giả thiết σ₁ = σ₂ hoặc theo chuẩn t-gộp MT2013): sₚ² = [(n₁ − 1)s₁² + (n₂ − 1)s₂²] / (n₁ + n₂ − 2).</li><li><b>2.</b> Bước 2 (Sai số chuẩn &amp; Thống kê T): SE = √[sₚ² · (1/n₁ + 1/n₂)]; T = (x̄₁ − x̄₂) / SE, bậc tự do df = n₁ + n₂ − 2.</li><li><b>3.</b> Bước 3 (Miền bác bỏ): Nếu H₁: μ₁ &lt; μ₂ ⇒ (−∞, −t(α; df)); nếu H₁: μ₁ &gt; μ₂ ⇒ (t(α; df), +∞). (Trường hợp không bằng nhau dùng Welch: SE = √(s₁²/n₁ + s₂²/n₂)).</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Tính sₚ² và lưu ngay vào <kbd class="ck">A</kbd> (VD HK251: n₁=8, s₁=4.9, n₂=11, s₂=3.4): bấm <code class="ce">(7 × 4.9² + 10 × 3.4²) ÷ 17</code> → <kbd class="ck">STO</kbd> <kbd class="ck">A</kbd>.</li><li>Tính SE và lưu vào <kbd class="ck">B</kbd>: bấm <code class="ce">√(A × (1 ÷ 8 + 1 ÷ 11))</code> → <kbd class="ck">STO</kbd> <kbd class="ck">B</kbd> (= 1.8981).</li><li>Tính thống kê T: bấm <code class="ce">(33 - 34) ÷ B</code> <kbd class="ck">=</kbd> → −0.5268.</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> Bấm y hệt bằng <kbd class="ck">SHIFT</kbd> <kbd class="ck">RCL</kbd> (STO) lưu vào biến A và B để không bị sai số làm tròn trung gian.</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK243 (Câu 11–14): n₁=15, x̄₁=18, s₁=7.2; n₂=10, x̄₂=16, s₂=7.4 ⇒ SE = 2.9716, T = 0.6730, df = 23, α = 0.01 (1 phía phải) ⇒ miền bác bỏ (2.5, ∞).</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> Nhớ giữ đúng thứ tự (x̄₁ − x̄₂) theo đúng chiều đề bài hỏi để không bị ngược dấu T và ngược đuôi miền bác bỏ. Kiểm tra cả SE gộp nếu đề không ghi rõ σ₁ = σ₂ (như HK251).</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 3.2 — So sánh 2 Trung bình Mẫu Cặp đôi (t-cặp &amp; Z-cặp biết σ_D)</div>
+        <span class="p-freq">Ra dày ở 3 đề liên tiếp: HK242, HK241 &amp; HK233!</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Tạo dãy hiệu): Tính dᵢ = Xᵢ − Yᵢ cho từng cặp i = 1..n (nhập thẳng biểu thức trừ vào bảng STAT của Casio!).</li><li><b>2.</b> Bước 2 (Phân nhánh t-cặp hay Z-cặp):</li><li><b>3.</b> • Nếu CHƯA BIẾT σ_D (HK242, HK233): Dùng t-test mẫu cặp (df = n − 1). SE = S_d / √n; T = d̄ / SE; KTC = d̄ ± t(α/2; n − 1)·SE.</li><li><b>4.</b> • Nếu ĐÃ BIẾT σ_D (HK241: cho σ_D = 1.4): Dùng Z-test mẫu cặp! SE = σ_D / √n; Z = d̄ / SE; KTC = d̄ ± z(α/2)·SE.</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>MẸO CỰC NHANH — KHÔNG CẦN NHẨM HIỆU dᵢ BẰNG TAY: Vào <kbd class="ck">MENU</kbd> → <kbd class="ck">6</kbd> (Statistics) → <kbd class="ck">1</kbd> (1-Variable).</li><li>Ở mỗi dòng i, nhập thẳng <code class="ce">Xᵢ - Yᵢ</code> rồi bấm <kbd class="ck">=</kbd> (VD dòng 1: <code class="ce">162.9 - 127.8</code> <kbd class="ck">=</kbd>, máy tự lưu 35.1!). Nhập đủ n dòng.</li><li>Bấm <kbd class="ck">OPTN</kbd> → <kbd class="ck">2</kbd> (1-Variable Calc) để đọc ngay <code class="ce">x̄</code> (chính là d̄) và <code class="ce">Sx</code> (chính là s_d).</li><li>Bấm <kbd class="ck">AC</kbd>, tính <code class="ce">T = x̄ ÷ (Sx ÷ √n)</code> (nếu t-cặp) hoặc <code class="ce">Z = x̄ ÷ (σ_D ÷ √n)</code> (nếu Z-cặp).</li><li>Tính KTC ngay bằng <code class="ce">x̄ ± t_crit × Sx ÷ √n</code> (hoặc <code class="ce">x̄ ± z_crit × σ_D ÷ √n</code>).</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> <kbd class="ck">MODE</kbd> <kbd class="ck">3</kbd> → <kbd class="ck">1</kbd> (1-VAR) → nhập thẳng <code class="ce">Xᵢ - Yᵢ</code> <kbd class="ck">=</kbd> cho từng dòng → <kbd class="ck">AC</kbd> → <kbd class="ck">SHIFT</kbd> <kbd class="ck">1</kbd> → <kbd class="ck">4</kbd> (Var) lấy <code class="ce">x̄</code> và <code class="ce">sx</code>.</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> So sánh HK241 vs HK233: cùng bài toán 5 lập trình viên 2 ngôn ngữ, nhưng HK241 cho σ_D = 1.4 ⇒ Z-test cặp (SE = 1.4/√5 = 0.6261, miền bác bỏ (−∞, −1.64)), còn HK233 không cho σ_D ⇒ t-test cặp (df = 4, miền bác bỏ (−∞, −2.132)).</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> BẪY ĐỌC LƯỚT: Đừng thấy &quot;mẫu cặp n = 5 nhỏ&quot; là chọn ngay t-test mà quên kiểm tra câu &quot;với độ lệch chuẩn chênh lệch là 1.4 phút&quot; (HK241 Câu 18–22)!</span>
+      </div>
+    </article>
+  
+      <footer class="sheet-footer">
+        <span>MT2013 • Lưu ý vàng: Cỡ mẫu n dùng bảng Z Bách Khoa (90%→1.64, 95%→1.96, 99%→2.58); lấy Sx (KHÔNG lấy σx)!</span>
+        <span>Tờ 2/5 — Chương 2 (2.1 – 2.4) &amp; Chương 3 (3.1 – 3.2)</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SHEET 3/5: CHAPTER 3 (2) + CHAPTER 4 (2) + CHAPTER 5 (2) ==================== -->
+    <section class="a4-sheet" id="sheet-3">
+      
+    <header class="sheet-header">
+      <div class="sh-left">
+        <span class="sh-tag">MT2013 • QUY TRÌNH GIẢI &amp; CASIO</span>
+        <span class="sh-title">TỜ A4 SỐ 3/5 — CHƯƠNG 3 (3.3 – 3.4) • CHƯƠNG 4: ANOVA & LSD (4.1 – 4.2) • CHƯƠNG 5: HỒI QUY (5.1 – 5.2)</span>
+      </div>
+      <div class="sh-student">
+        Họ tên SV: <span class="blank-lg"></span> MSSV: <span class="blank-sm"></span>
+      </div>
+    </header>
+  
+      
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 3.3 — So sánh 2 Tỷ lệ (Z-test gộp) &amp; KTC / Chiều dài KTC (SE không gộp)</div>
+        <span class="p-freq">Ra ở HK251 (Câu 14) &amp; HK231 (Câu 16–20)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Tính tỷ lệ mẫu): p̂₁ = x₁ / n₁; p̂₂ = x₂ / n₂.</li><li><b>2.</b> Bước 2 (Khi KIỂM ĐỊNH H₀: p₁ = p₂ → DÙNG SE GỘP): p̂ = (x₁ + x₂)/(n₁ + n₂); SE₀ = √[p̂(1 − p̂)(1/n₁ + 1/n₂)]; Z = (p̂₁ − p̂₂) / SE₀.</li><li><b>3.</b> Bước 3 (Khi XÂY DỰNG KTC hoặc CHIỀU DÀI KTC → DÙNG SE KHÔNG GỘP): SE_CI = √[p̂₁(1 − p̂₁)/n₁ + p̂₂(1 − p̂₂)/n₂]. KTC = (p̂₁ − p̂₂) ± z(α/2)·SE_CI; Chiều dài KTC = 2·z(α/2)·SE_CI.</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Lưu p̂₁ vào <kbd class="ck">A</kbd>, p̂₂ vào <kbd class="ck">B</kbd>, p̂ gộp vào <kbd class="ck">C</kbd>: <code class="ce">13 ÷ 148</code> <kbd class="ck">STO</kbd> <kbd class="ck">A</kbd>; <code class="ce">12 ÷ 414</code> <kbd class="ck">STO</kbd> <kbd class="ck">B</kbd>; <code class="ce">(13 + 12) ÷ (148 + 414)</code> <kbd class="ck">STO</kbd> <kbd class="ck">C</kbd>.</li><li>Tính SE₀ (kiểm định) lưu vào <kbd class="ck">D</kbd>: <code class="ce">√(C × (1 - C) × (1 ÷ 148 + 1 ÷ 414))</code> <kbd class="ck">STO</kbd> <kbd class="ck">D</kbd> (= 0.0197).</li><li>Tính Z: <code class="ce">(A - B) ÷ D</code> <kbd class="ck">=</kbd> → 2.9806.</li><li>Tính SE_CI (KTC) lưu vào <kbd class="ck">E</kbd>: <code class="ce">√(A(1 - A) ÷ 148 + B(1 - B) ÷ 414)</code> <kbd class="ck">STO</kbd> <kbd class="ck">E</kbd>. Sau đó bấm <code class="ce">A - B - 2.576 × E</code> và <code class="ce">+</code> để ra 2 cận KTC 99% (hoặc <code class="ce">2 × 1.96 × E</code> để ra chiều dài KTC 95%).</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> Dùng <kbd class="ck">SHIFT</kbd> <kbd class="ck">RCL</kbd> (STO) lưu lần lượt vào A, B, C, D, E tương tự.</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK251 (Câu 14): 25/35 và 40/47 ⇒ chiều dài KTC 95% = 2 × 1.96 × 0.09234 = 0.3620. HK231 (Câu 16–20): SE₀ = 0.0197, Z = 2.9806, KTC 99% = [−0.0048, 0.1225].</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> NHẦM LẪN CHÍ MẠNG: Dùng SE gộp cho KTC (hoặc ngược lại dùng SE không gộp cho kiểm định H₀) đều cho ra phương án bẫy đã được gài sẵn trong đề!</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 3.4 — So sánh 2 Phương sai (F-test &amp; Công thức đảo bậc tự do)</div>
+        <span class="p-freq">Nội dung củng cố trong Hướng dẫn Ôn tập MT2013</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Thống kê F): F = s₁² / s₂², tuân theo phân phối Fisher F(u = n₁ − 1, v = n₂ − 1).</li><li><b>2.</b> Bước 2 (Tra cận trái bằng công thức đảo bậc tự do): f(1 − α/2; u, v) = 1 / f(α/2; v, u).</li><li><b>3.</b> Bước 3 (Kết luận): Với kiểm định hai phía, bác bỏ H₀ nếu F &lt; f(1 − α/2; u, v) hoặc F &gt; f(α/2; u, v).</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Tính F: bấm <code class="ce">3.2² ÷ 2.1²</code> <kbd class="ck">=</kbd> → 2.3220 (NHỚ BÌNH PHƯƠNG nếu đề cho độ lệch chuẩn s₁, s₂!).</li><li>Tính cận dưới: bấm <code class="ce">1 ÷ 3.6209</code> <kbd class="ck">=</kbd> → 0.2762 (lấy f(α/2; v, u) đã đảo cặp bậc tự do!).</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> Bấm trực tiếp trên chế độ <kbd class="ck">MODE</kbd> <kbd class="ck">1</kbd>.</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> Bổ trợ (Câu 10): n₁ = 11, s₁ = 3.2; n₂ = 13, s₂ = 2.1 ⇒ F = 2.3220; f(0.975; 10, 12) = 1 / f(0.025; 12, 10) = 0.2762.</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> Đừng quên bình phương s₁, s₂ (lấy s₁/s₂ là sai ngay!), và đừng đảo nhầm thứ tự bậc tự do (u, v) khi tra bảng F.</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 4.1 — Lập bảng ANOVA từ dữ liệu thô / bảng khuyết, tính SST, SSB, F</div>
+        <span class="p-freq">XUẤT HIỆN 5/5 ĐỀ THẬT (2–3 câu/đề)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Từ dữ liệu thô): Nhập từng nhóm j vào Casio để lấy tổng nhóm Tⱼ và tổng bình phương nhóm Σyⱼ² (hoặc cộng tổng chung T = ΣTⱼ và ΣΣyᵢⱼ²).</li><li><b>2.</b> Bước 2 (Công thức tách tổng bình phương): SST = ΣΣyᵢⱼ² − T²/N; SSB = Σ(Tⱼ² / nⱼ) − T²/N; SSE = SST − SSB.</li><li><b>3.</b> Bước 3 (Bảng ANOVA): dfB = k − 1, dfE = N − k, dfT = N − 1; MSB = SSB / dfB; MSE = SSE / dfE; F = MSB / MSE.</li><li><b>4.</b> Bước 4 (Miền bác bỏ): ANOVA luôn là kiểm định đuôi PHẢI: [f(α; k − 1, N − k), +∞).</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>QUY TRÌNH BẤM ANOVA SIÊU TỐC KHÔNG NHẦM (3 nhóm, lưu 6 biến):</li><li>Vào <kbd class="ck">MENU</kbd> → <kbd class="ck">6</kbd> → <kbd class="ck">1</kbd> (1-Variable), nhập Nhóm 1 → <kbd class="ck">OPTN</kbd> → <kbd class="ck">2</kbd> → ghi lại <code class="ce">Σx</code> (= T₁) và <code class="ce">Σx²</code> (= Q₁). Lưu T₁ vào <kbd class="ck">A</kbd>, Q₁ vào <kbd class="ck">D</kbd>.</li><li>Xóa dữ liệu (<kbd class="ck">OPTN</kbd> → <kbd class="ck">3</kbd> Data → nhập đè), làm tương tự Nhóm 2 (lưu T₂ vào <kbd class="ck">B</kbd>, cộng dồn Q₂ vào <kbd class="ck">D</kbd>) và Nhóm 3 (lưu T₃ vào <kbd class="ck">C</kbd>, cộng dồn Q₃ vào <kbd class="ck">D</kbd>).</li><li>Hoặc nhanh hơn: nhập TẤT CẢ N số vào 1 lần để đọc ngay <code class="ce">Σx</code> (= T) và <code class="ce">Σx²</code> (= ΣΣy²), rồi tự cộng nhẩm T₁, T₂, T₃.</li><li>Bấm: <code class="ce">SST = ΣΣy² - T² ÷ N</code> → lưu <kbd class="ck">E</kbd>; <code class="ce">SSB = (T₁² + T₂² + T₃²) ÷ nⱼ - T² ÷ N</code> → lưu <kbd class="ck">F</kbd>; <code class="ce">MSE = (E - F) ÷ (N - k)</code> → lưu <kbd class="ck">M</kbd>; <code class="ce">F = (F ÷ (k - 1)) ÷ M</code> <kbd class="ck">=</kbd>!</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> <kbd class="ck">MODE</kbd> <kbd class="ck">3</kbd> → <kbd class="ck">1</kbd> (1-VAR) → nhập toàn bộ N số → <kbd class="ck">AC</kbd> → <kbd class="ck">SHIFT</kbd> <kbd class="ck">1</kbd> → <kbd class="ck">3</kbd> (Sum) lấy <code class="ce">1</code> (Σx²) và <code class="ce">2</code> (Σx). Sau đó tính T₁, T₂, T₃ để ra SSB, SSE và F.</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK251 (Câu 15–16): T₁ = 63, T₂ = 18, T₃ = 45, T = 126, ΣΣy² = 1336 ⇒ SST = 277.6, SSB = 205.2, SSE = 72.4, MSE = 6.0333 ⇒ F = 17.0055.</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> ĐỌC KỸ ĐỀ HỎI SST HAY SSB! HK251/243/242/241 hỏi SST (biến thiên toàn phần), nhưng HK233 Câu 18 hỏi SSB (biến thiên giữa các nhóm = 37.684, còn SST = 55.92 cũng nằm ngay ở phương án D làm bẫy!).</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 4.2 — Tính Fisher LSD &amp; Khoảng tin cậy cho hiệu trung bình (μ₁ − μ₂)</div>
+        <span class="p-freq">XUẤT HIỆN 5/5 ĐỀ THẬT (2 câu cuối mỗi cụm ANOVA!)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Tra Student hai phía): Lấy bậc tự do sai số dfE = N − k (KHÔNG phải N − 1!). Tra t(α/2; dfE) (thường α = 0.05 ⇒ tra cột 0.025).</li><li><b>2.</b> Bước 2 (Công thức Fisher LSD): LSD = t(α/2; dfE) · √[MSE · (1/n₁ + 1/n₂)]. (Nếu các nhóm cùng cỡ n₀: LSD = t · √(2·MSE / n₀)).</li><li><b>3.</b> Bước 3 (KTC cho μ₁ − μ₂): Tính x̄₁ = T₁ / n₁ và x̄₂ = T₂ / n₂. KTC 95% = [(x̄₁ − x̄₂) − LSD , (x̄₁ − x̄₂) + LSD].</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Giữ nguyên giá trị MSE đã lưu ở ô nhớ <kbd class="ck">M</kbd> từ Dạng 4.1 (không làm tròn!).</li><li>Bấm LSD và lưu vào <kbd class="ck">Y</kbd>: <code class="ce">t_crit × √(M × (1 ÷ n₁ + 1 ÷ n₂))</code> → <kbd class="ck">STO</kbd> <kbd class="ck">Y</kbd>.</li><li>Tính KTC cho μ₁ − μ₂: bấm <code class="ce">(T₁ ÷ n₁ - T₂ ÷ n₂) - Y</code> <kbd class="ck">=</kbd> (cận dưới), rồi đổi <code class="ce">- Y</code> thành <code class="ce">+ Y</code> <kbd class="ck">=</kbd> (cận trên).</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> Dùng chính giá trị MSE đang lưu trong <kbd class="ck">M</kbd> (bấm <kbd class="ck">ALPHA</kbd> <kbd class="ck">M</kbd>) để tránh sai số ở chữ số thập phân thứ 4.</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK251 (Câu 17–18): dfE = 12 ⇒ t(0.025; 12) = 2.179; MSE = 6.0333 ⇒ LSD = 3.3851; x̄₁ − x̄₂ = 12.6 − 3.6 = 9 ⇒ KTC 95% = [5.6149, 12.3851].</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> 3 bẫy hay gặp: (1) Tra nhầm t(α; dfE) một phía thay vì t(α/2; dfE) hai phía; (2) Dùng nhầm dfT = N − 1 thay vì dfE = N − k; (3) Quên nhân 2 trong 1/n₁ + 1/n₂ = 2/n₀.</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 5.1 — Tính Sₓₓ, Sᵧᵧ, Sₓᵧ, Hệ số r / R², Hệ số góc β̂₁ &amp; Hệ số chặn β̂₀</div>
+        <span class="p-freq">XUẤT HIỆN 5/5 ĐỀ THẬT (2–3 câu/đề)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Tính &amp; lưu 3 tổng bình phương hiệu — GỐC CỦA MỌI CÂU HỒI QUY): Sₓₓ = Σxᵢ² − (Σxᵢ)²/n; Sᵧᵧ = Σyᵢ² − (Σyᵢ)²/n; Sₓᵧ = Σxᵢyᵢ − (Σxᵢ)(Σyᵢ)/n.</li><li><b>2.</b> Bước 2 (Tương quan &amp; Xác định): r = Sₓᵧ / √(Sₓₓ · Sᵧᵧ) (giữ đúng dấu của Sₓᵧ!); R² = r² = Sₓᵧ² / (Sₓₓ · Sᵧᵧ).</li><li><b>3.</b> Bước 3 (Phương trình hồi quy): β̂₁ = Sₓᵧ / Sₓₓ; β̂₀ = (Σyᵢ / n) − β̂₁ · (Σxᵢ / n). Khi x tăng 1 đơn vị, y kỳ vọng tăng (nếu β̂₁ &gt; 0) hoặc giảm (nếu β̂₁ &lt; 0) một lượng |β̂₁|.</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>CHIẾN THUẬT LƯU 5 Ô NHỚ A, B, C, D, E TRÊN CASIO (giải sạch 4–5 câu Hồi quy trong 90 giây!):</li><li>1. Bấm <code class="ce">Σx² - (Σx)² ÷ n</code> → <kbd class="ck">STO</kbd> <kbd class="ck">A</kbd>  (A = Sₓₓ).</li><li>2. Bấm <code class="ce">Σy² - (Σy)² ÷ n</code> → <kbd class="ck">STO</kbd> <kbd class="ck">B</kbd>  (B = Sᵧᵧ).</li><li>3. Bấm <code class="ce">Σxy - (Σx × Σy) ÷ n</code> → <kbd class="ck">STO</kbd> <kbd class="ck">C</kbd>  (C = Sₓᵧ).</li><li>4. Tính r = <code class="ce">C ÷ √(A × B)</code> <kbd class="ck">=</kbd>  |  Tính R² = <code class="ce">C² ÷ (A × B)</code> <kbd class="ck">=</kbd>.</li><li>5. Tính β̂₁ = <code class="ce">C ÷ A</code> → <kbd class="ck">STO</kbd> <kbd class="ck">D</kbd>; Tính β̂₀ = <code class="ce">Σy ÷ n - D × Σx ÷ n</code> → <kbd class="ck">STO</kbd> <kbd class="ck">E</kbd>.</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> fx-570VN PLUS dùng <kbd class="ck">SHIFT</kbd> <kbd class="ck">RCL</kbd> (STO) lưu đúng 5 biến A (Sₓₓ), B (Sᵧᵧ), C (Sₓᵧ), D (β̂₁), E (β̂₀). Sau đó chuyển thẳng sang Dạng 5.2 mà không cần gõ lại số lớn!</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK241 (Câu 9–10, 13): A = 3164.6316, B = 140.2226, C = −656.1011 ⇒ r = −0.9849; D = β̂₁ = −0.2073 (giảm 0.2073 đơn vị khi x tăng 1 dB); E = β̂₀ = 1.4111.</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> Chú ý dấu ÂM của Σyᵢ và Σxᵢyᵢ (như đề HK241) — luôn đặt số âm trong ngoặc khi bình phương và nhân. Đừng nhầm r với R² (R² luôn dương, còn r có thể âm!).</span>
+      </div>
+    </article>
+  
+
+    <article class="p-card">
+      <div class="p-head">
+        <div class="p-title">Dạng 5.2 — Tính MSE / sₑ, KTC cho hệ số góc β₁, Dự báo ŷ &amp; Phần dư e</div>
+        <span class="p-freq">XUẤT HIỆN 5/5 ĐỀ THẬT (2–3 câu cuối cùng mỗi đề!)</span>
+      </div>
+      <div class="p-cols">
+        <div class="p-col p-col-steps">
+          <div class="p-col-h">QUY TRÌNH GIẢI</div>
+          <ul class="p-steps"><li><b>1.</b> Bước 1 (Sai số bình phương &amp; MSE): SSE = Sᵧᵧ − β̂₁ · Sₓᵧ; MSE = SSE / (n − 2); Độ lệch chuẩn mẫu của phần dư sₑ = √MSE.</li><li><b>2.</b> Bước 2 (KTC cho hệ số góc β₁): SE(β̂₁) = √(MSE / Sₓₓ). Tra bảng Student với df = n − 2 (KHÔNG phải n − 1!). KTC = β̂₁ ± t(α/2; n − 2) · SE(β̂₁).</li><li><b>3.</b> Bước 3 (Dự báo &amp; Phần dư): Giá trị dự báo ŷ = β̂₀ + β̂₁ · x₀. Phần dư e = y₀ − ŷ (lấy y quan sát TRỪ ŷ dự báo!).</li></ul>
+        </div>
+        <div class="p-col p-col-casio">
+          <div class="p-col-h">BẤM MÁY CASIO FX-580VN X</div>
+          <ul class="p-casio"><li>Dùng ngay 5 biến đã lưu ở Dạng 5.1: A = Sₓₓ, B = Sᵧᵧ, C = Sₓᵧ, D = β̂₁, E = β̂₀.</li><li>Tính MSE và lưu vào <kbd class="ck">F</kbd>: <code class="ce">(B - D × C) ÷ (n - 2)</code> → <kbd class="ck">STO</kbd> <kbd class="ck">F</kbd>. (Nếu đề hỏi độ lệch chuẩn phần dư sₑ thì bấm <code class="ce">√F</code> <kbd class="ck">=</kbd>).</li><li>Tính SE(β̂₁) lưu vào <kbd class="ck">M</kbd>: <code class="ce">√(F ÷ A)</code> → <kbd class="ck">STO</kbd> <kbd class="ck">M</kbd>.</li><li>Tính KTC cho β₁: bấm <code class="ce">D - t_crit × M</code> <kbd class="ck">=</kbd> (cận dưới) và <code class="ce">D + t_crit × M</code> <kbd class="ck">=</kbd> (cận trên).</li><li>Tính dự báo &amp; phần dư tại (x₀, y₀): bấm <code class="ce">E + D × x₀</code> <kbd class="ck">=</kbd> (ra ŷ); tính ngay phần dư <code class="ce">y₀ - (E + D × x₀)</code> <kbd class="ck">=</kbd>.</li></ul>
+          <div class="p-570"><b>fx-570VN+:</b> Bấm y hệt nhờ 6 ô nhớ A, B, C, D, E, F đã lưu liên hoàn — bảo đảm sai số = 0.0000!</div>
+        </div>
+      </div>
+      <div class="p-foot">
+        <span class="p-ex"><b>VD:</b> HK243 (Câu 20–22): MSE = 6.4605 ⇒ sₑ = √6.4605 = 2.5417; KTC 95% β₁ (df = 16, t = 2.120): [1.3322, 1.4575]; tại x = 51, y = 103.21 ⇒ e = 103.21 − 99.7002 = 3.5098.</span>
+        <span class="p-trap"><b>⚠ Bẫy:</b> 3 bẫy kinh điển: (1) Chia nhầm (n − 1) thay vì (n − 2) khi tính MSE và tra t(α/2; n − 2); (2) Quên lấy căn khi đề hỏi ĐỘ LỆCH CHUẨN phần dư sₑ (HK243 Câu 20) thay vì PHƯƠNG SAI MSE (HK242 Câu 20); (3) Lấy ŷ − y₀ bị ngược dấu phần dư!</span>
+      </div>
+    </article>
+  
+      <footer class="sheet-footer">
+        <span>MT2013 • Ghép cùng Tờ 4 (Z, t) và Tờ 5 (χ², F) phía sau là đủ tròn 5 tờ A4 phòng thi Bách Khoa!</span>
+        <span>Tờ 3/5 — Chương 3 (3.3 – 3.4), Chương 4 &amp; Chương 5</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SHEET 4/5: Z & STUDENT-T TABLES ==================== -->
+    <section class="a4-sheet" id="sheet-4">
+      
+    <header class="sheet-header">
+      <div class="sh-left">
+        <span class="sh-tag">MT2013 • XÁC SUẤT &amp; THỐNG KÊ</span>
+        <span class="sh-title">TỜ A4 SỐ 4/5 — BẢNG TRA PHÂN PHỐI CHUẨN TẮC (Z) & STUDENT (t)</span>
+      </div>
+      <div class="sh-student">
+        Họ tên SV: <span class="blank-lg"></span> MSSV: <span class="blank-sm"></span>
+      </div>
+    </header>
+    
+
+      <h2 class="sec-title">BẢNG 1: PHÂN PHỐI CHUẨN TẮC Φ(z) = P(Z ≤ z) (z ≥ 0) <span class="sub">Đối xứng: Φ(−z) = 1 − Φ(z)  |  P(Z &gt; z) = 1 − Φ(z)</span></h2>
+      <table class="stat-tbl compact">
+        <thead>
+          <tr><th>z</th><th>.00</th><th>.01</th><th>.02</th><th>.03</th><th>.04</th><th>.05</th><th>.06</th><th>.07</th><th>.08</th><th>.09</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>0.0</th><td>0.5000</td><td>0.5040</td><td>0.5080</td><td>0.5120</td><td>0.5160</td><td>0.5199</td><td>0.5239</td><td>0.5279</td><td>0.5319</td><td>0.5359</td></tr>
+<tr><th>0.1</th><td>0.5398</td><td>0.5438</td><td>0.5478</td><td>0.5517</td><td>0.5557</td><td>0.5596</td><td>0.5636</td><td>0.5675</td><td>0.5714</td><td>0.5753</td></tr>
+<tr><th>0.2</th><td>0.5793</td><td>0.5832</td><td>0.5871</td><td>0.5910</td><td>0.5948</td><td>0.5987</td><td>0.6026</td><td>0.6064</td><td>0.6103</td><td>0.6141</td></tr>
+<tr><th>0.3</th><td>0.6179</td><td>0.6217</td><td>0.6255</td><td>0.6293</td><td>0.6331</td><td>0.6368</td><td>0.6406</td><td>0.6443</td><td>0.6480</td><td>0.6517</td></tr>
+<tr><th>0.4</th><td>0.6554</td><td>0.6591</td><td>0.6628</td><td>0.6664</td><td>0.6700</td><td>0.6736</td><td>0.6772</td><td>0.6808</td><td>0.6844</td><td>0.6879</td></tr>
+<tr><th>0.5</th><td>0.6915</td><td>0.6950</td><td>0.6985</td><td>0.7019</td><td>0.7054</td><td>0.7088</td><td>0.7123</td><td>0.7157</td><td>0.7190</td><td>0.7224</td></tr>
+<tr><th>0.6</th><td>0.7257</td><td>0.7291</td><td>0.7324</td><td>0.7357</td><td>0.7389</td><td>0.7422</td><td>0.7454</td><td>0.7486</td><td>0.7517</td><td>0.7549</td></tr>
+<tr><th>0.7</th><td>0.7580</td><td>0.7611</td><td>0.7642</td><td>0.7673</td><td>0.7704</td><td>0.7734</td><td>0.7764</td><td>0.7794</td><td>0.7823</td><td>0.7852</td></tr>
+<tr><th>0.8</th><td>0.7881</td><td>0.7910</td><td>0.7939</td><td>0.7967</td><td>0.7995</td><td>0.8023</td><td>0.8051</td><td>0.8078</td><td>0.8106</td><td>0.8133</td></tr>
+<tr><th>0.9</th><td>0.8159</td><td>0.8186</td><td>0.8212</td><td>0.8238</td><td>0.8264</td><td>0.8289</td><td>0.8315</td><td>0.8340</td><td>0.8365</td><td>0.8389</td></tr>
+<tr><th>1.0</th><td>0.8413</td><td>0.8438</td><td>0.8461</td><td>0.8485</td><td>0.8508</td><td>0.8531</td><td>0.8554</td><td>0.8577</td><td>0.8599</td><td>0.8621</td></tr>
+<tr><th>1.1</th><td>0.8643</td><td>0.8665</td><td>0.8686</td><td>0.8708</td><td>0.8729</td><td>0.8749</td><td>0.8770</td><td>0.8790</td><td>0.8810</td><td>0.8830</td></tr>
+<tr><th>1.2</th><td>0.8849</td><td>0.8869</td><td>0.8888</td><td>0.8907</td><td>0.8925</td><td>0.8944</td><td>0.8962</td><td>0.8980</td><td>0.8997</td><td>0.9015</td></tr>
+<tr><th>1.3</th><td>0.9032</td><td>0.9049</td><td>0.9066</td><td>0.9082</td><td>0.9099</td><td>0.9115</td><td>0.9131</td><td>0.9147</td><td>0.9162</td><td>0.9177</td></tr>
+<tr><th>1.4</th><td>0.9192</td><td>0.9207</td><td>0.9222</td><td>0.9236</td><td>0.9251</td><td>0.9265</td><td>0.9279</td><td>0.9292</td><td>0.9306</td><td>0.9319</td></tr>
+<tr><th>1.5</th><td>0.9332</td><td>0.9345</td><td>0.9357</td><td>0.9370</td><td>0.9382</td><td>0.9394</td><td>0.9406</td><td>0.9418</td><td>0.9429</td><td>0.9441</td></tr>
+<tr><th>1.6</th><td>0.9452</td><td>0.9463</td><td>0.9474</td><td>0.9484</td><td>0.9495</td><td>0.9505</td><td>0.9515</td><td>0.9525</td><td>0.9535</td><td>0.9545</td></tr>
+<tr><th>1.7</th><td>0.9554</td><td>0.9564</td><td>0.9573</td><td>0.9582</td><td>0.9591</td><td>0.9599</td><td>0.9608</td><td>0.9616</td><td>0.9625</td><td>0.9633</td></tr>
+<tr><th>1.8</th><td>0.9641</td><td>0.9649</td><td>0.9656</td><td>0.9664</td><td>0.9671</td><td>0.9678</td><td>0.9686</td><td>0.9693</td><td>0.9699</td><td>0.9706</td></tr>
+<tr><th>1.9</th><td>0.9713</td><td>0.9719</td><td>0.9726</td><td>0.9732</td><td>0.9738</td><td>0.9744</td><td>0.9750</td><td>0.9756</td><td>0.9761</td><td>0.9767</td></tr>
+<tr><th>2.0</th><td>0.9772</td><td>0.9778</td><td>0.9783</td><td>0.9788</td><td>0.9793</td><td>0.9798</td><td>0.9803</td><td>0.9808</td><td>0.9812</td><td>0.9817</td></tr>
+<tr><th>2.1</th><td>0.9821</td><td>0.9826</td><td>0.9830</td><td>0.9834</td><td>0.9838</td><td>0.9842</td><td>0.9846</td><td>0.9850</td><td>0.9854</td><td>0.9857</td></tr>
+<tr><th>2.2</th><td>0.9861</td><td>0.9864</td><td>0.9868</td><td>0.9871</td><td>0.9875</td><td>0.9878</td><td>0.9881</td><td>0.9884</td><td>0.9887</td><td>0.9890</td></tr>
+<tr><th>2.3</th><td>0.9893</td><td>0.9896</td><td>0.9898</td><td>0.9901</td><td>0.9904</td><td>0.9906</td><td>0.9909</td><td>0.9911</td><td>0.9913</td><td>0.9916</td></tr>
+<tr><th>2.4</th><td>0.9918</td><td>0.9920</td><td>0.9922</td><td>0.9925</td><td>0.9927</td><td>0.9929</td><td>0.9931</td><td>0.9932</td><td>0.9934</td><td>0.9936</td></tr>
+<tr><th>2.5</th><td>0.9938</td><td>0.9940</td><td>0.9941</td><td>0.9943</td><td>0.9945</td><td>0.9946</td><td>0.9948</td><td>0.9949</td><td>0.9951</td><td>0.9952</td></tr>
+<tr><th>2.6</th><td>0.9953</td><td>0.9955</td><td>0.9956</td><td>0.9957</td><td>0.9959</td><td>0.9960</td><td>0.9961</td><td>0.9962</td><td>0.9963</td><td>0.9964</td></tr>
+<tr><th>2.7</th><td>0.9965</td><td>0.9966</td><td>0.9967</td><td>0.9968</td><td>0.9969</td><td>0.9970</td><td>0.9971</td><td>0.9972</td><td>0.9973</td><td>0.9974</td></tr>
+<tr><th>2.8</th><td>0.9974</td><td>0.9975</td><td>0.9976</td><td>0.9977</td><td>0.9977</td><td>0.9978</td><td>0.9979</td><td>0.9979</td><td>0.9980</td><td>0.9981</td></tr>
+<tr><th>2.9</th><td>0.9981</td><td>0.9982</td><td>0.9982</td><td>0.9983</td><td>0.9984</td><td>0.9984</td><td>0.9985</td><td>0.9985</td><td>0.9986</td><td>0.9986</td></tr>
+<tr><th>3.0</th><td>0.9987</td><td>0.9987</td><td>0.9987</td><td>0.9988</td><td>0.9988</td><td>0.9989</td><td>0.9989</td><td>0.9989</td><td>0.9990</td><td>0.9990</td></tr>
+<tr><th>3.1</th><td>0.9990</td><td>0.9991</td><td>0.9991</td><td>0.9991</td><td>0.9992</td><td>0.9992</td><td>0.9992</td><td>0.9992</td><td>0.9993</td><td>0.9993</td></tr>
+<tr><th>3.2</th><td>0.9993</td><td>0.9993</td><td>0.9994</td><td>0.9994</td><td>0.9994</td><td>0.9994</td><td>0.9994</td><td>0.9995</td><td>0.9995</td><td>0.9995</td></tr>
+<tr><th>3.3</th><td>0.9995</td><td>0.9995</td><td>0.9995</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9997</td></tr>
+<tr><th>3.4</th><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9998</td></tr>
+        </tbody>
+      </table>
+
+      <div class="rule-note">
+        <b>Mốc Z chuẩn hay dùng nhất:</b>
+        z(0.10)=1.2816 (1.28) | <b>z(0.05)=1.6449 (BK: 1.64)</b> | <b>z(0.025)=1.9600 (1.96)</b> | z(0.01)=2.3263 (2.33) | <b>z(0.005)=2.5758 (BK: 2.58)</b> | z(0.001)=3.0902.
+      </div>
+
+      <h2 class="sec-title">BẢNG 2: PHÂN PHỐI STUDENT t(α; df) — QUY ƯỚC ĐUÔI PHẢI P(T &gt; t) = α <span class="sub">KTC (1−α) &amp; 2 phía: tra cột α/2  |  1 phía: tra cột α</span></h2>
+      <div class="grid-2">
+        <table class="stat-tbl">
+          <thead>
+            <tr><th>df</th><th>0.10</th><th>0.05</th><th>0.025</th><th>0.01</th><th>0.005</th><th>0.001</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>1</th><td>3.0777</td><td>6.3138</td><td>12.7062</td><td>31.8205</td><td>63.6567</td><td>318.3088</td></tr>
+<tr><th>2</th><td>1.8856</td><td>2.9200</td><td>4.3027</td><td>6.9646</td><td>9.9248</td><td>22.3271</td></tr>
+<tr><th>3</th><td>1.6377</td><td>2.3534</td><td>3.1824</td><td>4.5407</td><td>5.8409</td><td>10.2145</td></tr>
+<tr><th>4</th><td>1.5332</td><td>2.1318</td><td>2.7764</td><td>3.7469</td><td>4.6041</td><td>7.1732</td></tr>
+<tr><th>5</th><td>1.4759</td><td>2.0150</td><td>2.5706</td><td>3.3649</td><td>4.0321</td><td>5.8934</td></tr>
+<tr><th>6</th><td>1.4398</td><td>1.9432</td><td>2.4469</td><td>3.1427</td><td>3.7074</td><td>5.2076</td></tr>
+<tr><th>7</th><td>1.4149</td><td>1.8946</td><td>2.3646</td><td>2.9980</td><td>3.4995</td><td>4.7853</td></tr>
+<tr><th>8</th><td>1.3968</td><td>1.8595</td><td>2.3060</td><td>2.8965</td><td>3.3554</td><td>4.5008</td></tr>
+<tr><th>9</th><td>1.3830</td><td>1.8331</td><td>2.2622</td><td>2.8214</td><td>3.2498</td><td>4.2968</td></tr>
+<tr><th>10</th><td>1.3722</td><td>1.8125</td><td>2.2281</td><td>2.7638</td><td>3.1693</td><td>4.1437</td></tr>
+<tr><th>11</th><td>1.3634</td><td>1.7959</td><td>2.2010</td><td>2.7181</td><td>3.1058</td><td>4.0247</td></tr>
+<tr><th>12</th><td>1.3562</td><td>1.7823</td><td>2.1788</td><td>2.6810</td><td>3.0545</td><td>3.9296</td></tr>
+<tr><th>13</th><td>1.3502</td><td>1.7709</td><td>2.1604</td><td>2.6503</td><td>3.0123</td><td>3.8520</td></tr>
+<tr><th>14</th><td>1.3450</td><td>1.7613</td><td>2.1448</td><td>2.6245</td><td>2.9768</td><td>3.7874</td></tr>
+<tr><th>15</th><td>1.3406</td><td>1.7531</td><td>2.1314</td><td>2.6025</td><td>2.9467</td><td>3.7328</td></tr>
+<tr><th>16</th><td>1.3368</td><td>1.7459</td><td>2.1199</td><td>2.5835</td><td>2.9208</td><td>3.6862</td></tr>
+<tr><th>17</th><td>1.3334</td><td>1.7396</td><td>2.1098</td><td>2.5669</td><td>2.8982</td><td>3.6458</td></tr>
+          </tbody>
+        </table>
+        <table class="stat-tbl">
+          <thead>
+            <tr><th>df</th><th>0.10</th><th>0.05</th><th>0.025</th><th>0.01</th><th>0.005</th><th>0.001</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>18</th><td>1.3304</td><td>1.7341</td><td>2.1009</td><td>2.5524</td><td>2.8784</td><td>3.6105</td></tr>
+<tr><th>19</th><td>1.3277</td><td>1.7291</td><td>2.0930</td><td>2.5395</td><td>2.8609</td><td>3.5794</td></tr>
+<tr><th>20</th><td>1.3253</td><td>1.7247</td><td>2.0860</td><td>2.5280</td><td>2.8453</td><td>3.5518</td></tr>
+<tr><th>21</th><td>1.3232</td><td>1.7207</td><td>2.0796</td><td>2.5176</td><td>2.8314</td><td>3.5272</td></tr>
+<tr><th>22</th><td>1.3212</td><td>1.7171</td><td>2.0739</td><td>2.5083</td><td>2.8188</td><td>3.5050</td></tr>
+<tr><th>23</th><td>1.3195</td><td>1.7139</td><td>2.0687</td><td>2.4999</td><td>2.8073</td><td>3.4850</td></tr>
+<tr><th>24</th><td>1.3178</td><td>1.7109</td><td>2.0639</td><td>2.4922</td><td>2.7969</td><td>3.4668</td></tr>
+<tr><th>25</th><td>1.3163</td><td>1.7081</td><td>2.0595</td><td>2.4851</td><td>2.7874</td><td>3.4502</td></tr>
+<tr><th>26</th><td>1.3150</td><td>1.7056</td><td>2.0555</td><td>2.4786</td><td>2.7787</td><td>3.4350</td></tr>
+<tr><th>27</th><td>1.3137</td><td>1.7033</td><td>2.0518</td><td>2.4727</td><td>2.7707</td><td>3.4210</td></tr>
+<tr><th>28</th><td>1.3125</td><td>1.7011</td><td>2.0484</td><td>2.4671</td><td>2.7633</td><td>3.4082</td></tr>
+<tr><th>29</th><td>1.3114</td><td>1.6991</td><td>2.0452</td><td>2.4620</td><td>2.7564</td><td>3.3962</td></tr>
+<tr><th>30</th><td>1.3104</td><td>1.6973</td><td>2.0423</td><td>2.4573</td><td>2.7500</td><td>3.3852</td></tr>
+<tr><th>40</th><td>1.3031</td><td>1.6839</td><td>2.0211</td><td>2.4233</td><td>2.7045</td><td>3.3069</td></tr>
+<tr><th>60</th><td>1.2958</td><td>1.6706</td><td>2.0003</td><td>2.3901</td><td>2.6603</td><td>3.2317</td></tr>
+<tr><th>120</th><td>1.2886</td><td>1.6577</td><td>1.9799</td><td>2.3578</td><td>2.6174</td><td>3.1595</td></tr>
+<tr><th>&infin; (Z)</th><td><b>1.2816</b></td><td><b>1.6449</b></td><td><b>1.9600</b></td><td><b>2.3263</b></td><td><b>2.5758</b></td><td><b>3.0902</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="rule-note">
+        <b>Nhớ nhanh cột tra bảng t:</b> KTC <b>90%</b> → cột <b>0.05</b> | KTC <b>95%</b> (và Fisher LSD α=0.05) → cột <b>0.025</b> | KTC <b>99%</b> → cột <b>0.005</b>.
+        Bậc tự do: 1 mẫu / Cặp đôi = <b>n−1</b>; 2 mẫu t-gộp = <b>n₁+n₂−2</b>; ANOVA/LSD = <b>N−k</b>; Hồi quy = <b>n−2</b>.
+      </div>
+
+      <footer class="sheet-footer">
+        <span>MT2013 • Bảng tra tính chính xác bằng Python (đến 4 chữ số thập phân)</span>
+        <span>Tờ 4/5 — Bảng Chuẩn tắc Z &amp; Student t</span>
+      </footer>
+    </section>
+
+    <!-- ==================== SHEET 5/5: CHI-SQUARE & FISHER F TABLES ==================== -->
+    <section class="a4-sheet" id="sheet-5">
+      
+    <header class="sheet-header">
+      <div class="sh-left">
+        <span class="sh-tag">MT2013 • XÁC SUẤT &amp; THỐNG KÊ</span>
+        <span class="sh-title">TỜ A4 SỐ 5/5 — BẢNG TRA CHI-BÌNH PHƯƠNG (χ²) & FISHER (F)</span>
+      </div>
+      <div class="sh-student">
+        Họ tên SV: <span class="blank-lg"></span> MSSV: <span class="blank-sm"></span>
+      </div>
+    </header>
+    
+
+      <h2 class="sec-title">BẢNG 3: PHÂN PHỐI CHI-BÌNH PHƯƠNG χ²(α; df) — ĐUÔI PHẢI P(χ² &gt; c) = α <span class="sub">KTC 95% σ²: dùng cột 0.025 (mẫu cận dưới) &amp; 0.975 (mẫu cận trên)</span></h2>
+      <table class="stat-tbl compact">
+        <thead>
+          <tr><th>df</th><th>0.995</th><th>0.99</th><th>0.975</th><th>0.95</th><th>0.90</th><th>0.10</th><th>0.05</th><th>0.025</th><th>0.01</th><th>0.005</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>1</th><td>0.000</td><td>0.000</td><td>0.001</td><td>0.004</td><td>0.016</td><td>2.706</td><td>3.841</td><td>5.024</td><td>6.635</td><td>7.879</td></tr>
+<tr><th>2</th><td>0.010</td><td>0.020</td><td>0.051</td><td>0.103</td><td>0.211</td><td>4.605</td><td>5.991</td><td>7.378</td><td>9.210</td><td>10.597</td></tr>
+<tr><th>3</th><td>0.072</td><td>0.115</td><td>0.216</td><td>0.352</td><td>0.584</td><td>6.251</td><td>7.815</td><td>9.348</td><td>11.345</td><td>12.838</td></tr>
+<tr><th>4</th><td>0.207</td><td>0.297</td><td>0.484</td><td>0.711</td><td>1.064</td><td>7.779</td><td>9.488</td><td>11.143</td><td>13.277</td><td>14.860</td></tr>
+<tr><th>5</th><td>0.412</td><td>0.554</td><td>0.831</td><td>1.145</td><td>1.610</td><td>9.236</td><td>11.070</td><td>12.833</td><td>15.086</td><td>16.750</td></tr>
+<tr><th>6</th><td>0.676</td><td>0.872</td><td>1.237</td><td>1.635</td><td>2.204</td><td>10.645</td><td>12.592</td><td>14.449</td><td>16.812</td><td>18.548</td></tr>
+<tr><th>7</th><td>0.989</td><td>1.239</td><td>1.690</td><td>2.167</td><td>2.833</td><td>12.017</td><td>14.067</td><td>16.013</td><td>18.475</td><td>20.278</td></tr>
+<tr><th>8</th><td>1.344</td><td>1.646</td><td>2.180</td><td>2.733</td><td>3.490</td><td>13.362</td><td>15.507</td><td>17.535</td><td>20.090</td><td>21.955</td></tr>
+<tr><th>9</th><td>1.735</td><td>2.088</td><td>2.700</td><td>3.325</td><td>4.168</td><td>14.684</td><td>16.919</td><td>19.023</td><td>21.666</td><td>23.589</td></tr>
+<tr><th>10</th><td>2.156</td><td>2.558</td><td>3.247</td><td>3.940</td><td>4.865</td><td>15.987</td><td>18.307</td><td>20.483</td><td>23.209</td><td>25.188</td></tr>
+<tr><th>11</th><td>2.603</td><td>3.053</td><td>3.816</td><td>4.575</td><td>5.578</td><td>17.275</td><td>19.675</td><td>21.920</td><td>24.725</td><td>26.757</td></tr>
+<tr><th>12</th><td>3.074</td><td>3.571</td><td>4.404</td><td>5.226</td><td>6.304</td><td>18.549</td><td>21.026</td><td>23.337</td><td>26.217</td><td>28.300</td></tr>
+<tr><th>13</th><td>3.565</td><td>4.107</td><td>5.009</td><td>5.892</td><td>7.042</td><td>19.812</td><td>22.362</td><td>24.736</td><td>27.688</td><td>29.819</td></tr>
+<tr><th>14</th><td>4.075</td><td>4.660</td><td>5.629</td><td>6.571</td><td>7.790</td><td>21.064</td><td>23.685</td><td>26.119</td><td>29.141</td><td>31.319</td></tr>
+<tr><th>15</th><td>4.601</td><td>5.229</td><td>6.262</td><td>7.261</td><td>8.547</td><td>22.307</td><td>24.996</td><td>27.488</td><td>30.578</td><td>32.801</td></tr>
+<tr><th>16</th><td>5.142</td><td>5.812</td><td>6.908</td><td>7.962</td><td>9.312</td><td>23.542</td><td>26.296</td><td>28.845</td><td>32.000</td><td>34.267</td></tr>
+<tr><th>17</th><td>5.697</td><td>6.408</td><td>7.564</td><td>8.672</td><td>10.085</td><td>24.769</td><td>27.587</td><td>30.191</td><td>33.409</td><td>35.718</td></tr>
+<tr><th>18</th><td>6.265</td><td>7.015</td><td>8.231</td><td>9.390</td><td>10.865</td><td>25.989</td><td>28.869</td><td>31.526</td><td>34.805</td><td>37.156</td></tr>
+<tr><th>19</th><td>6.844</td><td>7.633</td><td>8.907</td><td>10.117</td><td>11.651</td><td>27.204</td><td>30.144</td><td>32.852</td><td>36.191</td><td>38.582</td></tr>
+<tr><th>20</th><td>7.434</td><td>8.260</td><td>9.591</td><td>10.851</td><td>12.443</td><td>28.412</td><td>31.410</td><td>34.170</td><td>37.566</td><td>39.997</td></tr>
+<tr><th>21</th><td>8.034</td><td>8.897</td><td>10.283</td><td>11.591</td><td>13.240</td><td>29.615</td><td>32.671</td><td>35.479</td><td>38.932</td><td>41.401</td></tr>
+<tr><th>22</th><td>8.643</td><td>9.542</td><td>10.982</td><td>12.338</td><td>14.041</td><td>30.813</td><td>33.924</td><td>36.781</td><td>40.289</td><td>42.796</td></tr>
+<tr><th>23</th><td>9.260</td><td>10.196</td><td>11.689</td><td>13.091</td><td>14.848</td><td>32.007</td><td>35.172</td><td>38.076</td><td>41.638</td><td>44.181</td></tr>
+<tr><th>24</th><td>9.886</td><td>10.856</td><td>12.401</td><td>13.848</td><td>15.659</td><td>33.196</td><td>36.415</td><td>39.364</td><td>42.980</td><td>45.559</td></tr>
+<tr><th>25</th><td>10.520</td><td>11.524</td><td>13.120</td><td>14.611</td><td>16.473</td><td>34.382</td><td>37.652</td><td>40.646</td><td>44.314</td><td>46.928</td></tr>
+<tr><th>30</th><td>13.787</td><td>14.953</td><td>16.791</td><td>18.493</td><td>20.599</td><td>40.256</td><td>43.773</td><td>46.979</td><td>50.892</td><td>53.672</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec-title">BẢNG 4A: PHÂN PHỐI FISHER F(0.05; u, v) — ĐUÔI PHẢI α = 0.05 <span class="sub">ANOVA α=0.05: u = k−1 (cột ngang), v = N−k (hàng dọc)</span></h2>
+      <table class="stat-tbl compact">
+        <thead>
+          <tr><th>v \ u</th><th>u=1</th><th>u=2</th><th>u=3</th><th>u=4</th><th>u=5</th><th>u=6</th><th>u=7</th><th>u=8</th><th>u=9</th><th>u=10</th><th>u=12</th><th>u=15</th><th>u=20</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>1</th><td>161.45</td><td>199.50</td><td>215.71</td><td>224.58</td><td>230.16</td><td>233.99</td><td>236.77</td><td>238.88</td><td>240.54</td><td>241.88</td><td>243.91</td><td>245.95</td><td>248.01</td></tr>
+<tr><th>2</th><td>18.51</td><td>19.00</td><td>19.16</td><td>19.25</td><td>19.30</td><td>19.33</td><td>19.35</td><td>19.37</td><td>19.38</td><td>19.40</td><td>19.41</td><td>19.43</td><td>19.45</td></tr>
+<tr><th>3</th><td>10.13</td><td>9.55</td><td>9.28</td><td>9.12</td><td>9.01</td><td>8.94</td><td>8.89</td><td>8.85</td><td>8.81</td><td>8.79</td><td>8.74</td><td>8.70</td><td>8.66</td></tr>
+<tr><th>4</th><td>7.71</td><td>6.94</td><td>6.59</td><td>6.39</td><td>6.26</td><td>6.16</td><td>6.09</td><td>6.04</td><td>6.00</td><td>5.96</td><td>5.91</td><td>5.86</td><td>5.80</td></tr>
+<tr><th>5</th><td>6.61</td><td>5.79</td><td>5.41</td><td>5.19</td><td>5.05</td><td>4.95</td><td>4.88</td><td>4.82</td><td>4.77</td><td>4.74</td><td>4.68</td><td>4.62</td><td>4.56</td></tr>
+<tr><th>6</th><td>5.99</td><td>5.14</td><td>4.76</td><td>4.53</td><td>4.39</td><td>4.28</td><td>4.21</td><td>4.15</td><td>4.10</td><td>4.06</td><td>4.00</td><td>3.94</td><td>3.87</td></tr>
+<tr><th>7</th><td>5.59</td><td>4.74</td><td>4.35</td><td>4.12</td><td>3.97</td><td>3.87</td><td>3.79</td><td>3.73</td><td>3.68</td><td>3.64</td><td>3.57</td><td>3.51</td><td>3.44</td></tr>
+<tr><th>8</th><td>5.32</td><td>4.46</td><td>4.07</td><td>3.84</td><td>3.69</td><td>3.58</td><td>3.50</td><td>3.44</td><td>3.39</td><td>3.35</td><td>3.28</td><td>3.22</td><td>3.15</td></tr>
+<tr><th>9</th><td>5.12</td><td>4.26</td><td>3.86</td><td>3.63</td><td>3.48</td><td>3.37</td><td>3.29</td><td>3.23</td><td>3.18</td><td>3.14</td><td>3.07</td><td>3.01</td><td>2.94</td></tr>
+<tr><th>10</th><td>4.96</td><td>4.10</td><td>3.71</td><td>3.48</td><td>3.33</td><td>3.22</td><td>3.14</td><td>3.07</td><td>3.02</td><td>2.98</td><td>2.91</td><td>2.85</td><td>2.77</td></tr>
+<tr><th>11</th><td>4.84</td><td>3.98</td><td>3.59</td><td>3.36</td><td>3.20</td><td>3.09</td><td>3.01</td><td>2.95</td><td>2.90</td><td>2.85</td><td>2.79</td><td>2.72</td><td>2.65</td></tr>
+<tr><th>12</th><td>4.75</td><td>3.89</td><td>3.49</td><td>3.26</td><td>3.11</td><td>3.00</td><td>2.91</td><td>2.85</td><td>2.80</td><td>2.75</td><td>2.69</td><td>2.62</td><td>2.54</td></tr>
+<tr><th>14</th><td>4.60</td><td>3.74</td><td>3.34</td><td>3.11</td><td>2.96</td><td>2.85</td><td>2.76</td><td>2.70</td><td>2.65</td><td>2.60</td><td>2.53</td><td>2.46</td><td>2.39</td></tr>
+<tr><th>15</th><td>4.54</td><td>3.68</td><td>3.29</td><td>3.06</td><td>2.90</td><td>2.79</td><td>2.71</td><td>2.64</td><td>2.59</td><td>2.54</td><td>2.48</td><td>2.40</td><td>2.33</td></tr>
+<tr><th>16</th><td>4.49</td><td>3.63</td><td>3.24</td><td>3.01</td><td>2.85</td><td>2.74</td><td>2.66</td><td>2.59</td><td>2.54</td><td>2.49</td><td>2.42</td><td>2.35</td><td>2.28</td></tr>
+<tr><th>18</th><td>4.41</td><td>3.55</td><td>3.16</td><td>2.93</td><td>2.77</td><td>2.66</td><td>2.58</td><td>2.51</td><td>2.46</td><td>2.41</td><td>2.34</td><td>2.27</td><td>2.19</td></tr>
+<tr><th>20</th><td>4.35</td><td>3.49</td><td>3.10</td><td>2.87</td><td>2.71</td><td>2.60</td><td>2.51</td><td>2.45</td><td>2.39</td><td>2.35</td><td>2.28</td><td>2.20</td><td>2.12</td></tr>
+<tr><th>24</th><td>4.26</td><td>3.40</td><td>3.01</td><td>2.78</td><td>2.62</td><td>2.51</td><td>2.42</td><td>2.36</td><td>2.30</td><td>2.25</td><td>2.18</td><td>2.11</td><td>2.03</td></tr>
+<tr><th>30</th><td>4.17</td><td>3.32</td><td>2.92</td><td>2.69</td><td>2.53</td><td>2.42</td><td>2.33</td><td>2.27</td><td>2.21</td><td>2.16</td><td>2.09</td><td>2.01</td><td>1.93</td></tr>
+<tr><th>40</th><td>4.08</td><td>3.23</td><td>2.84</td><td>2.61</td><td>2.45</td><td>2.34</td><td>2.25</td><td>2.18</td><td>2.12</td><td>2.08</td><td>2.00</td><td>1.92</td><td>1.84</td></tr>
+<tr><th>60</th><td>4.00</td><td>3.15</td><td>2.76</td><td>2.53</td><td>2.37</td><td>2.25</td><td>2.17</td><td>2.10</td><td>2.04</td><td>1.99</td><td>1.92</td><td>1.84</td><td>1.75</td></tr>
+<tr><th>120</th><td>3.92</td><td>3.07</td><td>2.68</td><td>2.45</td><td>2.29</td><td>2.18</td><td>2.09</td><td>2.02</td><td>1.96</td><td>1.91</td><td>1.83</td><td>1.75</td><td>1.66</td></tr>
+        </tbody>
+      </table>
+
+      <h2 class="sec-title">BẢNG 4B: FISHER F(0.025; u, v) (Kiểm định 2 phía α=0.05) &amp; F(0.01; u, v) (ANOVA α=0.01) <span class="sub">Cận trái: f(1−α; u,v) = 1 / f(α; v,u)</span></h2>
+      <div class="grid-2">
+        <div>
+          <div style="font-size:7pt;font-weight:800;color:var(--teal);margin-bottom:2px;">F(0.025; u, v) — Đuôi phải α/2 = 0.025 (KTC 95% tỷ số σ₁²/σ₂²)</div>
+          <table class="stat-tbl compact">
+            <thead><tr><th>v\u</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>8</th><th>10</th><th>12</th></tr></thead>
+            <tbody><tr><th>4</th><td>12.22</td><td>10.65</td><td>9.98</td><td>9.60</td><td>9.36</td><td>9.20</td><td>8.98</td><td>8.84</td><td>8.75</td></tr>
+<tr><th>5</th><td>10.01</td><td>8.43</td><td>7.76</td><td>7.39</td><td>7.15</td><td>6.98</td><td>6.76</td><td>6.62</td><td>6.52</td></tr>
+<tr><th>6</th><td>8.81</td><td>7.26</td><td>6.60</td><td>6.23</td><td>5.99</td><td>5.82</td><td>5.60</td><td>5.46</td><td>5.37</td></tr>
+<tr><th>7</th><td>8.07</td><td>6.54</td><td>5.89</td><td>5.52</td><td>5.29</td><td>5.12</td><td>4.90</td><td>4.76</td><td>4.67</td></tr>
+<tr><th>8</th><td>7.57</td><td>6.06</td><td>5.42</td><td>5.05</td><td>4.82</td><td>4.65</td><td>4.43</td><td>4.30</td><td>4.20</td></tr>
+<tr><th>9</th><td>7.21</td><td>5.71</td><td>5.08</td><td>4.72</td><td>4.48</td><td>4.32</td><td>4.10</td><td>3.96</td><td>3.87</td></tr>
+<tr><th>10</th><td>6.94</td><td>5.46</td><td>4.83</td><td>4.47</td><td>4.24</td><td>4.07</td><td>3.85</td><td>3.72</td><td>3.62</td></tr>
+<tr><th>12</th><td>6.55</td><td>5.10</td><td>4.47</td><td>4.12</td><td>3.89</td><td>3.73</td><td>3.51</td><td>3.37</td><td>3.28</td></tr>
+<tr><th>15</th><td>6.20</td><td>4.77</td><td>4.15</td><td>3.80</td><td>3.58</td><td>3.41</td><td>3.20</td><td>3.06</td><td>2.96</td></tr>
+<tr><th>20</th><td>5.87</td><td>4.46</td><td>3.86</td><td>3.51</td><td>3.29</td><td>3.13</td><td>2.91</td><td>2.77</td><td>2.68</td></tr>
+<tr><th>24</th><td>5.72</td><td>4.32</td><td>3.72</td><td>3.38</td><td>3.15</td><td>2.99</td><td>2.78</td><td>2.64</td><td>2.54</td></tr>
+<tr><th>30</th><td>5.57</td><td>4.18</td><td>3.59</td><td>3.25</td><td>3.03</td><td>2.87</td><td>2.65</td><td>2.51</td><td>2.41</td></tr>
+<tr><th>60</th><td>5.29</td><td>3.93</td><td>3.34</td><td>3.01</td><td>2.79</td><td>2.63</td><td>2.41</td><td>2.27</td><td>2.17</td></tr></tbody>
+          </table>
+        </div>
+        <div>
+          <div style="font-size:7pt;font-weight:800;color:var(--teal);margin-bottom:2px;">F(0.01; u, v) — Đuôi phải α = 0.01 (ANOVA &amp; 1 phía α = 0.01)</div>
+          <table class="stat-tbl compact">
+            <thead><tr><th>v\u</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>8</th><th>10</th><th>12</th></tr></thead>
+            <tbody><tr><th>4</th><td>21.20</td><td>18.00</td><td>16.69</td><td>15.98</td><td>15.52</td><td>15.21</td><td>14.80</td><td>14.55</td><td>14.37</td></tr>
+<tr><th>5</th><td>16.26</td><td>13.27</td><td>12.06</td><td>11.39</td><td>10.97</td><td>10.67</td><td>10.29</td><td>10.05</td><td>9.89</td></tr>
+<tr><th>6</th><td>13.75</td><td>10.92</td><td>9.78</td><td>9.15</td><td>8.75</td><td>8.47</td><td>8.10</td><td>7.87</td><td>7.72</td></tr>
+<tr><th>7</th><td>12.25</td><td>9.55</td><td>8.45</td><td>7.85</td><td>7.46</td><td>7.19</td><td>6.84</td><td>6.62</td><td>6.47</td></tr>
+<tr><th>8</th><td>11.26</td><td>8.65</td><td>7.59</td><td>7.01</td><td>6.63</td><td>6.37</td><td>6.03</td><td>5.81</td><td>5.67</td></tr>
+<tr><th>9</th><td>10.56</td><td>8.02</td><td>6.99</td><td>6.42</td><td>6.06</td><td>5.80</td><td>5.47</td><td>5.26</td><td>5.11</td></tr>
+<tr><th>10</th><td>10.04</td><td>7.56</td><td>6.55</td><td>5.99</td><td>5.64</td><td>5.39</td><td>5.06</td><td>4.85</td><td>4.71</td></tr>
+<tr><th>12</th><td>9.33</td><td>6.93</td><td>5.95</td><td>5.41</td><td>5.06</td><td>4.82</td><td>4.50</td><td>4.30</td><td>4.16</td></tr>
+<tr><th>15</th><td>8.68</td><td>6.36</td><td>5.42</td><td>4.89</td><td>4.56</td><td>4.32</td><td>4.00</td><td>3.80</td><td>3.67</td></tr>
+<tr><th>20</th><td>8.10</td><td>5.85</td><td>4.94</td><td>4.43</td><td>4.10</td><td>3.87</td><td>3.56</td><td>3.37</td><td>3.23</td></tr>
+<tr><th>24</th><td>7.82</td><td>5.61</td><td>4.72</td><td>4.22</td><td>3.90</td><td>3.67</td><td>3.36</td><td>3.17</td><td>3.03</td></tr>
+<tr><th>30</th><td>7.56</td><td>5.39</td><td>4.51</td><td>4.02</td><td>3.70</td><td>3.47</td><td>3.17</td><td>2.98</td><td>2.84</td></tr>
+<tr><th>60</th><td>7.08</td><td>4.98</td><td>4.13</td><td>3.65</td><td>3.34</td><td>3.12</td><td>2.82</td><td>2.63</td><td>2.50</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rule-note">
+        <b>Ví dụ tra bảng F:</b> ANOVA 3 nhóm, N=15 (HK233 Q20): u = 3−1 = 2, v = 15−3 = 12 → Bảng 4A giao (u=2, v=12) = <b>3.89</b>.
+        So sánh 2 phương sai 2 phía α=0.05 với u=10, v=12: cận phải f(0.025; 10, 12) = <b>3.37</b>; cận trái f(0.975; 10, 12) = 1 / f(0.025; 12, 10) = 1 / 3.62 = <b>0.276</b>.
+      </div>
+
+      <footer class="sheet-footer">
+        <span>MT2013 • Bảng tra tính chính xác bằng Python (không đảo u, v!)</span>
+        <span>Tờ 5/5 — Bảng Chi-bình phương χ² &amp; Fisher F</span>
+      </footer>
+    </section>
+  </div>
+</body>
+</html>
